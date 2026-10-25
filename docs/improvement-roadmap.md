@@ -1,6 +1,6 @@
 # Improvement roadmap
 
-Status: **proposed; implementation not started**.
+Status: **historical pre-migration plan**. See [current architecture](current-architecture.md) and [migration verification](migration-verification.md). Original checkboxes preserve the proposed plan rather than tracking current completion.
 
 This plan preserves the existing component structure initially. Upgrading the framework does not require adopting App Router in the same change.
 

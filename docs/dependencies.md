@@ -6,35 +6,35 @@ Project versions below are resolved from `package-lock.json`, not inferred from 
 
 ## Runtime dependencies
 
-| Package | Locked | Registry latest | Role |
-| --- | --- | --- | --- |
-| `next` | 13.0.0 | 16.4.3 | Framework and rendering |
-| `react` | 18.2.0 | 19.3.1 | Component model |
-| `react-dom` | 18.2.0 | 19.3.1 | DOM rendering and hydration |
-| `axios` | 1.1.3 | 1.20.0 | HTTP requests |
-| `framer-motion` | 7.6.2 | 14.6.0 | Animation |
-| `swiper` | 8.4.4 | 14.3.0 | Carousels |
-| `react-icons` | 4.6.0 | 5.7.0 | Icons |
-| `react-social-icons` | 5.15.0 | 6.27.0 | Social links |
-| `react-simple-typewriter` | 4.0.5 | 5.0.1 | Hero typing effect |
-| `react-toastify` | 9.1.1 | 11.1.0 | Notifications |
-| `react-tooltip` | 4.4.3 | 6.0.9 | Tooltips |
-| `tailwind-scrollbar` | 2.0.1 | 4.0.2 | Scrollbar styling plugin |
-| `mailto-link` | 2.0.0 | 2.0.0 | Imported but unused mailto helper |
+| Package                   | Locked | Registry latest | Role                              |
+| ------------------------- | ------ | --------------- | --------------------------------- |
+| `next`                    | 13.0.0 | 16.4.3          | Framework and rendering           |
+| `react`                   | 18.2.0 | 19.3.1          | Component model                   |
+| `react-dom`               | 18.2.0 | 19.3.1          | DOM rendering and hydration       |
+| `axios`                   | 1.1.3  | 1.20.0          | HTTP requests                     |
+| `framer-motion`           | 7.6.2  | 14.6.0          | Animation                         |
+| `swiper`                  | 8.4.4  | 14.3.0          | Carousels                         |
+| `react-icons`             | 4.6.0  | 5.7.0           | Icons                             |
+| `react-social-icons`      | 5.15.0 | 6.27.0          | Social links                      |
+| `react-simple-typewriter` | 4.0.5  | 5.0.1           | Hero typing effect                |
+| `react-toastify`          | 9.1.1  | 11.1.0          | Notifications                     |
+| `react-tooltip`           | 4.4.3  | 6.0.9           | Tooltips                          |
+| `tailwind-scrollbar`      | 2.0.1  | 4.0.2           | Scrollbar styling plugin          |
+| `mailto-link`             | 2.0.0  | 2.0.0           | Imported but unused mailto helper |
 
 ## Development dependencies
 
-| Package | Locked | Registry latest | Role |
-| --- | --- | --- | --- |
-| `typescript` | 4.8.4 | 7.0.2 | Type checking |
-| `tailwindcss` | 3.2.1 | 4.3.3 | Utility CSS generation |
-| `postcss` | 8.4.18 | 8.5.31 | CSS processing |
-| `autoprefixer` | 10.4.13 | 10.6.1 | CSS vendor prefixes |
-| `eslint` | 8.26.0 | 10.13.0 | Static linting |
-| `eslint-config-next` | 13.0.0 | 16.4.3 | Next.js lint rules |
-| `@types/node` | 18.11.8 | 26.6.5 | Node type declarations |
-| `@types/react` | 18.0.24 | 19.3.0 | React type declarations |
-| `@types/react-dom` | 18.0.8 | 19.3.0 | React DOM type declarations |
+| Package              | Locked  | Registry latest | Role                        |
+| -------------------- | ------- | --------------- | --------------------------- |
+| `typescript`         | 4.8.4   | 7.0.2           | Type checking               |
+| `tailwindcss`        | 3.2.1   | 4.3.3           | Utility CSS generation      |
+| `postcss`            | 8.4.18  | 8.5.31          | CSS processing              |
+| `autoprefixer`       | 10.4.13 | 10.6.1          | CSS vendor prefixes         |
+| `eslint`             | 8.26.0  | 10.13.0         | Static linting              |
+| `eslint-config-next` | 13.0.0  | 16.4.3          | Next.js lint rules          |
+| `@types/node`        | 18.11.8 | 26.6.5          | Node type declarations      |
+| `@types/react`       | 18.0.24 | 19.3.0          | React type declarations     |
+| `@types/react-dom`   | 18.0.8  | 19.3.0          | React DOM type declarations |
 
 ## Currency and support
 
@@ -44,17 +44,17 @@ Package metadata source: [npm registry](https://registry.npmjs.org/). Exact valu
 
 ## Local tooling and scripts
 
-| Item | Baseline |
-| --- | --- |
-| Package manager | npm; lockfile format version 2 |
-| Local verification runtime | Node 22.18.0, npm 10.9.3 |
-| Development | `npm run dev` runs `next dev` |
-| Build | `npm run build` runs `next build` |
-| Production | `npm start` runs `next start` |
-| Lint | `npm run lint` runs `next lint` |
-| Type checking | Strict mode; also performed by the production build |
-| Test script | Not configured |
-| CI workflow | Not present |
+| Item                       | Baseline                                            |
+| -------------------------- | --------------------------------------------------- |
+| Package manager            | npm; lockfile format version 2                      |
+| Local verification runtime | Node 22.18.0, npm 10.9.3                            |
+| Development                | `npm run dev` runs `next dev`                       |
+| Build                      | `npm run build` runs `next build`                   |
+| Production                 | `npm start` runs `next start`                       |
+| Lint                       | `npm run lint` runs `next lint`                     |
+| Type checking              | Strict mode; also performed by the production build |
+| Test script                | Not configured                                      |
+| CI workflow                | Not present                                         |
 
 Node and npm versions are not pinned in the repository. `@types/node` specifies type declarations, not the actual runtime.
 

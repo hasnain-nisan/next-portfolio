@@ -1,0 +1,6 @@
+node_modules
+.next
+.migration
+test-results
+package-lock.json
+AGENTS.md

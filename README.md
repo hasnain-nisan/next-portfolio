@@ -1,36 +1,89 @@
-## Fully Done !!!
+# Nisan Portfolio
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+A responsive portfolio with a private content studio, built with Next.js App Router, React, TypeScript, shadcn/ui, Better Auth, and MongoDB. The public site retains the original charcoal-and-amber identity and section order.
 
-## Getting Started
+## Requirements and development
 
-First, run the development server:
+Use Node 22.18+ in the 22.x line, or Node 24+, with npm 10+. The baseline runtime is pinned in `.nvmrc`.
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Without configuration, the public site displays the existing content preserved in `data/portfolio.json`. Admin login displays setup instructions; contact offers direct email.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## MongoDB and private admin setup
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+1. Copy `.env.example` to `.env.local`.
+2. Set `MONGODB_URI` and `MONGODB_DB` for a local MongoDB instance or Atlas. Use a dedicated user restricted to this application's database.
+3. Set `BETTER_AUTH_URL` to the exact origin, such as `http://localhost:3000`. Production requires HTTPS.
+4. Generate a secret and place the result in `BETTER_AUTH_SECRET`:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+   ```sh
+   node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+   ```
 
-## Learn More
+5. Set `ADMIN_EMAIL` to the single authorized administrator.
+6. Set `MONGODB_TRANSACTIONS=true` for Atlas or a replica set. Leave it false for standalone MongoDB.
+7. Create indexes/account and optionally import the bundled content:
 
-To learn more about Next.js, take a look at the following resources:
+   ```sh
+   npm run admin:create
+   npm run content:seed
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Provisioning prompts for a hidden password of 14–128 characters. Public signup remains disabled. Seeding inserts only missing content and never overwrites an existing portfolio.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Restart the development server after environment changes. Open [the admin login](http://localhost:3000/admin/login).
 
-## Deploy on Vercel
+## Using the studio
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Edit profile details, biography, experience, skills, projects, contact links, and search metadata. Add, remove, and reorder collection items. **Publish changes** validates and saves the complete content document. An open public tab may need a refresh.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Unpublished edits stay in browser memory. The studio shows unsaved changes and warns before unloading. Revision checks reject stale saves from another tab. After a conflict, preserve any text you need, reload, and reapply your intended changes.
+
+Images use HTTPS URLs. The bundled image host is optimized by Next.js; other hosts load directly in the browser. File uploads are not included.
+
+## Messages and account recovery
+
+Configured contact submissions are stored in a private inbox; notification emails are not sent. Messages expire after 90 days using an asynchronous MongoDB TTL index. The form has server-side validation, origin checks, a honeypot, and rate limits.
+
+Use **Account** to change your password and revoke other sessions. For recovery with privileged server/database access:
+
+```sh
+npm run admin:reset-password
+```
+
+This prompts for a replacement password and revokes all sessions. There is no public reset-email flow. Changing `ADMIN_EMAIL` does not rename an existing account; provision the intended account explicitly.
+
+Automation can supply `ADMIN_PASSWORD` temporarily through the process environment. Do not store it in committed files, command-line arguments, shell history, or long-lived deployment variables.
+
+## Verification
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:browser
+```
+
+Unit/integration tests cover validation, HTTP boundaries, MongoDB concurrency, authentication, and rate limits. Database tests use an isolated `mongodb-memory-server` instance and may download a MongoDB binary on first use.
+
+Browser tests start an isolated database and development server on port 3100. Install Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_CHANNEL=msedge` when Edge is installed. Screenshots/logs are written to ignored `test-results/`. Production credentials are never required for these tests.
+
+TypeScript 7 provides the `tsc` checker through `@typescript/native`. The `typescript` alias supplies Microsoft's TypeScript 6 compatibility API for ESLint and other API consumers, following the [official side-by-side guidance](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0).
+
+## Production
+
+```sh
+npm run build
+npm start
+```
+
+Configure all server variables on your host, use HTTPS, restrict MongoDB access, and enable backups. Run provisioning/index creation with the same database configuration before accepting traffic. Never prefix secrets with `NEXT_PUBLIC_`.
+
+Set `TRUSTED_IP_HEADER` only when your reverse proxy strips client values and overwrites that header. Without it, the app deliberately uses shared client buckets alongside per-email limits. Verify edge behavior on the actual deployment.
+
+See [current architecture](docs/current-architecture.md), [security](docs/security.md), [migration verification](docs/migration-verification.md), and [the documentation index](docs/README.md).

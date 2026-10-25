@@ -1,0 +1,253 @@
+{
+  "profile": {
+    "name": "Hasnain Nisan",
+    "headline": "Building thoughtful digital experiences.",
+    "tags": ["Full Stack Developer", "Software Engineer", "<LovesToCode/>", "<ProgrammingFreak/>"],
+    "image": "https://i.ibb.co/6XnSKbH/IMG-20211216-095314.jpg",
+    "available": true
+  },
+  "about": {
+    "title": "Here is something about me",
+    "description": "As an experienced full-stack developer with over 3+ years of expertise, I bring a robust skill set encompassing a wide array of technologies. Proficient in frontend technologies like HTML, CSS, and JavaScript, I excel in crafting visually appealing and responsive user interfaces. My proficiency extends to modern JavaScript frameworks such as React, empowering me to build dynamic and interactive web applications.\r\n On the backend, I am well-versed in PHP and have a strong command of the Laravel framework, enabling me to architect scalable and efficient server-side solutions. My proficiency in Node.js allows me to leverage its capabilities for building fast and scalable network applications. I am adept at working with various databases including MongoDB and MySQL, ensuring optimal data management and retrieval.\r\n In addition to core web technologies, I have extensive experience integrating and leveraging third-party services such as Google Maps, Firebase, and Stripe, enhancing the functionality and capabilities of web applications. My adeptness in incorporating these services expands the horizons of what applications can achieve, from geolocation features to real-time data syncing and secure payment processing.\r\n With a track record of successfully delivering high-quality solutions, I possess a strong problem-solving mindset and thrive in dynamic and collaborative environments. My ability to adapt to new technologies and frameworks, coupled with my dedication to continuous learning, ensures that I stay abreast of industry trends and deliver innovative solutions that meet and exceed client expectations.",
+    "image": "https://i.ibb.co/1XynYqr/IMG-20211218-110648-1.jpg"
+  },
+  "experiences": [
+    {
+      "id": "experience-2",
+      "company": "Ginie InfoTech",
+      "position": "Software engineer",
+      "logo": "https://i.ibb.co/f8NJD8D/ginie.png",
+      "startDate": "2021-02-01",
+      "endDate": "2022-01-31",
+      "points": [
+        "Started my career as a software engineer.",
+        "Developed various laravel projects.",
+        "Developed various react projects.",
+        "Developed 500+ api's."
+      ],
+      "technologies": [
+        {
+          "name": "HTML 5"
+        },
+        {
+          "name": "CSS 3"
+        },
+        {
+          "name": "Laravel"
+        },
+        {
+          "name": "React"
+        }
+      ]
+    },
+    {
+      "id": "experience-3",
+      "company": "LazyChat",
+      "position": "Backend developer",
+      "logo": "https://i.ibb.co/7W1wB3c/lazychat.png",
+      "startDate": "2022-02-01",
+      "endDate": "",
+      "points": [
+        "Working on a SAS based product called Lazychat.",
+        "Working as a full stack developer.",
+        "Integrated different third party api's.",
+        "Worked with google map api."
+      ],
+      "technologies": [
+        {
+          "name": "HTML 5"
+        },
+        {
+          "name": "CSS 3"
+        },
+        {
+          "name": "Javascript"
+        },
+        {
+          "name": "Laravel"
+        },
+        {
+          "name": "React"
+        }
+      ]
+    },
+    {
+      "id": "experience-4",
+      "company": "Upwork",
+      "position": "Web Developer",
+      "logo": "https://i.ibb.co/g66WvYd/upwork.png",
+      "startDate": "2022-02-08",
+      "endDate": "",
+      "points": [
+        "Developed many freelance projects according to clients requirements.",
+        "Working as a freelance full stack web developer.",
+        "Learned using Next.js and Node.js."
+      ],
+      "technologies": [
+        {
+          "name": "React"
+        },
+        {
+          "name": "Next JS"
+        },
+        {
+          "name": "Node JS"
+        },
+        {
+          "name": "Laravel"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-1",
+      "name": "HTML5",
+      "icon": "https://i.ibb.co/fxSk9tN/html.webp",
+      "expertise": 10
+    },
+    {
+      "id": "skill-7",
+      "name": "CSS3",
+      "icon": "https://i.ibb.co/vHkmMC6/css.webp",
+      "expertise": 10
+    },
+    {
+      "id": "skill-7-2",
+      "name": "Tailwind CSS",
+      "icon": "https://i.ibb.co/G5qnxjY/Tailwind-img.png",
+      "expertise": 10
+    },
+    {
+      "id": "skill-3",
+      "name": "PHP",
+      "icon": "https://i.ibb.co/mXgWQrR/images-q-tbn-ANd9-Gc-SNofk-NAi-NQh5an-M6n-Pp9-A1-RQBGu-ZDd-3-Vv-UQ-usqp-CAU.png",
+      "expertise": 9.9
+    },
+    {
+      "id": "skill-6",
+      "name": "Laravel",
+      "icon": "https://i.ibb.co/NxtZ6Gw/laravel-512.png",
+      "expertise": 9.9
+    },
+    {
+      "id": "skill-4",
+      "name": "JavaScript",
+      "icon": "https://i.ibb.co/tMZXBHv/js.png",
+      "expertise": 8
+    },
+    {
+      "id": "skill-2",
+      "name": "React",
+      "icon": "https://i.ibb.co/hC7XfrW/react.png",
+      "expertise": 9.8
+    },
+    {
+      "id": "skill-2-7",
+      "name": "Next JS",
+      "icon": "https://i.ibb.co/7gp9x3w/next.png",
+      "expertise": 9.8
+    },
+    {
+      "id": "skill-10",
+      "name": "Node JS",
+      "icon": "https://i.ibb.co/FXr9fHh/node.webp",
+      "expertise": 7
+    },
+    {
+      "id": "skill-11",
+      "name": "Express JS",
+      "icon": "https://i.ibb.co/mhMNjMb/6202fcdee5ee8636a145a41b-1234.png",
+      "expertise": 6
+    },
+    {
+      "id": "skill-8",
+      "name": "MySQL",
+      "icon": "https://i.ibb.co/0c865kB/logo-mysql-mysql-logo-png-images-are-download-crazypng-21.png",
+      "expertise": 8
+    },
+    {
+      "id": "skill-9",
+      "name": "MongoDB",
+      "icon": "https://i.ibb.co/RTTxDDP/mongodb.png",
+      "expertise": 7
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-3",
+      "name": "Share-Me",
+      "description": "A project description is a high-level overview of why you’re doing a project. The document explains a project’s objectives and its essential qualities. Think of it as the elevator pitch that focuses on what and why without delving into how. You typically draft a project description early on, during the project initiation phase of the project management lifecycle. The project manager often writes the project description. However, if you are working for an agency that seeks grant funding or writing a research proposal, you might need to learn how to write a project description in a project proposal.",
+      "image": "https://i.ibb.co/NKZ69gF/4f7a74497037976bb62aefcaf55c4e86.png",
+      "url": "https://hasnain-nisan-share-me.netlify.app/",
+      "technologies": [
+        {
+          "name": "CSS 3"
+        },
+        {
+          "name": "HTML 5"
+        },
+        {
+          "name": "React"
+        },
+        {
+          "name": "Laravel"
+        },
+        {
+          "name": "PHP"
+        },
+        {
+          "name": "Javascript"
+        }
+      ]
+    },
+    {
+      "id": "project-2",
+      "name": "Point & Shoot",
+      "description": "A project description is a high-level overview of why you’re doing a project. The document explains a project’s objectives and its essential qualities. Think of it as the elevator pitch that focuses on what and why without delving into how. You typically draft a project description early on, during the project initiation phase of the project management lifecycle. The project manager often writes the project description. However, if you are working for an agency that seeks grant funding or writing a research proposal, you might need to learn how to write a project description in a project proposal.",
+      "image": "https://i.ibb.co/wR59jkR/pointshoot.png",
+      "url": "https://startling-sunflower-c2c1b7.netlify.app/",
+      "technologies": [
+        {
+          "name": "HTML5"
+        },
+        {
+          "name": "CSS3"
+        },
+        {
+          "name": "JavaScript"
+        }
+      ]
+    },
+    {
+      "id": "project-3-2",
+      "name": "Wack a mole",
+      "description": "A project description is a high-level overview of why you’re doing a project. The document explains a project’s objectives and its essential qualities. Think of it as the elevator pitch that focuses on what and why without delving into how. You typically draft a project description early on, during the project initiation phase of the project management lifecycle. The project manager often writes the project description. However, if you are working for an agency that seeks grant funding or writing a research proposal, you might need to learn how to write a project description in a project proposal.",
+      "image": "https://i.ibb.co/r3Y19hL/wackamole.png",
+      "url": "https://comforting-manatee-229228.netlify.app/",
+      "technologies": [
+        {
+          "name": "HTML5"
+        },
+        {
+          "name": "CSS3"
+        },
+        {
+          "name": "JavaScript"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "email": "hasnainnisan1@gmail.com",
+    "phone": "+880-1766748636",
+    "location": "Dhaka, Bangladesh",
+    "github": "https://github.com/hasnain-nisan/",
+    "linkedin": "https://www.linkedin.com/in/hasnain-nisan/",
+    "facebook": "https://facebook.com/shironamhin.nisan"
+  },
+  "seo": {
+    "title": "Hasnain Nisan — Developer Portfolio",
+    "description": "Explore the projects, experience, and skills of Hasnain Nisan, a developer based in Dhaka, Bangladesh."
+  }
+}

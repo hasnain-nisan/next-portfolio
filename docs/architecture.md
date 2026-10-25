@@ -1,5 +1,7 @@
 # Architecture
 
+> Historical pre-migration baseline. See [current architecture](current-architecture.md) for the implemented application.
+
 ## Scope
 
 This repository contains a single-page personal portfolio and one unused starter API route. It has no local database, authentication system, content editor, or functioning message-delivery backend.
@@ -19,37 +21,37 @@ Server-side rendering means content retrieval occurs at request time. There is n
 
 ## Repository map
 
-| Location | Responsibility |
-| --- | --- |
-| `pages/_app.tsx` | Wraps pages and imports global CSS |
-| `pages/index.tsx` | Fetches content, declares the page data type, and composes sections |
-| `pages/api/hello.ts` | Starter `/api/hello` route returning sample JSON |
-| `api/index.tsx` | Shared HTTP helper module; this directory does not define Next.js routes |
-| `components/` | Eleven presentation and interaction components |
-| `styles/globals.css` | Tailwind layers, shared classes, scrollbar and carousel overrides |
-| `styles/toastify.css` | Locally copied toast-library stylesheet |
-| `public/` | Favicon and starter Vercel asset |
-| `next.config.js` | Enables React Strict Mode and SWC minification |
-| `tailwind.config.js` | Content paths, custom animation, and scrollbar plugin |
-| `postcss.config.js` | Tailwind and Autoprefixer integration |
-| `tsconfig.json` | Strict TypeScript configuration |
-| `.eslintrc.json` | Extends `next/core-web-vitals` |
+| Location              | Responsibility                                                           |
+| --------------------- | ------------------------------------------------------------------------ |
+| `pages/_app.tsx`      | Wraps pages and imports global CSS                                       |
+| `pages/index.tsx`     | Fetches content, declares the page data type, and composes sections      |
+| `pages/api/hello.ts`  | Starter `/api/hello` route returning sample JSON                         |
+| `api/index.tsx`       | Shared HTTP helper module; this directory does not define Next.js routes |
+| `components/`         | Eleven presentation and interaction components                           |
+| `styles/globals.css`  | Tailwind layers, shared classes, scrollbar and carousel overrides        |
+| `styles/toastify.css` | Locally copied toast-library stylesheet                                  |
+| `public/`             | Favicon and starter Vercel asset                                         |
+| `next.config.js`      | Enables React Strict Mode and SWC minification                           |
+| `tailwind.config.js`  | Content paths, custom animation, and scrollbar plugin                    |
+| `postcss.config.js`   | Tailwind and Autoprefixer integration                                    |
+| `tsconfig.json`       | Strict TypeScript configuration                                          |
+| `.eslintrc.json`      | Extends `next/core-web-vitals`                                           |
 
 ## Component composition
 
-| Component | Behavior |
-| --- | --- |
-| `Header` | Social profile links and contact navigation |
-| `Hero` | Profile image, typewriter text, and anchor navigation |
-| `BackgroundCircle` | Decorative motion and CSS circle animations |
-| `About` | Biography title, description, and image |
-| `WorkExperience` | Responsive Swiper carousel of employment records |
-| `ExperienceCard` | Company details, dates, technology icons, and HTML bullet content |
-| `Skills` | Responsive skill grid and hover instructions |
-| `Skill` | Skill image and tooltip; proficiency markup is commented out |
-| `Projects` | Swiper carousel of project records |
-| `Project` | Screenshot, description, technologies, and external project link |
-| `ContactMe` | Contact information, controlled form fields, validation, and mailto navigation |
+| Component          | Behavior                                                                       |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `Header`           | Social profile links and contact navigation                                    |
+| `Hero`             | Profile image, typewriter text, and anchor navigation                          |
+| `BackgroundCircle` | Decorative motion and CSS circle animations                                    |
+| `About`            | Biography title, description, and image                                        |
+| `WorkExperience`   | Responsive Swiper carousel of employment records                               |
+| `ExperienceCard`   | Company details, dates, technology icons, and HTML bullet content              |
+| `Skills`           | Responsive skill grid and hover instructions                                   |
+| `Skill`            | Skill image and tooltip; proficiency markup is commented out                   |
+| `Projects`         | Swiper carousel of project records                                             |
+| `Project`          | Screenshot, description, technologies, and external project link               |
+| `ContactMe`        | Contact information, controlled form fields, validation, and mailto navigation |
 
 `Home` also renders the home anchor control, tooltip provider, and toast container.
 
@@ -57,14 +59,14 @@ Server-side rendering means content retrieval occurs at request time. There is n
 
 The external JSON contains these top-level fields:
 
-| Field | Used by the application |
-| --- | --- |
-| `url` | Base host for image paths |
-| `hero` | Image and `tags`, currently encoded as a JSON string |
-| `about` | Title, image, and description |
+| Field         | Used by the application                                        |
+| ------------- | -------------------------------------------------------------- |
+| `url`         | Base host for image paths                                      |
+| `hero`        | Image and `tags`, currently encoded as a JSON string           |
+| `about`       | Title, image, and description                                  |
 | `experiences` | Company, role, dates, technology stacks, and `key_points` HTML |
-| `skills` | Name, icon, and numeric expertise |
-| `works` | Project name, image, description, URL, and technology stacks |
+| `skills`      | Name, icon, and numeric expertise                              |
+| `works`       | Project name, image, description, URL, and technology stacks   |
 
 The live response observed during review contained three experiences, twelve skills, and three projects. It also supplied record IDs and metadata not consistently represented in local types.
 
