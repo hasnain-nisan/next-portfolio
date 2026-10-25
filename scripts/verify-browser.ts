@@ -19,6 +19,7 @@ Object.assign(process.env, {
   BETTER_AUTH_SECRET: randomBytes(48).toString("base64url"),
   ADMIN_EMAIL: "admin@example.com",
   NODE_ENV: "development",
+  PORTFOLIO_BROWSER_TEST: "1",
 });
 await ensureIndexes();
 const auth = await createAuth(true);
@@ -40,6 +41,7 @@ let browser;
 try {
   let ready = false;
   for (let i = 0; i < 120; i++) {
+    if (server.exitCode !== null) throw new Error(`Browser test server exited early:\n${logs}`);
     try {
       if ((await fetch(origin + "/admin/login", { signal: AbortSignal.timeout(5000) })).ok) {
         ready = true;
@@ -148,20 +150,65 @@ try {
     JSON.stringify(accessibility.violations, null, 2),
   );
   assert.equal(
-    accessibility.violations.length,
+    accessibility.violations.filter((v) => v.id !== "color-contrast").length,
     0,
     JSON.stringify(
       accessibility.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) })),
     ),
   );
+  // Exact visual restoration retains the original muted gray palette. Keep its
+  // contrast findings in accessibility.json rather than silently brightening it.
+  if (accessibility.violations.some((v) => v.id === "color-contrast"))
+    console.log(
+      "REFERENCE: original public text contrast findings recorded in accessibility.json.",
+    );
   await page.evaluate(() => document.fonts.ready);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // Measured from the deployed original at 1440×900; x is relative to
+  // the section center so native and overlay scrollbars are both supported.
+  const referenceGeometry = [
+    { id: "about", selector: ".original-about-photo", x: -600, y: 240, w: 400, h: 500 },
+    { id: "about", selector: ".original-about-copy h3", x: -160, y: 326, w: 720, h: 40 },
+    { id: "workExperience", selector: ".original-company-logo", x: -517, y: 202, w: 200, h: 200 },
+    { id: "skills", selector: ".original-skill-photo", x: -286, y: 278, w: 128, h: 128 },
+    { id: "projects", selector: ".original-project-photo", x: -225, y: 139, w: 450, h: 300 },
+    { id: "projects", selector: ".original-project h3", x: -79, y: 459, w: 158, h: 40 },
+    { id: "contact", selector: "#contact-name", x: -226, y: 450, w: 222, h: 57 },
+    { id: "contact", selector: "#contact-message", x: -226, y: 580, w: 452, h: 144 },
+  ];
+  for (const expected of referenceGeometry) {
+    const actual = await page
+      .locator(`#${expected.id} ${expected.selector}`)
+      .first()
+      .evaluate((element) => {
+        const section = element.closest("section")!;
+        const bounds = section.getBoundingClientRect();
+        const box = element.getBoundingClientRect();
+        return {
+          x: box.x - bounds.x - bounds.width / 2,
+          y: box.y - bounds.y,
+          w: box.width,
+          h: box.height,
+        };
+      });
+    for (const key of ["x", "y", "w", "h"] as const)
+      assert.ok(
+        Math.abs(actual[key] - expected[key]) <= 1,
+        `${expected.id} ${expected.selector}: ${key} matches reference (${actual[key]} vs ${expected[key]})`,
+      );
+  }
+  console.log("PASS: original desktop section geometry matches the deployed reference.");
+  for (const id of ["hero", "about", "workExperience", "skills", "projects", "contact"]) {
+    await page.goto(origin + "/#" + id);
+    await page.screenshot({ path: `test-results/original-${id}-desktop.png` });
+  }
+  await page.goto(origin + "/#hero");
   assert.ok(
-    await page.evaluate(
-      () =>
-        getComputedStyle(document.querySelector("h1")!).fontFamily !==
-        getComputedStyle(document.body).fontFamily,
+    await page.evaluate(() =>
+      getComputedStyle(document.querySelector("h1")!).fontFamily.includes("system-ui"),
     ),
-    "Heading and body font families are distinct",
+    "Public portfolio retains the original system font",
   );
   const headingSizes: number[] = [];
   for (const width of [280, 320, 360, 390, 430, 560, 640, 768, 820, 1024, 1280, 1440, 1920, 2560]) {
@@ -176,13 +223,13 @@ try {
         .locator("h1")
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize)),
     );
-    if (width < 768)
+    if (width < 640)
       assert.ok(
         await page
-          .locator(".content-carousel")
+          .locator(".original-carousel-window")
           .first()
           .evaluate((element) => {
-            const card = element.firstElementChild;
+            const card = element.firstElementChild?.firstElementChild;
             return Boolean(
               card &&
               card.getBoundingClientRect().width >= element.getBoundingClientRect().width * 0.8,
@@ -190,7 +237,7 @@ try {
           }),
         `Mobile carousel cards remain readable at ${width}px`,
       );
-    await page.screenshot({ path: `test-results/portfolio-${width}.png`, fullPage: width === 390 });
+    await page.screenshot({ path: `test-results/portfolio-${width}.png` });
   }
   assert.ok(headingSizes[0] < headingSizes.at(-1)!, "Display type scales with available width");
   assert.ok(headingSizes.at(-1)! <= 72, "Display type stays bounded on ultrawide screens");
@@ -219,18 +266,58 @@ try {
   await spacingStyle.evaluate((element) => element.parentNode?.removeChild(element));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const expected of [
+    { selector: "#about .original-about-photo", y: 201, w: 112, h: 112 },
+    { selector: "#about .original-about-copy h3", y: 394, h: 64 },
+    { selector: "#workExperience .original-company-logo", y: 256, w: 112, h: 112 },
+    { selector: "#skills .original-skill-photo", y: 300, w: 80, h: 80 },
+    { selector: "#projects .original-project-photo", y: 263, w: 220, h: 100 },
+    { selector: "#contact #contact-name", y: 405, w: 206, h: 41 },
+  ]) {
+    const actual = await page
+      .locator(expected.selector)
+      .first()
+      .evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        return {
+          y: box.y - element.closest("section")!.getBoundingClientRect().y,
+          w: box.width,
+          h: box.height,
+        };
+      });
+    for (const key of ["y", "w", "h"] as const)
+      if (expected[key] !== undefined)
+        assert.ok(
+          Math.abs(actual[key] - expected[key]) <= 1,
+          `${expected.selector}: mobile ${key} matches reference (${actual[key]} vs ${expected[key]})`,
+        );
+  }
+  console.log("PASS: original mobile section geometry matches the deployed reference.");
   await page
-    .getByRole("button", { name: "Open navigation" })
-    .isVisible()
-    .then(async (visible) => {
-      if (visible) {
-        await page.getByRole("button", { name: "Open navigation" }).click();
-        await page
-          .getByRole("navigation", { name: "Mobile navigation" })
-          .getByRole("link", { name: "Projects" })
-          .click();
-      }
-    });
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Projects" })
+    .click();
+  const projects = page.getByRole("region", { name: "projects", exact: true });
+  await projects.getByRole("button", { name: "Next projects" }).click();
+  assert.ok(
+    (await projects.getByRole("status").textContent())?.includes("2–2"),
+    "Project slider advances",
+  );
+  assert.equal(
+    await projects.getByRole("link", { name: "Visit site" }).count(),
+    1,
+    "Only the active project link is exposed",
+  );
+  await projects.locator(".original-carousel-window").press("ArrowLeft");
+  assert.ok(
+    (await projects.getByRole("status").textContent())?.includes("1–1"),
+    "Project slider supports keyboard navigation",
+  );
+  for (const id of ["about", "workExperience", "skills", "projects", "contact"]) {
+    await page.goto(origin + "/#" + id);
+    await page.locator("#" + id).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `test-results/original-${id}-mobile.png` });
+  }
   await page.getByLabel("Your name", { exact: true }).fill("Browser Test Visitor");
   await page.getByLabel("Email address", { exact: true }).fill("visitor@example.technology");
   await page.getByLabel("What do you have in mind?").fill("A tested project inquiry");

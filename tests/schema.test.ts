@@ -15,6 +15,9 @@ test("content rejects executable and credential-bearing URLs", () => {
     const data = structuredClone(initial);
     data.profile.image = url;
     assert.equal(portfolioSchema.safeParse(data).success, false);
+    const technology = structuredClone(initial);
+    technology.projects[0].technologies[0].icon = url;
+    assert.equal(portfolioSchema.safeParse(technology).success, false);
   }
 });
 test("content rejects unknown fields, invalid dates, duplicate IDs, and reversed dates", () => {

@@ -19,6 +19,7 @@ export default defineConfig([
   },
   globalIgnores([
     ".next/**",
+    ".next-browser-test/**",
     "node_modules/**",
     "next-env.d.ts",
     "playwright-report/**",

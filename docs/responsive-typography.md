@@ -1,5 +1,7 @@
 # Responsive layout and typography
 
+> The public layout and font changes described below were superseded by the [original design restoration](original-design.md). The public portfolio now keeps its original system font, full-screen sections, and animations. The admin studio retains the self-hosted font pairing and responsive controls. This document records the earlier responsive pass.
+
 Updated 25 October 2026. The charcoal-and-amber palette and portfolio section order are preserved.
 
 ## Typography decisions

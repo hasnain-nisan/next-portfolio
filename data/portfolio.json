@@ -27,16 +27,20 @@
       ],
       "technologies": [
         {
-          "name": "HTML 5"
+          "name": "HTML 5",
+          "icon": "https://i.ibb.co/fxSk9tN/html.webp"
         },
         {
-          "name": "CSS 3"
+          "name": "CSS 3",
+          "icon": "https://i.ibb.co/vHkmMC6/css.webp"
         },
         {
-          "name": "Laravel"
+          "name": "Laravel",
+          "icon": "https://i.ibb.co/LYpGspY/laravel.png"
         },
         {
-          "name": "React"
+          "name": "React",
+          "icon": "https://i.ibb.co/hC7XfrW/react.png"
         }
       ]
     },
@@ -55,19 +59,24 @@
       ],
       "technologies": [
         {
-          "name": "HTML 5"
+          "name": "HTML 5",
+          "icon": "https://i.ibb.co/fxSk9tN/html.webp"
         },
         {
-          "name": "CSS 3"
+          "name": "CSS 3",
+          "icon": "https://i.ibb.co/vHkmMC6/css.webp"
         },
         {
-          "name": "Javascript"
+          "name": "Javascript",
+          "icon": "https://i.ibb.co/tMZXBHv/js.png"
         },
         {
-          "name": "Laravel"
+          "name": "Laravel",
+          "icon": "https://i.ibb.co/LYpGspY/laravel.png"
         },
         {
-          "name": "React"
+          "name": "React",
+          "icon": "https://i.ibb.co/hC7XfrW/react.png"
         }
       ]
     },
@@ -85,16 +94,20 @@
       ],
       "technologies": [
         {
-          "name": "React"
+          "name": "React",
+          "icon": "https://i.ibb.co/hC7XfrW/react.png"
         },
         {
-          "name": "Next JS"
+          "name": "Next JS",
+          "icon": "https://i.ibb.co/7gp9x3w/next.png"
         },
         {
-          "name": "Node JS"
+          "name": "Node JS",
+          "icon": "https://i.ibb.co/FXr9fHh/node.webp"
         },
         {
-          "name": "Laravel"
+          "name": "Laravel",
+          "icon": "https://i.ibb.co/LYpGspY/laravel.png"
         }
       ]
     }
@@ -182,22 +195,28 @@
       "url": "https://hasnain-nisan-share-me.netlify.app/",
       "technologies": [
         {
-          "name": "CSS 3"
+          "name": "CSS 3",
+          "icon": "https://i.ibb.co/img/techStack/1667733899.png"
         },
         {
-          "name": "HTML 5"
+          "name": "HTML 5",
+          "icon": "https://i.ibb.co/img/techStack/1667733908.png"
         },
         {
-          "name": "React"
+          "name": "React",
+          "icon": "https://i.ibb.co/img/techStack/1667733922.png"
         },
         {
-          "name": "Laravel"
+          "name": "Laravel",
+          "icon": "https://i.ibb.co/img/techStack/1667734092.png"
         },
         {
-          "name": "PHP"
+          "name": "PHP",
+          "icon": "https://i.ibb.co/img/techStack/1667734103.png"
         },
         {
-          "name": "Javascript"
+          "name": "Javascript",
+          "icon": "https://i.ibb.co/img/techStack/1667734113.png"
         }
       ]
     },
@@ -209,13 +228,16 @@
       "url": "https://startling-sunflower-c2c1b7.netlify.app/",
       "technologies": [
         {
-          "name": "HTML5"
+          "name": "HTML5",
+          "icon": "https://i.ibb.co/fxSk9tN/html.webp"
         },
         {
-          "name": "CSS3"
+          "name": "CSS3",
+          "icon": "https://i.ibb.co/vHkmMC6/css.webp"
         },
         {
-          "name": "JavaScript"
+          "name": "JavaScript",
+          "icon": "https://i.ibb.co/tMZXBHv/js.png"
         }
       ]
     },
@@ -227,13 +249,16 @@
       "url": "https://comforting-manatee-229228.netlify.app/",
       "technologies": [
         {
-          "name": "HTML5"
+          "name": "HTML5",
+          "icon": "https://i.ibb.co/fxSk9tN/html.webp"
         },
         {
-          "name": "CSS3"
+          "name": "CSS3",
+          "icon": "https://i.ibb.co/vHkmMC6/css.webp"
         },
         {
-          "name": "JavaScript"
+          "name": "JavaScript",
+          "icon": "https://i.ibb.co/tMZXBHv/js.png"
         }
       ]
     }

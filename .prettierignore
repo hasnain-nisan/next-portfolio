@@ -1,5 +1,6 @@
 node_modules
 .next
+.next-browser-test
 .migration
 test-results
 package-lock.json

@@ -20,7 +20,7 @@ const date = z
     const d = new Date(v);
     return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
   }, "Use a valid date.");
-const technology = z.object({ name: text(80) }).strict();
+const technology = z.object({ name: text(80), icon: optionalUrl.optional() }).strict();
 export const experienceSchema = z
   .object({
     id,

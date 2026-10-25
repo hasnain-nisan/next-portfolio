@@ -20,7 +20,6 @@ export function Photo({
   fit?: "cover" | "contain";
 }) {
   const [failed, setFailed] = useState(false);
-  const optimized = src.startsWith("https://i.ibb.co/");
   return (
     <div className={cn("relative overflow-hidden bg-muted", className)}>
       {src && !failed ? (
@@ -30,7 +29,7 @@ export function Photo({
           fill
           sizes={sizes}
           priority={priority}
-          unoptimized={!optimized}
+          unoptimized
           className={fit === "contain" ? "object-contain p-2" : "object-cover"}
           onError={() => setFailed(true)}
         />

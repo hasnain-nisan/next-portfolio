@@ -10,6 +10,7 @@ This folder preserves the original review and documents the migrated application
 - [Current dependencies](dependencies-current.md)
 - [Security design](security.md)
 - [UI components](ui-components.md)
+- [Original design reference and restoration](original-design.md)
 - [Responsive layout and typography](responsive-typography.md)
 - [Migration verification](migration-verification.md)
 - [Setup and operations](../README.md)

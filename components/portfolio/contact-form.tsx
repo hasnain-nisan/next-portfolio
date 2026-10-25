@@ -1,6 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +12,12 @@ export function ContactForm({ enabled, email }: { enabled: boolean; email: strin
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (!enabled) {
+      const fields = new FormData(form);
+      const body = `Hi, my name is ${fields.get("name")}.\nReply to: ${fields.get("email")}\n\n${fields.get("message")}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(String(fields.get("subject")))}&body=${encodeURIComponent(body)}`;
+      return;
+    }
     setBusy(true);
     setFeedback(null);
     try {
@@ -33,45 +39,31 @@ export function ContactForm({ enabled, email }: { enabled: boolean; email: strin
       setBusy(false);
     }
   }
-  if (!enabled)
-    return (
-      <div className="contact-panel flex flex-col items-start justify-center gap-5 rounded-2xl border border-border bg-card">
-        <p className="portfolio-card-title font-medium">A conversation starts with hello.</p>
-        <p className="portfolio-card-body text-muted-foreground">
-          Tell me about your idea, your team, or what you&apos;re working on. Send me an email and
-          let&apos;s take it from there.
-        </p>
-        <Button asChild className="min-h-12">
-          <a href={`mailto:${email}`}>
-            Send an email <ArrowUpRight />
-          </a>
-        </Button>
-      </div>
-    );
   return (
-    <form
-      onSubmit={submit}
-      className="contact-panel space-y-5 rounded-2xl border border-border bg-card"
-    >
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} className="original-contact-form">
+      <div className="original-contact-row">
         <div className="space-y-2">
-          <Label htmlFor="contact-name">Your name</Label>
+          <Label className="sr-only" htmlFor="contact-name">
+            Your name
+          </Label>
           <Input
             id="contact-name"
             name="name"
-            placeholder="Name"
+            placeholder="Enter name"
             autoComplete="name"
             required
             maxLength={100}
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="contact-email">Email address</Label>
+          <Label className="sr-only" htmlFor="contact-email">
+            Email address
+          </Label>
           <Input
             id="contact-email"
             name="email"
             type="email"
-            placeholder="you@example.com"
+            placeholder="Enter email"
             autoComplete="email"
             required
             maxLength={254}
@@ -79,21 +71,25 @@ export function ContactForm({ enabled, email }: { enabled: boolean; email: strin
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="contact-subject">What do you have in mind?</Label>
+        <Label className="sr-only" htmlFor="contact-subject">
+          What do you have in mind?
+        </Label>
         <Input
           id="contact-subject"
           name="subject"
-          placeholder="A project, an opportunity, a hello…"
+          placeholder="Enter subject"
           required
           maxLength={200}
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="contact-message">Your message</Label>
+        <Label className="sr-only" htmlFor="contact-message">
+          Your message
+        </Label>
         <Textarea
           id="contact-message"
           name="message"
-          placeholder="Tell me a little about it."
+          placeholder="Enter message"
           className="min-h-36"
           required
           maxLength={5000}
@@ -111,12 +107,14 @@ export function ContactForm({ enabled, email }: { enabled: boolean; email: strin
           {feedback.message}
         </p>
       )}
-      <Button type="submit" disabled={busy} className="min-h-12 w-full sm:w-auto">
-        {busy ? <LoaderCircle className="animate-spin" /> : <ArrowUpRight />}
-        {busy ? "Sending…" : "Send message"}
+      <Button type="submit" disabled={busy} className="original-submit" aria-label="Send message">
+        {busy && <LoaderCircle className="animate-spin" />}
+        {busy ? "Sending…" : "Submit"}
       </Button>
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        Your message is stored privately for up to 90 days so I can reply.
+      <p className="sr-only">
+        {enabled
+          ? "Your message is stored privately for up to 90 days so I can reply."
+          : "Opens your email app to send your message."}
       </p>
     </form>
   );

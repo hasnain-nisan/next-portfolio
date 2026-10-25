@@ -178,22 +178,39 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
     );
   }
   function lines(path: Path, label: string, technologies = false) {
-    const values = valueAt(path) as string[] | { name: string }[];
+    const values = valueAt(path) as string[] | { name: string; icon?: string }[];
     return (
       <Field
         path={path.join(".")}
         label={label}
-        value={values.map((v) => (typeof v === "string" ? v : v.name)).join("\n")}
+        value={values
+          .map((v) =>
+            typeof v === "string" ? v : v.name + (v.icon !== undefined ? ` | ${v.icon}` : ""),
+          )
+          .join("\n")}
         multiline
         onChange={(value) =>
           edit(
             path,
             value === "" && technologies
               ? []
-              : value.split("\n").map((v) => (technologies ? { name: v } : v)),
+              : value.split("\n").map((v) => {
+                  if (!technologies) return v;
+                  const separator = v.indexOf("|");
+                  return separator < 0
+                    ? { name: v }
+                    : {
+                        name: v.slice(0, separator).trimEnd(),
+                        icon: v.slice(separator + 1).trimStart(),
+                      };
+                }),
           )
         }
-        help="One item per line. Remove empty lines before publishing."
+        help={
+          technologies
+            ? "One technology per line. Add an optional icon as Name | https://example.com/icon.png. Remove empty lines before publishing."
+            : "One item per line. Remove empty lines before publishing."
+        }
       />
     );
   }
