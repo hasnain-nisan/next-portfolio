@@ -35,9 +35,9 @@ export function ContactForm({ enabled, email }: { enabled: boolean; email: strin
   }
   if (!enabled)
     return (
-      <div className="flex flex-col items-start justify-center gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
-        <p className="text-2xl font-medium">A conversation starts with hello.</p>
-        <p className="text-sm leading-7 text-muted-foreground">
+      <div className="contact-panel flex flex-col items-start justify-center gap-5 rounded-2xl border border-border bg-card">
+        <p className="portfolio-card-title font-medium">A conversation starts with hello.</p>
+        <p className="portfolio-card-body text-muted-foreground">
           Tell me about your idea, your team, or what you&apos;re working on. Send me an email and
           let&apos;s take it from there.
         </p>
@@ -51,7 +51,7 @@ export function ContactForm({ enabled, email }: { enabled: boolean; email: strin
   return (
     <form
       onSubmit={submit}
-      className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8"
+      className="contact-panel space-y-5 rounded-2xl border border-border bg-card"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">

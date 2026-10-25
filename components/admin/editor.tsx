@@ -300,8 +300,8 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
   }
   return (
     <div className="min-h-svh bg-background">
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
+      <header className="studio-header sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl">
+        <div className="studio-header-row mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 py-3">
           <div className="flex items-center gap-3">
             <span className="flex size-10 items-center justify-center rounded-xl border border-primary/30 font-mono text-primary">
               N.
@@ -328,7 +328,7 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
         </div>
       </header>
       <div className="studio-layout mx-auto max-w-[1600px]">
-        <aside className="min-w-0 border-b border-border lg:sticky lg:top-[85px] lg:h-[calc(100svh-85px)] lg:border-r lg:border-b-0">
+        <aside className="studio-sidebar min-w-0 border-b border-border lg:border-r lg:border-b-0">
           <nav
             aria-label="Admin sections"
             className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:p-5"
@@ -374,12 +374,12 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
             )}
           </div>
         </aside>
-        <main className="min-w-0 px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+        <main className="studio-content min-w-0">
           <div className="mx-auto max-w-4xl">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="section-eyebrow">Your workspace</p>
-                <h2 className="mt-3 text-3xl font-semibold">{section.label}</h2>
+                <h2 className="studio-title mt-3 font-semibold">{section.label}</h2>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {section.description}
                 </p>

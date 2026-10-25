@@ -154,14 +154,29 @@ try {
       accessibility.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) })),
     ),
   );
-  for (const width of [360, 390, 768, 1024, 1440]) {
+  await page.evaluate(() => document.fonts.ready);
+  assert.ok(
+    await page.evaluate(
+      () =>
+        getComputedStyle(document.querySelector("h1")!).fontFamily !==
+        getComputedStyle(document.body).fontFamily,
+    ),
+    "Heading and body font families are distinct",
+  );
+  const headingSizes: number[] = [];
+  for (const width of [280, 320, 360, 390, 430, 560, 640, 768, 820, 1024, 1280, 1440, 1920, 2560]) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(200);
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       `No horizontal page overflow at ${width}px`,
     );
-    if (width < 640)
+    headingSizes.push(
+      await page
+        .locator("h1")
+        .evaluate((element) => parseFloat(getComputedStyle(element).fontSize)),
+    );
+    if (width < 768)
       assert.ok(
         await page
           .locator(".content-carousel")
@@ -177,6 +192,32 @@ try {
       );
     await page.screenshot({ path: `test-results/portfolio-${width}.png`, fullPage: width === 390 });
   }
+  assert.ok(headingSizes[0] < headingSizes.at(-1)!, "Display type scales with available width");
+  assert.ok(headingSizes.at(-1)! <= 72, "Display type stays bounded on ultrawide screens");
+  for (const viewport of [
+    { width: 568, height: 320 },
+    { width: 844, height: 390 },
+    { width: 1280, height: 720 },
+  ]) {
+    await page.setViewportSize(viewport);
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `Landscape layout fits ${viewport.width}×${viewport.height}`,
+    );
+  }
+  // Stress text-only enlargement and WCAG text-spacing overrides without hiding overflow.
+  await page.setViewportSize({ width: 640, height: 900 });
+  const spacingStyle = await page.addStyleTag({
+    content:
+      "html { font-size: 200% !important; } p, h1, h2, h3, label, a, button { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }",
+  });
+  assert.ok(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    "Enlarged and spaced text reflows without page overflow",
+  );
+  await page.screenshot({ path: "test-results/portfolio-enlarged-text.png" });
+  await spacingStyle.evaluate((element) => element.parentNode?.removeChild(element));
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page
     .getByRole("button", { name: "Open navigation" })
@@ -204,13 +245,28 @@ try {
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Confirm", exact: true }).click();
   await page.getByText("No messages yet").waitFor();
-  for (const width of [360, 768]) {
+  for (const width of [280, 320, 390, 768, 1024, 1440, 2560]) {
     await page.setViewportSize({ width, height: 900 });
     await page.screenshot({ path: `test-results/admin-${width}.png`, fullPage: true });
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       `No admin overflow at ${width}px`,
     );
+    for (const section of [
+      "Profile",
+      "Experience",
+      "Skills",
+      "Projects",
+      "Contact",
+      "Search & sharing",
+      "Account",
+    ]) {
+      await page.getByRole("button", { name: section, exact: true }).click();
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        `${section} admin section fits ${width}px`,
+      );
+    }
   }
   await page.getByRole("button", { name: "Projects", exact: true }).click();
   await page.getByLabel("Technologies", { exact: true }).first().fill("");

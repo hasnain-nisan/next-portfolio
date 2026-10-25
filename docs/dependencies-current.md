@@ -4,22 +4,24 @@ Updated 25 October 2026. Versions are pinned for reproducible installs.
 
 ## dependencies
 
-| Package                    | Version |
-| -------------------------- | ------- |
-| @better-auth/mongo-adapter | 1.7.13  |
-| better-auth                | 1.7.13  |
-| class-variance-authority   | 0.7.1   |
-| clsx                       | 2.1.1   |
-| lucide-react               | 1.61.0  |
-| mongodb                    | 7.7.0   |
-| next                       | 16.4.3  |
-| radix-ui                   | 1.8.1   |
-| react                      | 19.3.1  |
-| react-dom                  | 19.3.1  |
-| server-only                | 0.0.1   |
-| tailwind-merge             | 3.7.0   |
-| tw-animate-css             | 1.4.0   |
-| zod                        | 4.6.7   |
+| Package                            | Version |
+| ---------------------------------- | ------- |
+| @better-auth/mongo-adapter         | 1.7.13  |
+| @fontsource-variable/manrope       | 5.3.0   |
+| @fontsource-variable/source-sans-3 | 5.3.1   |
+| better-auth                        | 1.7.13  |
+| class-variance-authority           | 0.7.1   |
+| clsx                               | 2.1.1   |
+| lucide-react                       | 1.61.0  |
+| mongodb                            | 7.7.0   |
+| next                               | 16.4.3  |
+| radix-ui                           | 1.8.1   |
+| react                              | 19.3.1  |
+| react-dom                          | 19.3.1  |
+| server-only                        | 0.0.1   |
+| tailwind-merge                     | 3.7.0   |
+| tw-animate-css                     | 1.4.0   |
+| zod                                | 4.6.7   |
 
 ## devDependencies
 

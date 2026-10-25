@@ -12,19 +12,19 @@ const links = [
 export function Navigation({ name }: { name: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-background/95 backdrop-blur-xl">
-      <div className="page-width flex h-20 items-center justify-between gap-4">
+    <header className="site-header sticky top-0 z-40 border-b border-white/5 bg-background/95 backdrop-blur-xl">
+      <div className="site-nav-row page-width flex items-center justify-between">
         <a
           href="#hero"
           aria-label={`${name}, home`}
-          className="flex items-center gap-3 font-semibold tracking-tight"
+          className="flex min-h-11 min-w-0 items-center gap-3 font-semibold tracking-tight"
         >
-          <span className="flex size-10 items-center justify-center rounded-xl border border-primary/30 font-mono text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 font-mono text-primary">
             N.
           </span>
-          <span className="hidden sm:inline">{name}</span>
+          <span className="hidden max-w-[16rem] truncate sm:inline">{name}</span>
         </a>
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main navigation" className="hidden shrink-0 items-center gap-5 lg:flex">
           {links.map(([label, id]) => (
             <a
               key={id}
@@ -35,7 +35,7 @@ export function Navigation({ name }: { name: string }) {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Button asChild variant="outline" className="min-h-11">
             <a href="#contact">
               Let&apos;s talk <ArrowUpRight />
@@ -44,7 +44,7 @@ export function Navigation({ name }: { name: string }) {
           <Button
             variant="ghost"
             size="icon"
-            className="size-11 md:hidden"
+            className="size-11 lg:hidden"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -58,7 +58,7 @@ export function Navigation({ name }: { name: string }) {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="page-width grid gap-1 border-t border-border py-4 md:hidden"
+          className="page-width grid max-h-[calc(100svh-var(--header-height))] gap-1 overflow-y-auto border-t border-border py-3 lg:hidden"
         >
           {links.map(([label, id]) => (
             <a

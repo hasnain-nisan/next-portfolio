@@ -20,14 +20,12 @@ function Heading({
   description?: string;
 }) {
   return (
-    <div className="mb-12 flex items-start justify-between gap-6">
-      <div>
+    <div className="section-intro flex items-start justify-between">
+      <div className="min-w-0">
         <p className="section-eyebrow">{label}</p>
         <h2 className="section-heading">{title}</h2>
         {description && (
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-            {description}
-          </p>
+          <p className="portfolio-copy mt-4 max-w-[60ch] text-muted-foreground">{description}</p>
         )}
       </div>
       <span
@@ -44,7 +42,7 @@ function Technologies({ items }: { items: { name: string }[] }) {
     <ul className="flex flex-wrap gap-2" aria-label="Technologies">
       {items.map((t, i) => (
         <li key={`${t.name}-${i}`}>
-          <Badge variant="secondary" className="font-normal">
+          <Badge variant="secondary" className="max-w-full text-left font-normal whitespace-normal">
             {t.name}
           </Badge>
         </li>
@@ -93,11 +91,11 @@ export function PortfolioView({
             <div className="absolute size-[52rem] rounded-full border border-white/5" />
             <div className="absolute size-[70rem] rounded-full border border-white/5" />
           </div>
-          <div className="page-width flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center py-20 text-center sm:py-24">
+          <div className="hero-content page-width flex flex-col items-center justify-center text-center">
             {p.profile.available && (
               <Badge
                 variant="outline"
-                className="mb-8 gap-2 rounded-full border-primary/25 px-4 py-2 text-xs text-muted-foreground"
+                className="mb-6 max-w-full gap-2 rounded-full border-primary/25 px-3 py-2 text-xs whitespace-normal text-muted-foreground"
               >
                 <span className="size-1.5 rounded-full bg-primary" />
                 Available for new opportunities
@@ -106,16 +104,14 @@ export function PortfolioView({
             <Photo
               src={p.profile.image}
               alt={p.profile.name}
-              className="mb-8 size-28 rounded-full border-4 border-background ring-1 ring-primary/40 sm:size-36"
+              className="hero-portrait rounded-full border-4 border-background ring-1 ring-primary/40"
               priority
               sizes="144px"
             />
-            <p className="text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground sm:text-sm">
+            <p className="hero-greeting max-w-full font-medium uppercase text-muted-foreground">
               Hello, I&apos;m {p.profile.name}
             </p>
-            <h1 className="mt-6 max-w-4xl text-4xl leading-[1.12] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-              {p.profile.headline}
-            </h1>
+            <h1 className="hero-title mt-5 font-semibold">{p.profile.headline}</h1>
             <div className="mt-6 flex max-w-2xl flex-wrap justify-center gap-x-5 gap-y-2">
               {p.profile.tags.map((tag, i) => (
                 <span key={i} className="font-mono text-sm text-primary sm:text-base">
@@ -123,7 +119,7 @@ export function PortfolioView({
                 </span>
               ))}
             </div>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="hero-actions">
               <Button asChild className="min-h-12 rounded-full px-7">
                 <a href="#projects">
                   Explore my work <ArrowUpRight />
@@ -154,8 +150,8 @@ export function PortfolioView({
         </section>
         <section id="about" className="portfolio-section page-width">
           <Heading number="01" label="About me" title="The person behind the code." />
-          <div className="grid items-start gap-10 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div className="relative mx-auto w-full max-w-md">
+          <div className="about-layout items-start">
+            <div className="about-portrait relative mx-auto w-full">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-primary/30"
@@ -167,12 +163,12 @@ export function PortfolioView({
                 sizes="(max-width: 768px) 90vw, 400px"
               />
             </div>
-            <div className="min-w-0">
+            <div className="about-copy min-w-0">
               <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Code2 />
               </div>
-              <h3 className="text-2xl leading-snug font-medium sm:text-3xl">{p.about.title}</h3>
-              <div className="mt-6 space-y-5 text-base leading-8 text-muted-foreground">
+              <h3 className="about-subtitle font-medium">{p.about.title}</h3>
+              <div className="portfolio-copy mt-5 space-y-5 text-muted-foreground">
                 {p.about.description
                   .split(/\r?\n/)
                   .filter((s) => s.trim())
@@ -201,8 +197,8 @@ export function PortfolioView({
             {p.experiences.length ? (
               <ContentCarousel label="work experiences" className="experience-carousel">
                 {p.experiences.map((e) => (
-                  <Card key={e.id} className="min-w-0 snap-start border-white/10 bg-card">
-                    <CardContent className="flex h-full flex-col gap-6 p-6 sm:p-8">
+                  <Card key={e.id} className="min-w-0 snap-start border-white/10 bg-card py-0">
+                    <CardContent className="portfolio-card-content flex h-full flex-col">
                       <div className="flex items-center gap-4">
                         <Photo
                           src={e.logo}
@@ -214,12 +210,12 @@ export function PortfolioView({
                         <p className="text-sm text-muted-foreground">{e.company}</p>
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold">{e.position}</h3>
+                        <h3 className="portfolio-card-title font-semibold">{e.position}</h3>
                         <p className="mt-3 font-mono text-xs text-primary">
                           {period(e.startDate, e.endDate)}
                         </p>
                       </div>
-                      <ul className="flex-1 space-y-3 text-sm leading-6 text-muted-foreground">
+                      <ul className="portfolio-card-body flex-1 space-y-3 text-muted-foreground">
                         {e.points.map((point, i) => (
                           <li key={i} className="flex gap-3">
                             <span
@@ -247,11 +243,11 @@ export function PortfolioView({
             title="Tools I turn ideas into reality with."
             description="A practical mix of frontend, backend, and everything in between."
           />
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+          <div className="skills-grid">
             {p.skills.map((s) => (
               <Card
                 key={s.id}
-                className="min-w-0 border-white/10 transition-colors hover:border-primary/40"
+                className="min-w-0 border-white/10 py-0 transition-colors hover:border-primary/40"
               >
                 <CardContent className="p-4 sm:p-6">
                   <Photo
@@ -261,7 +257,7 @@ export function PortfolioView({
                     sizes="56px"
                     fit="contain"
                   />
-                  <h3 className="break-words text-sm font-medium sm:text-base">{s.name}</h3>
+                  <h3 className="break-words text-base leading-snug font-medium">{s.name}</h3>
                   <div
                     className="mt-4 h-1 overflow-hidden rounded-full bg-muted"
                     role="meter"
@@ -294,21 +290,21 @@ export function PortfolioView({
                 {p.projects.map((w, i) => (
                   <Card
                     key={w.id}
-                    className="min-w-0 snap-start gap-0 overflow-hidden border-white/10 pt-0"
+                    className="min-w-0 snap-start gap-0 overflow-hidden border-white/10 py-0"
                   >
                     <Photo
                       src={w.image}
                       alt={`${w.name} project preview`}
                       className="aspect-video w-full border-b border-border"
                     />
-                    <CardContent className="flex flex-1 flex-col gap-5 p-5 sm:p-8">
+                    <CardContent className="portfolio-card-content flex flex-1 flex-col">
                       <div className="flex items-start justify-between gap-4">
-                        <h3 className="text-2xl font-semibold">{w.name}</h3>
+                        <h3 className="portfolio-card-title min-w-0 font-semibold">{w.name}</h3>
                         <span aria-hidden="true" className="pt-1 font-mono text-xs text-primary">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                       </div>
-                      <p className="flex-1 whitespace-pre-line text-sm leading-7 text-muted-foreground">
+                      <p className="portfolio-card-body flex-1 whitespace-pre-line text-muted-foreground">
                         {w.description}
                       </p>
                       <Technologies items={w.technologies} />
@@ -328,9 +324,9 @@ export function PortfolioView({
         </section>
         <section id="contact" className="portfolio-section page-width">
           <Heading number="05" label="Get in touch" title="Let’s build something together." />
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div>
-              <p className="max-w-md text-lg leading-8 text-muted-foreground">
+          <div className="contact-layout">
+            <div className="min-w-0">
+              <p className="portfolio-copy max-w-md text-muted-foreground">
                 Have an idea worth building? A team I should meet? I&apos;d love to hear from you.
               </p>
               <div className="mt-10 space-y-6">

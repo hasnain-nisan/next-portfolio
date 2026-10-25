@@ -9,7 +9,7 @@ export default async function LoginPage() {
   const configured = isConfigured();
   if (configured && (await adminSession(await headers()))) redirect("/admin");
   return (
-    <main className="subtle-grid flex min-h-svh items-center justify-center px-5 py-12">
+    <main className="subtle-grid flex min-h-svh items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
       <div className="w-full max-w-md">
         <Link
           href="/"
@@ -22,7 +22,7 @@ export default async function LoginPage() {
         </Link>
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-9">
           <p className="section-eyebrow">Private workspace</p>
-          <h1 className="mt-4 text-3xl font-semibold">Welcome back.</h1>
+          <h1 className="studio-title mt-4 font-semibold">Welcome back.</h1>
           <p className="mt-3 mb-8 text-sm leading-6 text-muted-foreground">
             Manage your story, projects, and conversations.
           </p>
