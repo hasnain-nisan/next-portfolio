@@ -7,6 +7,25 @@ export function PortfolioMotion({ children }: { children: React.ReactNode }) {
     const node = root.current;
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     node.classList.add("original-motion-enabled");
+
+    // The hero is visible on first paint, so start its portrait reveal directly
+    // instead of waiting for an observer notification from the scroll container.
+    const portrait = node.querySelector('[data-reveal="portrait"]');
+    portrait?.classList.add("original-revealed");
+
+    const revealAll = () => {
+      node.querySelectorAll("[data-reveal]").forEach((element) =>
+        element.classList.add("original-revealed"),
+      );
+    };
+
+    // Keep the content visible in older browsers that do not implement
+    // IntersectionObserver; the decorative CSS and typewriter still animate.
+    if (!("IntersectionObserver" in window)) {
+      revealAll();
+      return () => node.classList.remove("original-motion-enabled");
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries)
@@ -19,7 +38,9 @@ export function PortfolioMotion({ children }: { children: React.ReactNode }) {
       },
       { root: node, threshold: 0 },
     );
-    node.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    node.querySelectorAll('[data-reveal]:not([data-reveal="portrait"])').forEach((element) =>
+      observer.observe(element),
+    );
     return () => {
       observer.disconnect();
       node.classList.remove("original-motion-enabled");

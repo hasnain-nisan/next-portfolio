@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import type { Portfolio } from "@/lib/schema";
 import { Navigation } from "./navigation";
 import { Photo } from "./photo";
@@ -147,7 +146,7 @@ export function PortfolioView({
                       <Technologies items={e.technologies} skills={p.skills} />
                       <p className="original-period">
                         <span>{e.startDate.replaceAll("-", "/")}</span>
-                        <ArrowRight aria-hidden="true" />
+                        <OriginalIcon name="arrow-right" />
                         <span>{e.endDate ? e.endDate.replaceAll("-", "/") : "Present"}</span>
                       </p>
                       <div
