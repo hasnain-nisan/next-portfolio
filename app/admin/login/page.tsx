@@ -7,7 +7,17 @@ import { LoginForm } from "@/components/admin/login-form";
 
 export default async function LoginPage() {
   const configured = isConfigured();
-  if (configured && (await adminSession(await headers()))) redirect("/admin");
+  let databaseUnavailable = false;
+  if (configured) {
+    let hasSession = false;
+    try {
+      hasSession = Boolean(await adminSession(await headers()));
+    } catch (error) {
+      databaseUnavailable = true;
+      console.error("Could not check the admin session; database access failed.", error);
+    }
+    if (hasSession) redirect("/admin");
+  }
   return (
     <main className="subtle-grid flex min-h-svh items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
       <div className="w-full max-w-md">
@@ -26,7 +36,19 @@ export default async function LoginPage() {
           <p className="mt-3 mb-8 text-sm leading-6 text-muted-foreground">
             Manage your story, projects, and conversations.
           </p>
-          {configured ? (
+          {databaseUnavailable ? (
+            <div
+              role="alert"
+              className="rounded-xl border border-destructive/30 bg-destructive/5 p-5 text-sm leading-7"
+            >
+              <p className="font-medium">Admin sign-in is temporarily unavailable.</p>
+              <p className="mt-2 text-muted-foreground">
+                The app could not check your sign-in session. Check MongoDB Atlas connectivity,
+                the DNS resolver used by Node.js, and your server setup, then reload this page.
+                See the Next.js terminal for the exact connection error.
+              </p>
+            </div>
+          ) : configured ? (
             <LoginForm />
           ) : (
             <div

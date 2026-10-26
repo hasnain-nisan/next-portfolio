@@ -1940,6 +1940,168 @@
   line-height: 1.55;
 }
 
+/* Keep mobile scrolling snapped to section boundaries without centering content in empty space. */
+@media (max-width: 767px) {
+  .original-portfolio {
+    scroll-snap-type: y mandatory;
+  }
+
+  .original-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  #about.original-section,
+  #projects.original-section {
+    height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  #about .original-section-inner,
+  #projects .original-section-inner {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  #about .original-section-inner {
+    justify-content: flex-start;
+    padding-top: clamp(7.5rem, 13.5svh, 8rem);
+    padding-bottom: clamp(4rem, 8svh, 5rem);
+    gap: clamp(0.875rem, 2.5svh, 1.375rem);
+  }
+
+  #workExperience .original-section-inner {
+    justify-content: center;
+    padding-top: clamp(7.5rem, 13.5svh, 8rem);
+    padding-bottom: clamp(4rem, 8svh, 5rem);
+    gap: clamp(1rem, 2.5svh, 1.5rem);
+  }
+
+  #workExperience .original-section-label,
+  #skills .original-section-label {
+    position: static;
+    margin: 0;
+  }
+
+  #skills .original-section-inner {
+    justify-content: center;
+    padding-top: clamp(7.5rem, 13.5svh, 8rem);
+    padding-bottom: clamp(4rem, 8svh, 5rem);
+    gap: clamp(1rem, 2.5svh, 1.5rem);
+  }
+
+  #workExperience .original-carousel {
+    width: min(90%, 30rem);
+    margin-inline: auto;
+  }
+
+  #projects .original-section-inner {
+    justify-content: flex-start;
+    padding-top: clamp(7.5rem, 13.5svh, 8rem);
+    padding-bottom: clamp(3rem, 5svh, 3.5rem);
+  }
+
+  #projects .original-project {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: clamp(0.75rem, 2svh, 1rem) clamp(1rem, 5vw, 1.5rem)
+      clamp(2.5rem, 5svh, 3rem);
+  }
+
+  #projects .original-project-description {
+    height: clamp(7rem, 21svh, 12rem);
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.5rem;
+    scrollbar-color: #f7ab0a44 transparent;
+  }
+
+  #about .original-about-description {
+    height: clamp(12rem, 38svh, 22rem);
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.5rem;
+    scrollbar-color: #f7ab0a44 transparent;
+  }
+
+  #contact .original-section-inner {
+    padding-bottom: clamp(2.5rem, 5svh, 3rem);
+  }
+
+  #contact .original-contact-content {
+    gap: clamp(1rem, 2.5svh, 1.375rem);
+  }
+
+  .original-project-carousel .original-carousel-prev,
+  .original-project-carousel .original-carousel-next {
+    top: clamp(5.75rem, 14svh, 8rem);
+  }
+
+  #skills .original-skills {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .original-home {
+    inset: auto auto max(0.75rem, env(safe-area-inset-bottom)) 50%;
+    transform: translateX(-50%);
+  }
+
+  @media (max-height: 700px) {
+    #workExperience .original-section-inner {
+      padding-top: 5.5rem;
+      padding-bottom: 3rem;
+      gap: 0.75rem;
+    }
+
+    #workExperience .original-experience-card {
+      padding-block: 0.75rem;
+      gap: 0.625rem;
+    }
+
+    #workExperience .original-points {
+      height: 18svh;
+      max-height: 7rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    #contact .original-section-inner {
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+    }
+
+    #contact .original-contact-content {
+      gap: 1rem;
+    }
+
+    #contact .original-contact-form textarea {
+      height: 6rem;
+      min-height: 6rem;
+    }
+
+    #projects .original-section-inner {
+      padding-top: 7rem;
+      padding-bottom: 2rem;
+    }
+
+    #projects .original-project {
+      padding-bottom: 1.5rem;
+    }
+
+    #projects .original-project > [data-reveal="project-image"] {
+      aspect-ratio: 16 / 9;
+    }
+
+    #projects .original-project-description {
+      height: clamp(6rem, 18svh, 7rem);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .original-portfolio {
     scroll-behavior: auto;
