@@ -9,23 +9,16 @@
   scroll-behavior: smooth;
   background: #242424;
   color: #d1d5db;
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  --portfolio-display-font: var(--font-display), Arial, Helvetica, sans-serif;
+  --portfolio-body-font: var(--font-body), Arial, Helvetica, sans-serif;
+  font-family: var(--portfolio-body-font);
   line-height: 1.5;
   scrollbar-color: #f7ab0a66 transparent;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
 }
-.original-portfolio :is(h1, h2, h3, h4, input, textarea, button) {
-  font-family: inherit;
+.original-portfolio :is(h1, h2, h3, h4) {
+  font-family: var(--portfolio-display-font);
 }
 .original-portfolio :is(h1, h2, h3, h4, p) {
   text-wrap: wrap;
@@ -1790,6 +1783,163 @@
     min-height: max(36rem, calc(100svh - 7rem));
   }
 }
+/* Shared typography roles: Manrope for display, Source Sans 3 for reading/UI. */
+.original-portfolio {
+  font-family: var(--portfolio-body-font);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.6;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+
+.original-portfolio :is(h1, h2, h3, h4) {
+  font-family: var(--portfolio-display-font);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.original-portfolio :is(input, textarea, button) {
+  font-family: var(--portfolio-body-font);
+  letter-spacing: 0;
+}
+
+.original-name {
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(0.75rem, 0.68rem + 0.35vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.24em, 0.8vw, 0.72em);
+  line-height: 1.4;
+}
+
+.original-portfolio .original-typewriter {
+  position: relative;
+  z-index: 3;
+  font-family: var(--portfolio-body-font);
+  font-size: clamp(1.5rem, 1rem + 3.1vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.original-typewriter > span[aria-hidden="true"] {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.3em;
+  background: #242424;
+  box-shadow: 0 0 1.1rem 0.45rem #242424;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.original-hero-nav a {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+  background: #242424;
+  box-shadow: 0 0 0.9rem 0.35rem #242424;
+}
+
+.original-section-label {
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(0.95rem, 0.8rem + 0.75vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.3em, 0.8vw, 0.65em);
+  line-height: 1.35;
+}
+
+.original-hero-nav a,
+.original-visit,
+.original-contact-form .original-submit {
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(0.6875rem, 0.65rem + 0.15vw, 0.8125rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+}
+
+.original-about-copy h3 {
+  font-size: clamp(1.35rem, 1.05rem + 1.45vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.original-about-description,
+.original-points,
+.original-project-description {
+  font-family: var(--portfolio-body-font);
+  font-size: clamp(0.9rem, 0.86rem + 0.22vw, 1.05rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.65;
+}
+
+.original-experience-copy h3,
+.original-project h3,
+.original-contact h3 {
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(1.25rem, 1.05rem + 1.1vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.original-company {
+  font-family: var(--portfolio-display-font);
+  font-size: clamp(1rem, 0.92rem + 0.55vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.original-period,
+.original-skills-hint,
+.original-tech-name,
+.original-skill-tip,
+.original-contact-details :is(a, p),
+.original-contact-notice {
+  font-family: var(--portfolio-body-font);
+}
+
+.original-period {
+  font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.original-skills-hint {
+  font-size: clamp(0.6875rem, 0.64rem + 0.18vw, 0.8125rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.08em, 0.35vw, 0.18em);
+  line-height: 1.5;
+}
+
+.original-tech-name,
+.original-skill-tip {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.original-contact-details :is(a, p) {
+  font-size: clamp(0.9rem, 0.84rem + 0.25vw, 1.0625rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.55;
+}
+
+.original-contact-form :is(input, textarea) {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .original-portfolio {
     scroll-behavior: auto;
