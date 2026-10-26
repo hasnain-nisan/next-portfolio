@@ -46,6 +46,7 @@ export function PortfolioView({
   messagesEnabled: boolean;
 }) {
   const titleWords = p.about.title.split(" ");
+  const heroTags = p.profile.tags.map((tag) => tag.replace(/-/g, " "));
   return (
     <PortfolioMotion>
       <a href="#main-content" className="original-skip">
@@ -72,7 +73,7 @@ export function PortfolioView({
               />
             </div>
             <p className="original-name">{p.profile.name}</p>
-            <Typewriter words={p.profile.tags} fallback={p.profile.headline} />
+            <Typewriter words={heroTags} fallback={p.profile.headline} />
             <nav aria-label="Main navigation" className="original-hero-nav">
               {[
                 ["About", "about"],
