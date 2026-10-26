@@ -10,7 +10,7 @@ These controls address specific risks; they do not establish immunity to attacks
 - Server pages and protected route handlers independently verify the current session and email allowlist.
 - Cookie session caching is disabled. Sessions expire after eight hours.
 - Cookies are HttpOnly, SameSite=Lax, and Secure on HTTPS.
-- Passwords require 14–128 characters. Password changes verify the current password and revoke other sessions.
+- Passwords require 8–128 characters. Password changes verify the current password and revoke other sessions.
 - Recovery requires privileged CLI/database access; there is no public reset-email endpoint.
 
 ## API and data boundaries

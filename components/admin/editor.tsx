@@ -731,7 +731,7 @@ function Account({
               type="password"
               autoComplete="new-password"
               required
-              minLength={14}
+              minLength={8}
               maxLength={128}
             />
           </div>
@@ -743,13 +743,13 @@ function Account({
               type="password"
               autoComplete="new-password"
               required
-              minLength={14}
+              minLength={8}
               maxLength={128}
             />
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          Use a unique password of at least 14 characters.
+          Use a unique password of at least 8 characters.
         </p>
         {message && (
           <p role="status" className="text-sm">

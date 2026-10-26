@@ -33,7 +33,7 @@ Open [localhost:3000](http://localhost:3000). Without configuration, the public 
    npm run content:seed
    ```
 
-Provisioning prompts for a hidden password of 14–128 characters. Public signup remains disabled. Seeding inserts only missing content and never overwrites an existing portfolio.
+Provisioning prompts for a hidden password of 8–128 characters. Public signup remains disabled. Seeding inserts only missing content and never overwrites an existing portfolio.
 
 Restart the development server after environment changes. Open [the admin login](http://localhost:3000/admin/login).
 

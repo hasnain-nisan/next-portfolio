@@ -6,9 +6,10 @@ import { readPassword } from "./password";
 async function main() {
   const env = getServerEnv();
   const password =
-    process.env.ADMIN_PASSWORD || (await readPassword("Replacement password (hidden): "));
-  if (password.length < 14 || password.length > 128)
-    throw new Error("Password must contain 14–128 characters.");
+    process.env.ADMIN_PASSWORD ||
+    (await readPassword("Replacement password (hidden, at least 8 characters): "));
+  if (password.length < 8 || password.length > 128)
+    throw new Error("Password must contain 8–128 characters.");
   if (
     !process.env.ADMIN_PASSWORD &&
     password !== (await readPassword("Confirm replacement password (hidden): "))

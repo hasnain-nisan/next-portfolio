@@ -19,7 +19,7 @@ export async function createAuth(provisioning = false) {
     emailAndPassword: {
       enabled: true,
       disableSignUp: !provisioning,
-      minPasswordLength: 14,
+      minPasswordLength: 8,
       maxPasswordLength: 128,
       autoSignIn: false,
     },
