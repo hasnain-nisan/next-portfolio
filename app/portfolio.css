@@ -1328,6 +1328,468 @@
     max-height: 400px;
   }
 }
+/* Responsive sizing keeps the original charcoal/amber composition and motion. */
+@media (max-width: 767px) {
+  .original-portfolio {
+    scroll-snap-type: y proximity;
+    scrollbar-gutter: auto;
+  }
+
+  .original-header {
+    height: 72px;
+    margin-bottom: -72px;
+    padding-inline: clamp(0.75rem, 4vw, 1.25rem);
+  }
+
+  .original-header a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .original-header svg {
+    width: clamp(2rem, 8vw, 2.5rem);
+    height: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .original-socials {
+    gap: clamp(0.125rem, 1.5vw, 0.5rem);
+  }
+
+  .original-hero {
+    min-height: max(100svh, 36rem);
+    height: auto;
+    padding: clamp(5rem, 13svh, 7rem) 0 clamp(2rem, 6svh, 3rem);
+  }
+
+  .original-hero-inner {
+    padding: 1rem clamp(0.75rem, 4vw, 1.5rem) 0;
+  }
+
+  .original-hero-inner > [data-reveal="portrait"] {
+    margin-bottom: clamp(1.25rem, 4vh, 2rem);
+  }
+
+  .original-portrait {
+    width: clamp(5rem, 22vw, 9rem);
+    height: clamp(5rem, 22vw, 9rem);
+  }
+
+  .original-name {
+    max-width: 100%;
+    font-size: clamp(0.75rem, 2.8vw, 0.875rem);
+    letter-spacing: clamp(0.3rem, 2vw, 0.75rem);
+    padding-inline: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .original-typewriter {
+    width: min(100%, 42rem);
+    padding-inline: clamp(0.5rem, 4vw, 1.5rem);
+    font-size: clamp(1.35rem, 6vw, 2.5rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .original-cursor {
+    margin-left: clamp(0.25rem, 2vw, 0.75rem);
+  }
+
+  .original-hero-nav {
+    width: min(100%, 32rem);
+    gap: 0.25rem;
+    padding-top: clamp(0.75rem, 3vh, 1.25rem);
+  }
+
+  .original-hero-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: clamp(0.625rem, 3vw, 1.25rem);
+    font-size: clamp(0.625rem, 2.5vw, 0.75rem);
+    letter-spacing: 0.08em;
+  }
+
+  .original-rings {
+    top: clamp(4.5rem, 14svh, 6.5rem);
+  }
+
+  .original-rings i:nth-child(1) {
+    width: clamp(7.5rem, 36vw, 12.5rem);
+    height: clamp(7.5rem, 36vw, 12.5rem);
+  }
+
+  .original-rings i:nth-child(2) {
+    width: clamp(11rem, 54vw, 18rem);
+    height: clamp(11rem, 54vw, 18rem);
+  }
+
+  .original-rings i:nth-child(3) {
+    width: clamp(15rem, 72vw, 24rem);
+    height: clamp(15rem, 72vw, 24rem);
+  }
+
+  .original-rings i:nth-child(4) {
+    width: clamp(19rem, 88vw, 30rem);
+    height: clamp(19rem, 88vw, 30rem);
+  }
+
+  .original-rings i:nth-child(5) {
+    width: clamp(23rem, 106vw, 36rem);
+    height: clamp(23rem, 106vw, 36rem);
+  }
+
+  .original-section:not(.original-hero) {
+    height: auto;
+    min-height: 100svh;
+    scroll-snap-align: start;
+  }
+
+  .original-section-inner {
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding: clamp(6.5rem, 15svh, 8rem) clamp(1rem, 5vw, 2rem)
+      clamp(4rem, 8svh, 5.5rem);
+    justify-content: center;
+    gap: clamp(1.25rem, 4vh, 2rem);
+  }
+
+  #workExperience .original-section-inner,
+  #skills .original-section-inner,
+  #contact .original-section-inner {
+    padding-top: clamp(7rem, 17svh, 8.5rem);
+  }
+
+  .original-section-label {
+    top: clamp(4.5rem, 10svh, 5.5rem);
+    padding-inline: 0.5rem;
+    font-size: clamp(0.95rem, 3.2vw, 1.25rem);
+    letter-spacing: clamp(0.35rem, 1.8vw, 0.75rem);
+    line-height: 1.35;
+  }
+
+  .original-about {
+    gap: clamp(1rem, 3vh, 1.5rem);
+  }
+
+  .original-about-photo-wrap {
+    margin: 0 auto;
+  }
+
+  .original-about-photo {
+    width: clamp(7rem, 32vw, 12rem);
+    height: clamp(7rem, 32vw, 12rem);
+    border-radius: 50%;
+  }
+
+  .original-about-copy {
+    width: min(100%, 38rem);
+    padding: 0;
+  }
+
+  .original-about-copy h3 {
+    top: 0;
+    margin: 0 0 clamp(1rem, 3vh, 1.5rem);
+    font-size: clamp(1.25rem, 4.8vw, 1.75rem);
+    line-height: 1.25;
+  }
+
+  .original-about-description {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    line-height: 1.65;
+  }
+
+  #workExperience .original-section-inner {
+    padding-inline: clamp(0.75rem, 3vw, 1.25rem);
+  }
+
+  .original-carousel {
+    width: 100%;
+  }
+
+  .original-experience-card {
+    margin-top: 0;
+    padding: clamp(1rem, 4vw, 1.5rem) clamp(2.5rem, 9vw, 3.25rem);
+    gap: clamp(0.75rem, 2.5vh, 1.25rem);
+  }
+
+  .original-company-logo {
+    width: clamp(5rem, 20vw, 7rem);
+    height: clamp(5rem, 20vw, 7rem);
+  }
+
+  .original-experience-copy h3 {
+    font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .original-company {
+    font-size: clamp(1rem, 3.8vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .original-technologies {
+    gap: clamp(0.375rem, 2vw, 0.625rem);
+  }
+
+  .original-tech-icon {
+    width: clamp(1.75rem, 8vw, 2.5rem);
+    height: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .original-period {
+    gap: 0.5rem;
+    padding-block: 0.5rem 0.75rem;
+    font-size: clamp(0.75rem, 2.8vw, 0.9rem);
+  }
+
+  .original-period svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .original-points {
+    height: auto;
+    max-height: min(28svh, 13rem);
+    font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+    line-height: 1.5;
+  }
+
+  .original-points ul {
+    padding-left: 1.1rem;
+  }
+
+  .original-carousel-prev,
+  .original-carousel-next {
+    width: 2rem;
+    height: 3rem;
+  }
+
+  #skills .original-section-inner {
+    gap: clamp(1rem, 3vh, 1.5rem);
+  }
+
+  .original-skills-hint {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(0.65rem, 2.5vw, 0.8rem);
+    letter-spacing: clamp(0.08rem, 0.7vw, 0.2rem);
+    line-height: 1.5;
+  }
+
+  .original-skills {
+    display: grid;
+    width: min(100%, 36rem);
+    grid-template-columns: repeat(auto-fit, minmax(clamp(3.5rem, 17vw, 6rem), 1fr));
+    justify-items: center;
+    gap: clamp(0.75rem, 3vw, 1.25rem);
+    max-height: min(58svh, 30rem);
+    margin: 0;
+    overflow-x: hidden;
+    padding: 0.25rem;
+  }
+
+  .original-skill,
+  .original-skill-photo {
+    width: clamp(3.5rem, 17vw, 6rem);
+    height: clamp(3.5rem, 17vw, 6rem);
+  }
+
+  .original-skill-photo img {
+    padding: clamp(0.375rem, 2vw, 0.625rem);
+  }
+
+  #projects .original-section-inner {
+    padding-inline: clamp(0.75rem, 3vw, 1.25rem);
+  }
+
+  .original-project {
+    height: auto;
+    min-height: calc(100svh - 7rem);
+    gap: 0;
+    padding: clamp(5.75rem, 13svh, 7rem) clamp(2.5rem, 9vw, 3.25rem) 3rem;
+  }
+
+  .original-project-photo {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .original-project > [data-reveal="project-image"] {
+    flex: 0 0 auto;
+    width: min(100%, 24rem);
+    aspect-ratio: 3 / 2;
+  }
+
+  .original-project h3 {
+    margin-bottom: clamp(1rem, 3vh, 1.5rem);
+    font-size: clamp(1.25rem, 4.8vw, 1.75rem);
+    line-height: 1.25;
+  }
+
+  .original-project .original-technologies {
+    margin-bottom: clamp(1rem, 3vh, 1.5rem);
+  }
+
+  .original-project-description {
+    width: 100%;
+    max-height: none;
+    padding-inline: 0;
+    margin-bottom: clamp(1rem, 3vh, 1.5rem);
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .original-project-description p {
+    padding: 0;
+  }
+
+  .original-visit {
+    min-height: 44px;
+    padding-inline: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  #contact .original-section-inner {
+    padding-inline: clamp(1rem, 5vw, 2rem);
+  }
+
+  .original-contact-content {
+    width: min(100%, 32rem);
+    margin-top: 0;
+    gap: clamp(1.25rem, 4vh, 2rem);
+    padding: 0;
+  }
+
+  .original-contact h3 {
+    margin: 0;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .original-contact-details {
+    gap: clamp(0.75rem, 2vh, 1rem);
+  }
+
+  .original-contact-details :is(a, p) {
+    justify-content: flex-start;
+    gap: clamp(0.625rem, 3vw, 1rem);
+    font-size: clamp(0.875rem, 3vw, 1rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .original-contact-details svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .original-contact-form {
+    width: 100%;
+    padding-top: 0.5rem;
+  }
+
+  .original-contact-form :is(input, textarea) {
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  .original-contact-form textarea {
+    height: 7rem;
+  }
+
+  .original-contact-form .original-submit {
+    min-height: 44px;
+    padding-block: 0.75rem;
+  }
+
+  .original-home {
+    position: fixed;
+    inset: auto clamp(0.75rem, 4vw, 1.25rem) max(0.75rem, env(safe-area-inset-bottom)) auto;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+
+  .original-home a {
+    width: 44px;
+    height: 44px;
+    background: #242424ed;
+    box-shadow: 0 2px 12px #0006;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .original-section-inner {
+    padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .original-section-label {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    letter-spacing: clamp(0.75rem, 1.6vw, 1.25rem);
+  }
+
+  .original-typewriter {
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .original-about {
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .original-about-photo {
+    width: clamp(13rem, 32vw, 24rem);
+    height: clamp(18rem, 40vw, 31.25rem);
+  }
+
+  .original-about-copy {
+    padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .original-experience-card {
+    padding-inline: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .original-project-photo {
+    width: min(36vw, 28rem);
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .original-contact-content {
+    width: min(100%, 32rem);
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+  }
+}
+
+@media (max-height: 650px) and (min-width: 768px) {
+  .original-section:not(.original-hero) {
+    height: auto;
+  }
+
+  .original-section-inner {
+    height: auto;
+    padding-block: 7rem 4rem;
+  }
+
+  .original-project {
+    height: auto;
+    min-height: max(36rem, calc(100svh - 7rem));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .original-portfolio {
     scroll-behavior: auto;
