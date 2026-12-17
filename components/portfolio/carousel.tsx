@@ -16,7 +16,7 @@ export function ContentCarousel({
   const start = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
     if (!experience) return;
-    const tablet = window.matchMedia("(min-width: 640px)"),
+    const tablet = window.matchMedia("(min-width: 768px)"),
       desktop = window.matchMedia("(min-width: 1150px)");
     const update = () => setVisible(desktop.matches ? 3 : tablet.matches ? 2 : 1);
     update();

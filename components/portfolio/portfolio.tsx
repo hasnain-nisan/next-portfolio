@@ -18,7 +18,10 @@ function Technologies({
     <ul className="original-technologies" aria-label="Technologies">
       {items.map((item, i) => {
         const skill = skills.find((s) => normalize(s.name) === normalize(item.name));
-        const icon = item.icon || skill?.icon;
+        // The legacy techStack URLs serve an ImgBB error graphic.
+        const icon = item.icon?.startsWith("https://i.ibb.co/img/techStack/")
+          ? skill?.icon
+          : item.icon || skill?.icon;
         return (
           <li key={`${item.name}-${i}`} title={item.name}>
             {icon ? (

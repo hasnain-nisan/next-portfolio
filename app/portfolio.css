@@ -861,9 +861,6 @@
     height: 288px;
     font-size: 1rem;
   }
-  .original-experience-carousel .original-slide {
-    flex-basis: calc((100% - 50px) / 2);
-  }
   .original-experience-card {
     padding: 40px 20px;
     gap: 28px;
@@ -922,6 +919,9 @@
   }
 }
 @media (min-width: 768px) {
+  .original-experience-carousel .original-slide {
+    flex-basis: calc((100% - 50px) / 2);
+  }
   .original-get-in-touch span {
     display: inline;
   }
@@ -1442,8 +1442,7 @@
     width: 100%;
     height: auto;
     min-height: 100svh;
-    padding: clamp(6.5rem, 15svh, 8rem) clamp(1rem, 5vw, 2rem)
-      clamp(4rem, 8svh, 5.5rem);
+    padding: clamp(6.5rem, 15svh, 8rem) clamp(1rem, 5vw, 2rem) clamp(4rem, 8svh, 5.5rem);
     justify-content: center;
     gap: clamp(1.25rem, 4vh, 2rem);
   }
@@ -1768,21 +1767,6 @@
   }
 }
 
-@media (max-height: 650px) and (min-width: 768px) {
-  .original-section:not(.original-hero) {
-    height: auto;
-  }
-
-  .original-section-inner {
-    height: auto;
-    padding-block: 7rem 4rem;
-  }
-
-  .original-project {
-    height: auto;
-    min-height: max(36rem, calc(100svh - 7rem));
-  }
-}
 /* Shared typography roles: Manrope for display, Source Sans 3 for reading/UI. */
 .original-portfolio {
   font-family: var(--portfolio-body-font);
@@ -2005,8 +1989,7 @@
   #projects .original-project {
     justify-content: flex-start;
     min-height: 0;
-    padding: clamp(0.75rem, 2svh, 1rem) clamp(1rem, 5vw, 1.5rem)
-      clamp(2.5rem, 5svh, 3rem);
+    padding: clamp(0.75rem, 2svh, 1rem) clamp(1rem, 5vw, 1.5rem) clamp(2.5rem, 5svh, 3rem);
   }
 
   #projects .original-project-description {
@@ -2099,6 +2082,226 @@
     #projects .original-project-description {
       height: clamp(6rem, 18svh, 7rem);
     }
+  }
+}
+
+/* Short laptop windows: align labels with the header and reserve the home row. */
+@media (min-width: 768px) and (max-height: 820px) {
+  .original-section {
+    scroll-snap-align: start;
+  }
+
+  .original-hero {
+    padding-top: 2rem;
+  }
+
+  .original-section-inner {
+    height: auto;
+    min-height: 100svh;
+    padding-block: 5.5rem 4rem;
+  }
+
+  .original-section-label {
+    top: 45px;
+    transform: translateY(-50%);
+    padding-left: 0.5em;
+    color: #9ca3af;
+  }
+
+  .original-about {
+    gap: 4vw;
+    max-width: 1200px;
+  }
+
+  .original-about-photo {
+    width: min(30vw, 56svh, 25rem);
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .original-about-copy {
+    padding: 0;
+  }
+
+  .original-about-copy h3 {
+    top: 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .original-about-description {
+    height: auto;
+    max-height: max(12rem, 100svh - 14.5rem);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .original-experience-card {
+    padding-block: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .original-company-logo {
+    width: clamp(5rem, 16svh, 9rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .original-experience-copy h3 {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .original-tech-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .original-points {
+    height: clamp(8rem, 24svh, 10rem);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .original-experience-carousel:has(.original-carousel-next) {
+    width: calc(100% - 3rem);
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 1149px) {
+    .original-experience-card {
+      padding-block: 0.75rem;
+    }
+  }
+
+  .original-experience-carousel .original-carousel-prev {
+    left: -3rem;
+  }
+
+  .original-experience-carousel .original-carousel-next {
+    right: -3rem;
+  }
+
+  .original-carousel-dots {
+    bottom: -2.5rem;
+  }
+
+  #skills .original-section-inner {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .original-skills-hint {
+    position: static;
+  }
+
+  .original-skills {
+    max-height: max(16rem, 100svh - 12rem);
+    padding: 2rem 1rem 0;
+    gap: 2rem;
+  }
+
+  .original-skill,
+  .original-skill-photo {
+    width: clamp(4.5rem, 17svh, 8rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .original-project-band {
+    height: 48svh;
+    top: 28%;
+    transform: skewY(-8deg);
+  }
+
+  .original-project {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    height: auto;
+    gap: 1rem 4vw;
+    padding: 1rem 3.5rem;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .original-project > [data-reveal] {
+    grid-row: 1 / 5;
+    width: 100%;
+    margin: 0;
+  }
+
+  .original-project-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .original-project h3,
+  .original-project .original-technologies,
+  .original-project-description {
+    margin: 0;
+    padding: 0;
+  }
+
+  .original-project-description {
+    max-height: max(9rem, 100svh - 23rem);
+  }
+
+  .original-contact-content {
+    padding: 0;
+    gap: 1.25rem;
+  }
+
+  .original-contact-details {
+    gap: 0.5rem;
+  }
+
+  .original-contact-form {
+    padding-top: 0;
+  }
+
+  .original-contact-form :is(input, textarea) {
+    padding: 0.625rem 1rem;
+  }
+
+  .original-contact-form textarea {
+    height: clamp(5rem, 15svh, 8rem);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) and (max-height: 820px) {
+  .original-about-photo {
+    width: 20svh;
+    height: 20svh;
+  }
+
+  #workExperience .original-carousel {
+    margin-bottom: 2rem;
+  }
+
+  .original-company-logo {
+    width: 14svh;
+    height: 14svh;
+  }
+
+  #workExperience .original-points {
+    height: 8rem;
+    max-height: 8rem;
+  }
+
+  .original-carousel-dots {
+    bottom: -2.5rem;
+  }
+
+  .original-skills {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  #projects .original-project > [data-reveal="project-image"] {
+    width: min(100%, 42svh);
+    aspect-ratio: 16 / 9;
+  }
+
+  #projects .original-project > * {
+    margin-bottom: 0.75rem;
   }
 }
 
