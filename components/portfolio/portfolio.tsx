@@ -3,7 +3,7 @@ import { Navigation } from "./navigation";
 import { Photo } from "./photo";
 import { ContentCarousel } from "./carousel";
 import { ContactForm } from "./contact-form";
-import { PortfolioMotion, Typewriter } from "./motion";
+import { HeroIntro, PortfolioMotion } from "./motion";
 import { OriginalIcon } from "./icons";
 
 function Technologies({
@@ -59,24 +59,15 @@ export function PortfolioView({
       <main id="main-content">
         <section id="hero" className="original-section original-hero" aria-label="Introduction">
           <div className="original-hero-inner">
-            <div className="original-rings" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div data-reveal="portrait">
+            <HeroIntro name={p.profile.name} words={heroTags} fallback={p.profile.headline}>
               <Photo
                 src={p.profile.image}
                 alt={p.profile.name}
                 className="original-portrait"
-                sizes="(min-width: 768px) 192px, (min-width: 640px) 128px, 80px"
+                sizes="clamp(80px, min(25vw, 28svh), 192px)"
                 priority
               />
-            </div>
-            <p className="original-name">{p.profile.name}</p>
-            <Typewriter words={heroTags} fallback={p.profile.headline} />
+            </HeroIntro>
             <nav aria-label="Main navigation" className="original-hero-nav">
               {[
                 ["About", "about"],
@@ -275,11 +266,11 @@ export function PortfolioView({
           </div>
         </section>
       </main>
-      <footer className="original-home">
+      {/* <footer className="original-home">
         <a href="#hero" aria-label="Back to top">
           <OriginalIcon name="home" />
         </a>
-      </footer>
+      </footer> */}
     </PortfolioMotion>
   );
 }

@@ -14,9 +14,9 @@ export function PortfolioMotion({ children }: { children: React.ReactNode }) {
     portrait?.classList.add("original-revealed");
 
     const revealAll = () => {
-      node.querySelectorAll("[data-reveal]").forEach((element) =>
-        element.classList.add("original-revealed"),
-      );
+      node
+        .querySelectorAll("[data-reveal]")
+        .forEach((element) => element.classList.add("original-revealed"));
     };
 
     // Keep the content visible in older browsers that do not implement
@@ -38,9 +38,9 @@ export function PortfolioMotion({ children }: { children: React.ReactNode }) {
       },
       { root: node, threshold: 0 },
     );
-    node.querySelectorAll('[data-reveal]:not([data-reveal="portrait"])').forEach((element) =>
-      observer.observe(element),
-    );
+    node
+      .querySelectorAll('[data-reveal]:not([data-reveal="portrait"])')
+      .forEach((element) => observer.observe(element));
     return () => {
       observer.disconnect();
       node.classList.remove("original-motion-enabled");
@@ -52,53 +52,71 @@ export function PortfolioMotion({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-export function Typewriter({ words, fallback }: { words: string[]; fallback: string }) {
-  const [text, setText] = useState("");
-  const key = JSON.stringify(words.length ? words : [fallback]);
+
+// Each typing phase controls both the visible text and the gold outline.
+function heroFrame(step: number, length: number) {
+  if (step < length) {
+    return { count: step, ring: step < length / 2 ? 0 : 1, delay: step ? 95 : 180 };
+  }
+  if (step === length) return { count: length, ring: 2, delay: 800 };
+  if (step === length + 1) return { count: length, ring: 3, delay: 800 };
+  if (step === length + 2) return { count: length, ring: 4, delay: 220 };
+
+  const count = Math.max(0, 2 * length + 2 - step);
+  return { count, ring: count > length / 2 ? 4 : "fade", delay: count ? 55 : 550 };
+}
+
+export function HeroIntro({
+  name,
+  words,
+  fallback,
+  children,
+}: {
+  name: string;
+  words: string[];
+  fallback: string;
+  children: React.ReactNode;
+}) {
+  const phrases = words.map((word) => word.trim()).filter(Boolean);
+  if (!phrases.length) phrases.push(fallback);
+  const [{ index, step }, setFrame] = useState({ index: 0, step: 0 });
+  const letters = Array.from(phrases[index] || fallback);
+  const length = letters.length;
+
+  const { count, ring, delay } = heroFrame(step, length);
+
   useEffect(() => {
-    const items: string[] = JSON.parse(key);
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let word = 0,
-      length = 0,
-      deleting = false,
-      timer: ReturnType<typeof setTimeout>;
-    function tick() {
-      length += deleting ? -1 : 1;
-      setText(items[word].slice(0, length));
-      let delay = deleting ? 50 : 80;
-      if (length === items[word].length && !deleting) {
-        deleting = true;
-        delay = 2000;
-      } else if (length === 0 && deleting) {
-        deleting = false;
-        word = (word + 1) % items.length;
-        delay = 80;
+    if (!length) return;
+    const timer = setTimeout(() => {
+      if (step > 0 && count === 0) {
+        setFrame({ index: (index + 1) % phrases.length, step: 0 });
+      } else {
+        setFrame({ index, step: step + 1 });
       }
-      timer = setTimeout(tick, delay);
-    }
-    function updatePreference() {
-      clearTimeout(timer);
-      word = 0;
-      length = 0;
-      deleting = false;
-      if (preference.matches) setText(items[0]);
-      else timer = setTimeout(tick, 80);
-    }
-    preference.addEventListener("change", updatePreference);
-    timer = setTimeout(preference.matches ? updatePreference : tick, preference.matches ? 0 : 80);
-    return () => {
-      clearTimeout(timer);
-      preference.removeEventListener("change", updatePreference);
-    };
-  }, [key]);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [index, step, length, phrases.length, delay, count]);
+
   return (
-    <h1 className="original-typewriter">
-      <span className="sr-only">{words.join(". ") || fallback}</span>
-      <span aria-hidden="true">
-        {text}
-        <span className="original-cursor">|</span>
-      </span>
-      <noscript>{words[0] || fallback}</noscript>
-    </h1>
+    <>
+      <div data-reveal="portrait">
+        <div className="original-rings" data-ring={ring} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        {children}
+      </div>
+      <p className="original-name">{name}</p>
+      <h1 className="original-typewriter">
+        <span className="sr-only">{phrases.join(". ")}</span>
+        <span aria-hidden="true">
+          {letters.slice(0, count).join("")}
+          <span className="original-cursor">|</span>
+        </span>
+        <noscript>{phrases[0]}</noscript>
+      </h1>
+    </>
   );
 }
