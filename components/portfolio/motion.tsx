@@ -1,15 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-function subscribeToMotionPreference(callback: () => void) {
-  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
-}
-
-function getMotionPreference() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+import { useEffect, useRef, useState } from "react";
 
 export function PortfolioMotion({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -82,20 +72,13 @@ export function HeroIntro({
   const phrases = words.map((word) => word.trim()).filter(Boolean);
   if (!phrases.length) phrases.push(fallback);
   const [{ index, step }, setFrame] = useState({ index: 0, step: 0 });
-  const reducedMotion = useSyncExternalStore(
-    subscribeToMotionPreference,
-    getMotionPreference,
-    () => false,
-  );
   const letters = Array.from(phrases[index] || fallback);
   const length = letters.length;
 
-  const { count, ring, delay } = reducedMotion
-    ? { count: length, ring: 0, delay: 0 }
-    : heroFrame(step, length);
+  const { count, ring, delay } = heroFrame(step, length);
 
   useEffect(() => {
-    if (!length || reducedMotion) return;
+    if (!length) return;
     const timer = setTimeout(() => {
       if (step > 0 && count === 0) {
         setFrame({ index: (index + 1) % phrases.length, step: 0 });
@@ -104,12 +87,13 @@ export function HeroIntro({
       }
     }, delay);
     return () => clearTimeout(timer);
-  }, [index, step, length, phrases.length, delay, count, reducedMotion]);
+  }, [index, step, length, phrases.length, delay, count]);
 
   return (
     <>
       <div data-reveal="portrait">
         <div className="original-rings" data-ring={ring} aria-hidden="true">
+          <span className="original-ring-highlight" />
           <i />
           <i />
           <i />
@@ -122,7 +106,7 @@ export function HeroIntro({
         <span className="sr-only">{phrases.join(". ")}</span>
         <span aria-hidden="true">
           {letters.slice(0, count).join("")}
-          <span className="original-cursor">|</span>
+          <span className="original-cursor" />
         </span>
         <noscript>{phrases[0]}</noscript>
       </h1>
