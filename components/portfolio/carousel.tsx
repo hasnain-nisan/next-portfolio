@@ -15,27 +15,96 @@ export function ContentCarousel({
   const slides = Children.toArray(children);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(1);
-  const start = useRef<{ x: number; y: number } | null>(null);
+  const windowRef = useRef<HTMLDivElement>(null);
+  const indexRef = useRef(0);
+  const requested = useRef<number | null>(null);
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const grouped = experience || cards;
+
   useEffect(() => {
     if (!grouped) return;
-    const tablet = window.matchMedia("(min-width: 768px)"),
-      desktop = window.matchMedia("(min-width: 1150px)");
-    const update = () => setVisible(desktop.matches ? 3 : tablet.matches ? 2 : 1);
+    const tablet = window.matchMedia("(min-width: 768px)");
+    const update = () => setVisible(tablet.matches ? 2 : 1);
     update();
     tablet.addEventListener("change", update);
-    desktop.addEventListener("change", update);
     return () => {
       tablet.removeEventListener("change", update);
-      desktop.removeEventListener("change", update);
     };
   }, [grouped]);
+
   const shown = Math.max(1, Math.min(visible, slides.length));
-  const max = Math.max(0, slides.length - shown),
-    active = Math.min(index, max);
-  function move(direction: number) {
-    setIndex(Math.max(0, Math.min(max, active + direction)));
+  const max = Math.max(0, slides.length - shown);
+  const active = Math.min(index, max);
+
+  function positionFor(i: number) {
+    const viewport = windowRef.current;
+    const track = viewport?.firstElementChild;
+    const slide = track?.children[i];
+    if (!viewport || !track || !slide) return 0;
+    return Math.min(
+      viewport.scrollWidth - viewport.clientWidth,
+      slide.getBoundingClientRect().left - track.getBoundingClientRect().left,
+    );
   }
+
+  function select(i: number) {
+    const next = Math.max(0, Math.min(max, i));
+    const viewport = windowRef.current;
+    if (!viewport) return;
+    indexRef.current = next;
+    requested.current = next;
+    setIndex(next);
+    viewport.scrollTo({
+      left: positionFor(next),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+
+  function syncFromScroll() {
+    const viewport = windowRef.current;
+    if (!viewport) return;
+    let nearest = 0;
+    let distance = Infinity;
+    for (let i = 0; i <= max; i++) {
+      const delta = Math.abs(viewport.scrollLeft - positionFor(i));
+      if (delta < distance) {
+        nearest = i;
+        distance = delta;
+      }
+    }
+    indexRef.current = nearest;
+    setIndex(nearest);
+  }
+
+  useEffect(() => {
+    const viewport = windowRef.current;
+    if (!viewport) return;
+    const next = Math.min(indexRef.current, max);
+    requested.current = null;
+    indexRef.current = next;
+    setIndex(next);
+    const track = viewport.firstElementChild;
+    const slide = track?.children[next];
+    if (track && slide) {
+      viewport.scrollTo({
+        left: Math.min(
+          viewport.scrollWidth - viewport.clientWidth,
+          slide.getBoundingClientRect().left - track.getBoundingClientRect().left,
+        ),
+        behavior: "instant",
+      });
+    }
+  }, [shown, max]);
+
+  useEffect(
+    () => () => {
+      if (scrollTimer.current) clearTimeout(scrollTimer.current);
+    },
+    [],
+  );
+
   return (
     <div
       className={`original-carousel ${cards ? "original-skills-carousel" : experience ? "original-experience-carousel" : "original-project-carousel"}`}
@@ -44,6 +113,7 @@ export function ContentCarousel({
       aria-roledescription="carousel"
     >
       <div
+        ref={windowRef}
         className="original-carousel-window"
         tabIndex={0}
         aria-label={`${label}, use arrow keys or swipe to browse`}
@@ -51,39 +121,27 @@ export function ContentCarousel({
           if (event.target !== event.currentTarget) return;
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
-            move(event.key === "ArrowRight" ? 1 : -1);
+            select(indexRef.current + (event.key === "ArrowRight" ? 1 : -1));
           }
         }}
-        onPointerDown={(event) => {
-          if (
-            event.button !== 0 ||
-            (event.target as Element).closest("a,button,input,textarea,summary,select,label")
-          )
-            return;
-          start.current = { x: event.clientX, y: event.clientY };
-          event.currentTarget.setPointerCapture(event.pointerId);
+        onPointerDown={() => {
+          requested.current = null;
         }}
-        onPointerUp={(event) => {
-          if (start.current !== null) {
-            const delta = start.current.x - event.clientX;
-            if (Math.abs(delta) > 40 && Math.abs(delta) > Math.abs(start.current.y - event.clientY))
-              move(delta > 0 ? 1 : -1);
-            start.current = null;
-          }
+        onWheel={() => {
+          requested.current = null;
         }}
-        onPointerCancel={() => {
-          start.current = null;
+        onScroll={() => {
+          if (requested.current === null) syncFromScroll();
+          if (scrollTimer.current) clearTimeout(scrollTimer.current);
+          scrollTimer.current = setTimeout(() => {
+            requested.current = null;
+            syncFromScroll();
+          }, 160);
         }}
-        onDragStart={(event) => event.preventDefault()}
       >
         <div
           className="original-carousel-track"
-          style={
-            {
-              "--visible-slides": shown,
-              transform: `translateX(calc(-${active} * ((100% + var(--carousel-gap, 50px)) / ${shown})))`,
-            } as CSSProperties
-          }
+          style={{ "--visible-slides": shown } as CSSProperties}
         >
           {slides.map((slide, i) => (
             <div
@@ -101,7 +159,7 @@ export function ContentCarousel({
         <>
           <button
             className="original-carousel-prev"
-            onClick={() => move(-1)}
+            onClick={() => select(indexRef.current - 1)}
             disabled={active === 0}
             aria-label={`Previous ${label}`}
           >
@@ -111,7 +169,7 @@ export function ContentCarousel({
           </button>
           <button
             className="original-carousel-next"
-            onClick={() => move(1)}
+            onClick={() => select(indexRef.current + 1)}
             disabled={active === max}
             aria-label={`Next ${label}`}
           >
@@ -119,20 +177,18 @@ export function ContentCarousel({
               <path d="m3 1 21 21L3 43" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>
-          {grouped && (
-            <div className="original-carousel-dots">
-              {Array.from({ length: max + 1 }, (_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setIndex(i)}
-                  aria-label={`Show ${label} ${i + 1}`}
-                  aria-current={i === active ? "true" : undefined}
-                >
-                  <span />
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="original-carousel-dots">
+            {Array.from({ length: max + 1 }, (_, i) => (
+              <button
+                key={i}
+                onClick={() => select(i)}
+                aria-label={`Show ${label} ${i + 1}`}
+                aria-current={i === active ? "true" : undefined}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
         </>
       )}
       <span className="sr-only" role="status" aria-live="polite">

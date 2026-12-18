@@ -217,8 +217,8 @@
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  border: 2px solid #f7ab0a;
-  box-shadow: 0 0 12px #f7ab0a80, inset 0 0 8px #f7ab0a40;
+  border: 1px solid #f7ab0a;
+  box-shadow: 0 0 7px #f7ab0a55, inset 0 0 3px #f7ab0a26;
   opacity: 0;
   transition: opacity 650ms ease-in-out;
 }
@@ -3062,5 +3062,54 @@
   }
   #hero .original-hero-nav {
     padding-top: 0.5rem;
+  }
+}
+
+/* Native horizontal scrolling provides touch swiping and snap points. */
+.original-portfolio .original-carousel-window {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: auto;
+}
+.original-carousel-window::-webkit-scrollbar {
+  display: none;
+}
+.original-portfolio .original-carousel-track {
+  transition: none;
+}
+.original-carousel-window .original-slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.original-project-carousel .original-carousel-track {
+  gap: 0;
+}
+.original-project-carousel {
+  margin-bottom: 2.75rem;
+}
+.original-project-carousel .original-carousel-dots {
+  bottom: -2.75rem;
+}
+.original-carousel-dots button {
+  width: 28px;
+}
+.original-portfolio:has(.skills-content) {
+  scroll-snap-type: y mandatory;
+  scroll-padding-block: 0;
+}
+.original-portfolio .original-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.original-portfolio :is(.original-inner-scroll, .skills-card, .original-points) {
+  overscroll-behavior-y: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .original-portfolio:has(.skills-content) {
+    scroll-behavior: auto;
   }
 }
