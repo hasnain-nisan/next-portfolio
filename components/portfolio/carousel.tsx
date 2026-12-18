@@ -14,6 +14,7 @@ export function ContentCarousel({
 }) {
   const slides = Children.toArray(children);
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "previous" | null>(null);
   const [visible, setVisible] = useState(1);
   const windowRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef(0);
@@ -51,6 +52,9 @@ export function ContentCarousel({
     const next = Math.max(0, Math.min(max, i));
     const viewport = windowRef.current;
     if (!viewport) return;
+    if (next !== indexRef.current) {
+      setDirection(next > indexRef.current ? "next" : "previous");
+    }
     indexRef.current = next;
     requested.current = next;
     setIndex(next);
@@ -73,6 +77,9 @@ export function ContentCarousel({
         nearest = i;
         distance = delta;
       }
+    }
+    if (nearest !== indexRef.current) {
+      setDirection(nearest > indexRef.current ? "next" : "previous");
     }
     indexRef.current = nearest;
     setIndex(nearest);
@@ -147,6 +154,13 @@ export function ContentCarousel({
             <div
               key={i}
               className="original-slide"
+              data-enter={
+                direction === "next" && i === active + shown - 1
+                  ? "next"
+                  : direction === "previous" && i === active
+                    ? "previous"
+                    : undefined
+              }
               inert={i < active || i >= active + shown}
               aria-hidden={i < active || i >= active + shown || undefined}
             >
