@@ -105,7 +105,7 @@ function ContactForm({
       {!modal && <h4>Send a message</h4>}
       <div className="original-contact-row">
         <div className="original-contact-field">
-          <Label htmlFor={`${prefix}-name`}>Your name</Label>
+          <Label className="sr-only" htmlFor={`${prefix}-name`}>Your name</Label>
           <Input
             id={`${prefix}-name`}
             name="name"
@@ -116,7 +116,7 @@ function ContactForm({
           />
         </div>
         <div className="original-contact-field">
-          <Label htmlFor={`${prefix}-email`}>Email address</Label>
+          <Label className="sr-only" htmlFor={`${prefix}-email`}>Email address</Label>
           <Input
             id={`${prefix}-email`}
             name="email"
@@ -129,7 +129,7 @@ function ContactForm({
         </div>
       </div>
       <div className="original-contact-field">
-        <Label htmlFor={`${prefix}-subject`}>Subject</Label>
+        <Label className="sr-only" htmlFor={`${prefix}-subject`}>Subject</Label>
         <Input
           id={`${prefix}-subject`}
           name="subject"
@@ -139,7 +139,7 @@ function ContactForm({
         />
       </div>
       <div className="original-contact-field">
-        <Label htmlFor={`${prefix}-message`}>Your message</Label>
+        <Label className="sr-only" htmlFor={`${prefix}-message`}>Your message</Label>
         <Textarea
           id={`${prefix}-message`}
           name="message"
@@ -166,11 +166,11 @@ function ContactForm({
         {busy ? "Sending…" : "Send message"}
         {!busy && <ArrowRight aria-hidden="true" />}
       </Button>
-      <p className="original-contact-note">
-        {enabled
-          ? "Your message is stored privately for up to 90 days so I can reply."
-          : "Opens your email app to send your message."}
-      </p>
+      {enabled && (
+        <p className="original-contact-note">
+          Your message is stored privately for up to 90 days so I can reply.
+        </p>
+      )}
     </form>
   );
 }

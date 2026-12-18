@@ -1,4 +1,5 @@
 import type { Portfolio } from "@/lib/schema";
+import { ThemeSwitcher } from "./theme-switcher";
 
 function BrandIcon({ name }: { name: string }) {
   const paths: Record<string, string> = {
@@ -32,10 +33,13 @@ export function Navigation({ contact }: { contact: Portfolio["contact"] }) {
             </a>
           ))}
       </nav>
-      <a className="original-get-in-touch" href="#contact">
-        <BrandIcon name="Email" />
-        <span>Get in touch</span>
-      </a>
+      <div className="original-header-actions">
+        <ThemeSwitcher />
+        <a className="original-get-in-touch" href="#contact">
+          <BrandIcon name="Email" />
+          <span>Get in touch</span>
+        </a>
+      </div>
     </header>
   );
 }

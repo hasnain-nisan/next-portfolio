@@ -65,7 +65,7 @@ export function PortfolioView({
                 src={p.profile.image}
                 alt={p.profile.name}
                 className="original-portrait"
-                sizes="clamp(80px, min(25vw, 28svh), 192px)"
+                sizes="(max-width: 767px) min(36vw, 32svh, 208px), min(28vw, 32svh, 224px)"
                 priority
               />
             </HeroIntro>

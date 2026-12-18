@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -22,9 +23,14 @@ export const metadata: Metadata = {
   description: "Developer portfolio of Hasnain Nisan.",
 };
 export const dynamic = "force-dynamic";
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const theme = (await cookies()).get("portfolio-theme")?.value === "light" ? "light" : "dark";
   return (
-    <html lang="en" className={`dark ${displayFont.variable} ${bodyFont.variable}`}>
+    <html
+      lang="en"
+      data-portfolio-theme={theme}
+      className={`dark ${displayFont.variable} ${bodyFont.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
