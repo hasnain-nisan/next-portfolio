@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { portfolioImageAssets } from "@/lib/portfolio-image-assets";
 
 export function Photo({
   src,
@@ -19,19 +20,27 @@ export function Photo({
   sizes?: string;
   fit?: "cover" | "contain";
 }) {
-  const [failed, setFailed] = useState(false);
+  const [failedSources, setFailedSources] = useState<string[]>([]);
+  const local =
+    portfolioImageAssets[src] || (src.startsWith("/") && !src.startsWith("//") ? src : "");
+  const source =
+    local && !failedSources.includes(local)
+      ? local
+      : src && !failedSources.includes(src)
+        ? src
+        : "";
   return (
     <div className={cn("relative overflow-hidden bg-muted", className)}>
-      {src && !failed ? (
+      {source ? (
         <Image
-          src={src}
+          src={source}
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
-          unoptimized
+          preload={priority}
+          unoptimized={source !== local}
           className={fit === "contain" ? "object-contain p-2" : "object-cover"}
-          onError={() => setFailed(true)}
+          onError={() => setFailedSources((previous) => [...previous, source])}
         />
       ) : (
         <div

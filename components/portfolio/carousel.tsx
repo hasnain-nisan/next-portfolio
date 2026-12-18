@@ -13,104 +13,50 @@ export function ContentCarousel({
   cards?: boolean;
 }) {
   const slides = Children.toArray(children);
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState<"next" | "previous" | null>(null);
-  const [visible, setVisible] = useState(1);
-  const windowRef = useRef<HTMLDivElement>(null);
-  const indexRef = useRef(0);
-  const requested = useRef<number | null>(null);
-  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const grouped = experience || cards;
+  const [visible, setVisible] = useState(1);
+  const [index, setIndex] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const indexRef = useRef(0);
+  const drag = useRef<{ x: number; pointerId: number } | null>(null);
+  const suppressClick = useRef(false);
 
   useEffect(() => {
     if (!grouped) return;
     const tablet = window.matchMedia("(min-width: 768px)");
-    const update = () => setVisible(tablet.matches ? 2 : 1);
+    const laptop = window.matchMedia("(min-width: 1024px)");
+    const large = window.matchMedia("(min-width: 1440px)");
+    const update = () =>
+      setVisible(large.matches ? 4 : laptop.matches ? 3 : tablet.matches ? 2 : 1);
+    const breakpoints = [tablet, laptop, large];
     update();
-    tablet.addEventListener("change", update);
-    return () => {
-      tablet.removeEventListener("change", update);
-    };
+    breakpoints.forEach((query) => query.addEventListener("change", update));
+    return () => breakpoints.forEach((query) => query.removeEventListener("change", update));
   }, [grouped]);
 
   const shown = Math.max(1, Math.min(visible, slides.length));
+  const slots = grouped ? visible : 1;
   const max = Math.max(0, slides.length - shown);
   const active = Math.min(index, max);
 
-  function positionFor(i: number) {
-    const viewport = windowRef.current;
-    const track = viewport?.firstElementChild;
-    const slide = track?.children[i];
-    if (!viewport || !track || !slide) return 0;
-    return Math.min(
-      viewport.scrollWidth - viewport.clientWidth,
-      slide.getBoundingClientRect().left - track.getBoundingClientRect().left,
-    );
-  }
+  useEffect(() => {
+    const next = Math.min(indexRef.current, max);
+    indexRef.current = next;
+    setIndex(next);
+  }, [max]);
 
   function select(i: number) {
     const next = Math.max(0, Math.min(max, i));
-    const viewport = windowRef.current;
-    if (!viewport) return;
-    if (next !== indexRef.current) {
-      setDirection(next > indexRef.current ? "next" : "previous");
-    }
-    indexRef.current = next;
-    requested.current = next;
-    setIndex(next);
-    viewport.scrollTo({
-      left: positionFor(next),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }
-
-  function syncFromScroll() {
-    const viewport = windowRef.current;
-    if (!viewport) return;
-    let nearest = 0;
-    let distance = Infinity;
-    for (let i = 0; i <= max; i++) {
-      const delta = Math.abs(viewport.scrollLeft - positionFor(i));
-      if (delta < distance) {
-        nearest = i;
-        distance = delta;
-      }
-    }
-    if (nearest !== indexRef.current) {
-      setDirection(nearest > indexRef.current ? "next" : "previous");
-    }
-    indexRef.current = nearest;
-    setIndex(nearest);
-  }
-
-  useEffect(() => {
-    const viewport = windowRef.current;
-    if (!viewport) return;
-    const next = Math.min(indexRef.current, max);
-    requested.current = null;
     indexRef.current = next;
     setIndex(next);
-    const track = viewport.firstElementChild;
-    const slide = track?.children[next];
-    if (track && slide) {
-      viewport.scrollTo({
-        left: Math.min(
-          viewport.scrollWidth - viewport.clientWidth,
-          slide.getBoundingClientRect().left - track.getBoundingClientRect().left,
-        ),
-        behavior: "instant",
-      });
-    }
-  }, [shown, max]);
+  }
 
-  useEffect(
-    () => () => {
-      if (scrollTimer.current) clearTimeout(scrollTimer.current);
-    },
-    [],
-  );
+  function resetDrag() {
+    drag.current = null;
+    setDragOffset(0);
+    setDragging(false);
+  }
 
   return (
     <div
@@ -120,8 +66,8 @@ export function ContentCarousel({
       aria-roledescription="carousel"
     >
       <div
-        ref={windowRef}
         className="original-carousel-window"
+        data-dragging={dragging || undefined}
         tabIndex={0}
         aria-label={`${label}, use arrow keys or swipe to browse`}
         onKeyDown={(event) => {
@@ -131,36 +77,64 @@ export function ContentCarousel({
             select(indexRef.current + (event.key === "ArrowRight" ? 1 : -1));
           }
         }}
-        onPointerDown={() => {
-          requested.current = null;
+        onPointerDown={(event) => {
+          if (
+            event.button !== 0 ||
+            (event.target as Element).closest("a, button, input, textarea, select")
+          )
+            return;
+          drag.current = { x: event.clientX, pointerId: event.pointerId };
         }}
-        onWheel={() => {
-          requested.current = null;
+        onPointerMove={(event) => {
+          if (!drag.current || drag.current.pointerId !== event.pointerId) return;
+          let offset = event.clientX - drag.current.x;
+          if (!dragging && Math.abs(offset) < 8) return;
+          if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
+          setDragging(true);
+          if ((active === 0 && offset > 0) || (active === max && offset < 0)) offset *= 0.25;
+          setDragOffset(offset);
         }}
-        onScroll={() => {
-          if (requested.current === null) syncFromScroll();
-          if (scrollTimer.current) clearTimeout(scrollTimer.current);
-          scrollTimer.current = setTimeout(() => {
-            requested.current = null;
-            syncFromScroll();
-          }, 160);
+        onPointerUp={(event) => {
+          if (!drag.current || drag.current.pointerId !== event.pointerId) return;
+          const offset = event.clientX - drag.current.x;
+          if (Math.abs(offset) > 40) {
+            suppressClick.current = true;
+            setTimeout(() => {
+              suppressClick.current = false;
+            }, 0);
+            select(indexRef.current + (offset < 0 ? 1 : -1));
+          }
+          resetDrag();
         }}
+        onPointerCancel={resetDrag}
+        onPointerLeave={() => {
+          if (!dragging) resetDrag();
+        }}
+        onLostPointerCapture={resetDrag}
+        onClickCapture={(event) => {
+          if (!suppressClick.current) return;
+          event.preventDefault();
+          event.stopPropagation();
+          suppressClick.current = false;
+        }}
+        onDragStart={(event) => event.preventDefault()}
       >
         <div
           className="original-carousel-track"
-          style={{ "--visible-slides": shown } as CSSProperties}
+          data-centered={grouped && slides.length < visible ? "" : undefined}
+          style={
+            {
+              "--visible-slides": slots,
+              transform: `translate3d(calc(-${(active * 100) / slots}% - ${active / slots} * var(--carousel-gap, 0px) + ${dragOffset}px), 0, 0)`,
+            } as CSSProperties
+          }
         >
           {slides.map((slide, i) => (
             <div
               key={i}
               className="original-slide"
-              data-enter={
-                direction === "next" && i === active + shown - 1
-                  ? "next"
-                  : direction === "previous" && i === active
-                    ? "previous"
-                    : undefined
-              }
               inert={i < active || i >= active + shown}
               aria-hidden={i < active || i >= active + shown || undefined}
             >
