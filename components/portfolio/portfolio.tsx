@@ -5,6 +5,7 @@ import { ContentCarousel } from "./carousel";
 import { ContactForm } from "./contact-form";
 import { HeroIntro, PortfolioMotion } from "./motion";
 import { OriginalIcon } from "./icons";
+import { SkillsSection } from "./skills";
 
 function Technologies({
   items,
@@ -164,35 +165,7 @@ export function PortfolioView({
             )}
           </div>
         </section>
-        <section id="skills" className="original-section" aria-labelledby="skills-heading">
-          <div className="original-section-inner" data-reveal="section">
-            <h2 id="skills-heading" className="original-section-label">
-              Skills
-            </h2>
-            <p className="original-skills-hint">Hover over a skill for proficency</p>
-            <div className="original-skills original-inner-scroll" tabIndex={0} aria-label="Skills">
-              {p.skills.map((s) => (
-                <div
-                  key={s.id}
-                  className="original-skill"
-                  tabIndex={0}
-                  aria-label={`${s.name}, ${s.expertise}/10 proficiency`}
-                >
-                  <div data-reveal="skill">
-                    <Photo
-                      src={s.icon}
-                      alt=""
-                      className="original-skill-photo"
-                      sizes="(min-width: 1280px) 128px, (min-width: 768px) 112px, 80px"
-                      fit="contain"
-                    />
-                  </div>
-                  <span className="original-skill-tip">{s.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <SkillsSection skills={p.skills} />
         <section id="projects" className="original-section" aria-labelledby="projects-heading">
           <div className="original-section-inner original-projects" data-reveal="section">
             <h2 id="projects-heading" className="original-section-label">

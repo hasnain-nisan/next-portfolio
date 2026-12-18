@@ -2222,3 +2222,514 @@
     opacity: 0.76;
   }
 }
+
+/* Skills can grow with the number of capabilities and expanded descriptions. */
+.original-portfolio:has(.skills-content) {
+  scroll-snap-type: y proximity;
+  --portfolio-card-height: clamp(21rem, 43svh, 23rem);
+}
+#skills.original-section {
+  height: auto;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+.skills-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100%, 1280px);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 8rem clamp(1rem, 3vw, 2.5rem) max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+.skills-tools > p {
+  color: #f7ab0a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) and (max-height: 820px) {
+  .skills-content {
+    padding-block: 90px 1.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .skills-content {
+    padding-block: clamp(7.5rem, 13.5svh, 8rem) 1.5rem;
+  }
+}
+.original-skills-carousel {
+  width: calc(100% - 5.5rem);
+  margin: 0 auto 2.75rem;
+}
+.original-skills-carousel .original-carousel-track {
+  --carousel-gap: clamp(1.25rem, 2.5vw, 2rem);
+  gap: var(--carousel-gap);
+  transition: transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.original-skills-carousel .original-slide {
+  flex-basis: calc((100% + var(--carousel-gap)) / var(--visible-slides) - var(--carousel-gap));
+}
+.original-skills-carousel .original-carousel-prev {
+  left: -3rem;
+}
+.original-skills-carousel .original-carousel-next {
+  right: -3rem;
+}
+.original-skills-carousel .original-carousel-dots {
+  bottom: -2.75rem;
+}
+.skills-card {
+  display: flex;
+  flex-direction: column;
+  height: var(--portfolio-card-height);
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: clamp(1.125rem, 2vw, 1.875rem);
+  border: 1px solid #ffffff1c;
+  border-radius: 1rem;
+  background: #2b2b2b;
+  transition: border-color 200ms ease;
+}
+.skills-card:hover,
+.skills-card:focus-within {
+  border-color: #f7ab0a66;
+}
+.skills-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.skills-card-icon {
+  display: grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid #f7ab0a35;
+  border-radius: 0.75rem;
+  background: #f7ab0a12;
+  color: #f7ab0a;
+}
+.skills-card h3 {
+  color: #f3f4f6;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.skills-capabilities,
+.skills-tools ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skills-card .skills-capabilities {
+  margin-bottom: 0.75rem;
+}
+.skills-capabilities li {
+  border-top: 1px solid #ffffff12;
+}
+.skills-capabilities summary,
+.skills-capabilities li > span {
+  display: flex;
+  min-height: 2.65rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #e5e7eb;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.skills-capabilities summary {
+  cursor: pointer;
+  list-style: none;
+}
+.skills-capabilities summary::-webkit-details-marker {
+  display: none;
+}
+.skills-capabilities summary svg {
+  flex-shrink: 0;
+  color: #aeb4bf;
+  transition: transform 180ms ease;
+}
+.skills-capabilities details[open] summary svg {
+  transform: rotate(180deg);
+}
+.skills-capabilities details p {
+  padding: 0 0 0.75rem;
+  color: #aeb4bf;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.skills-capabilities summary:focus-visible {
+  outline: 2px solid #f7ab0a;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+.skills-tools {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid #ffffff12;
+}
+.skills-tools > p {
+  margin-bottom: 0.5rem;
+  color: #aeb4bf;
+  font-size: 0.65rem;
+}
+.skills-tools ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.skills-tools li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #ffffff20;
+  border-radius: 999px;
+  background: #242424;
+  color: #d1d5db;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+@media (max-width: 767px) {
+  .original-skills-carousel {
+    width: min(100%, 21.5rem);
+    margin-bottom: 3.5rem;
+  }
+  .skills-card {
+    min-height: 0;
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+  .original-skills-carousel .original-carousel-prev,
+  .original-skills-carousel .original-carousel-next {
+    top: auto;
+    bottom: -3.5rem;
+    width: 44px;
+    height: 44px;
+    transform: none;
+  }
+  .original-skills-carousel .original-carousel-prev {
+    left: 0;
+  }
+  .original-skills-carousel .original-carousel-next {
+    right: 0;
+  }
+  .original-skills-carousel .original-carousel-dots {
+    bottom: -3.5rem;
+  }
+  .original-skills-carousel :is(.original-carousel-prev, .original-carousel-next) svg {
+    width: 16px;
+    height: 26px;
+  }
+}
+
+/* Match the Skills cards and carousel dimensions. */
+#workExperience .original-section-inner {
+  width: min(100%, 1280px);
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  justify-content: center;
+}
+#workExperience .original-experience-carousel {
+  width: calc(100% - 5.5rem);
+  margin: 0 auto 2.75rem;
+}
+#workExperience .original-carousel-track {
+  --carousel-gap: clamp(1.25rem, 2.5vw, 2rem);
+  gap: var(--carousel-gap);
+}
+#workExperience .original-slide {
+  flex-basis: calc((100% + var(--carousel-gap)) / var(--visible-slides) - var(--carousel-gap));
+}
+#workExperience .original-experience-card {
+  height: var(--portfolio-card-height);
+  min-height: 0;
+  margin: 0;
+  padding: clamp(1.125rem, 2vw, 1.875rem);
+  gap: 0.5rem;
+  border: 1px solid #ffffff1c;
+  border-radius: 1rem;
+  background: #2b2b2b;
+  opacity: 1;
+}
+#workExperience .original-experience-card > [data-reveal] {
+  flex-shrink: 0;
+}
+#workExperience .original-experience-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+#workExperience .original-company-logo {
+  width: clamp(4rem, 8svh, 5rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+#workExperience .original-experience-copy h3 {
+  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+  line-height: 1.25;
+}
+#workExperience .original-company {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+#workExperience .original-technologies {
+  margin: 0.5rem 0;
+}
+#workExperience .original-tech-icon {
+  width: 2rem;
+  height: 2rem;
+}
+#workExperience .original-period {
+  padding: 0.25rem 0 0.5rem;
+  line-height: 1.4;
+}
+#workExperience .original-points {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding-right: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+#workExperience .original-carousel-prev {
+  left: -3rem;
+}
+#workExperience .original-carousel-next {
+  right: -3rem;
+}
+#workExperience .original-carousel-dots {
+  bottom: -2.75rem;
+}
+@media (max-width: 767px) {
+  #workExperience .original-experience-carousel {
+    width: min(100%, 21.5rem);
+    margin-bottom: 3.5rem;
+  }
+  #workExperience .original-experience-card {
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+  #workExperience .original-carousel-prev,
+  #workExperience .original-carousel-next {
+    top: auto;
+    bottom: -3.5rem;
+    width: 44px;
+    height: 44px;
+    transform: none;
+  }
+  #workExperience .original-carousel-prev {
+    left: 0;
+  }
+  #workExperience .original-carousel-next {
+    right: 0;
+  }
+  #workExperience .original-carousel-dots {
+    bottom: -3.5rem;
+  }
+  #workExperience :is(.original-carousel-prev, .original-carousel-next) svg {
+    width: 16px;
+    height: 26px;
+  }
+}
+
+/* Slightly shorter sections keep the page rhythm compact as cards grow. */
+.original-portfolio:has(.skills-content) {
+  --section-height: 96svh;
+  --portfolio-card-height: clamp(23rem, 51svh, 27rem);
+}
+.original-portfolio .original-section {
+  min-height: var(--section-height);
+  scroll-snap-align: start;
+}
+#skills.original-section {
+  min-height: var(--section-height);
+}
+.original-portfolio .original-section-inner,
+.original-portfolio .skills-content {
+  min-height: var(--section-height);
+}
+.original-portfolio .original-section-inner {
+  height: auto;
+}
+.original-portfolio .original-project {
+  height: auto;
+}
+#about .original-about {
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+#about .original-about-copy {
+  padding: 0;
+}
+#about .original-about-copy h3 {
+  top: 0;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+#about .original-about-description {
+  line-height: 1.7;
+}
+@media (max-width: 767px) {
+  #about.original-section,
+  #projects.original-section {
+    height: auto;
+    min-height: var(--section-height);
+  }
+  #about .original-section-inner,
+  #projects .original-section-inner {
+    height: auto;
+    min-height: var(--section-height);
+  }
+  #about .original-about {
+    gap: 1.5rem;
+  }
+  #about .original-about-copy h3 {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Full viewport sections give scroll snapping a consistent stopping point. */
+.original-portfolio:has(.skills-content) {
+  --section-height: 100svh;
+  --portfolio-card-height: clamp(25rem, 60svh, 31rem);
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+.original-portfolio .original-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+#skills.original-section {
+  scroll-snap-stop: always;
+}
+.original-portfolio .original-carousel-track {
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.original-carousel-window {
+  padding-block: 6px;
+  margin-block: -6px;
+}
+.original-skills-carousel .original-carousel-track {
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Reveal content with reversible transitions as it enters and leaves view. */
+.original-motion-enabled [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 600ms ease,
+    transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.original-motion-enabled [data-reveal].original-revealed {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+.original-motion-enabled [data-reveal="portrait"] {
+  transform: scale(0.96);
+}
+.original-motion-enabled [data-reveal="portrait"].original-revealed {
+  animation: portfolio-portrait-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes portfolio-portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.skills-card,
+#workExperience .original-experience-card {
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+.original-carousel :is(.original-carousel-prev, .original-carousel-next) svg {
+  transition: transform 200ms ease;
+}
+.original-about-photo img,
+.original-project-photo img {
+  transition: transform 350ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .skills-card:hover,
+  #workExperience .original-experience-card:hover {
+    transform: translateY(-4px);
+    border-color: #f7ab0a66;
+    box-shadow: 0 8px 24px #00000024;
+  }
+  .original-carousel .original-carousel-prev:hover:not(:disabled) svg {
+    transform: translateX(-3px);
+  }
+  .original-carousel .original-carousel-next:hover:not(:disabled) svg {
+    transform: translateX(3px);
+  }
+  .original-about-photo:hover img,
+  .original-project-photo:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 768px) {
+  #about .original-about {
+    --about-photo-height: clamp(18rem, 68svh, 32rem);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  #about .original-about-photo-wrap {
+    width: min(100%, calc(var(--about-photo-height) * 0.8));
+    height: var(--about-photo-height);
+    margin: 0;
+    justify-self: end;
+  }
+  #about .original-about-photo {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+  }
+  #about .original-about-copy {
+    display: flex;
+    flex-direction: column;
+    height: var(--about-photo-height);
+    min-height: 0;
+  }
+  #about .original-about-copy h3 {
+    flex-shrink: 0;
+    margin-bottom: clamp(1.25rem, 2.5svh, 2rem);
+  }
+  #about .original-about-description {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .original-portfolio:has(.skills-content) {
+    scroll-behavior: auto;
+  }
+  .original-portfolio .original-carousel-track,
+  .original-motion-enabled [data-reveal],
+  .original-about-photo img,
+  .original-project-photo img,
+  .skills-card,
+  #workExperience .original-experience-card {
+    transition: none !important;
+    animation: none !important;
+  }
+  .skills-card:hover,
+  #workExperience .original-experience-card:hover {
+    transform: none;
+  }
+}

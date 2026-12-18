@@ -1,21 +1,24 @@
 "use client";
-import { Children, useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState, type CSSProperties } from "react";
 
 export function ContentCarousel({
   children,
   label,
   experience = false,
+  cards = false,
 }: {
   children: React.ReactNode;
   label: string;
   experience?: boolean;
+  cards?: boolean;
 }) {
   const slides = Children.toArray(children);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(1);
   const start = useRef<{ x: number; y: number } | null>(null);
+  const grouped = experience || cards;
   useEffect(() => {
-    if (!experience) return;
+    if (!grouped) return;
     const tablet = window.matchMedia("(min-width: 768px)"),
       desktop = window.matchMedia("(min-width: 1150px)");
     const update = () => setVisible(desktop.matches ? 3 : tablet.matches ? 2 : 1);
@@ -26,15 +29,16 @@ export function ContentCarousel({
       tablet.removeEventListener("change", update);
       desktop.removeEventListener("change", update);
     };
-  }, [experience]);
-  const max = Math.max(0, slides.length - visible),
+  }, [grouped]);
+  const shown = Math.max(1, Math.min(visible, slides.length));
+  const max = Math.max(0, slides.length - shown),
     active = Math.min(index, max);
   function move(direction: number) {
     setIndex(Math.max(0, Math.min(max, active + direction)));
   }
   return (
     <div
-      className={`original-carousel ${experience ? "original-experience-carousel" : "original-project-carousel"}`}
+      className={`original-carousel ${cards ? "original-skills-carousel" : experience ? "original-experience-carousel" : "original-project-carousel"}`}
       role="region"
       aria-label={label}
       aria-roledescription="carousel"
@@ -51,7 +55,10 @@ export function ContentCarousel({
           }
         }}
         onPointerDown={(event) => {
-          if (event.button !== 0 || (event.target as Element).closest("a,button,input,textarea"))
+          if (
+            event.button !== 0 ||
+            (event.target as Element).closest("a,button,input,textarea,summary,select,label")
+          )
             return;
           start.current = { x: event.clientX, y: event.clientY };
           event.currentTarget.setPointerCapture(event.pointerId);
@@ -71,14 +78,19 @@ export function ContentCarousel({
       >
         <div
           className="original-carousel-track"
-          style={{ transform: `translateX(calc(-${active} * ((100% + 50px) / ${visible})))` }}
+          style={
+            {
+              "--visible-slides": shown,
+              transform: `translateX(calc(-${active} * ((100% + var(--carousel-gap, 50px)) / ${shown})))`,
+            } as CSSProperties
+          }
         >
           {slides.map((slide, i) => (
             <div
               key={i}
               className="original-slide"
-              inert={i < active || i >= active + visible}
-              aria-hidden={i < active || i >= active + visible || undefined}
+              inert={i < active || i >= active + shown}
+              aria-hidden={i < active || i >= active + shown || undefined}
             >
               {slide}
             </div>
@@ -107,7 +119,7 @@ export function ContentCarousel({
               <path d="m3 1 21 21L3 43" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>
-          {experience && (
+          {grouped && (
             <div className="original-carousel-dots">
               {Array.from({ length: max + 1 }, (_, i) => (
                 <button
@@ -124,7 +136,7 @@ export function ContentCarousel({
         </>
       )}
       <span className="sr-only" role="status" aria-live="polite">
-        {label}: {active + 1}–{Math.min(active + visible, slides.length)} of {slides.length}
+        {label}: {active + 1}–{Math.min(active + shown, slides.length)} of {slides.length}
       </span>
     </div>
   );

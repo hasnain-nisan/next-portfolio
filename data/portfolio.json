@@ -117,73 +117,331 @@
       "id": "skill-1",
       "name": "HTML5",
       "icon": "https://i.ibb.co/fxSk9tN/html.webp",
-      "expertise": 10
+      "expertise": 10,
+      "category": "Frontend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-7",
       "name": "CSS3",
       "icon": "https://i.ibb.co/vHkmMC6/css.webp",
-      "expertise": 10
+      "expertise": 10,
+      "category": "Frontend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-7-2",
       "name": "Tailwind CSS",
       "icon": "https://i.ibb.co/G5qnxjY/Tailwind-img.png",
-      "expertise": 10
+      "expertise": 10,
+      "category": "Frontend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-3",
       "name": "PHP",
       "icon": "https://i.ibb.co/mXgWQrR/images-q-tbn-ANd9-Gc-SNofk-NAi-NQh5an-M6n-Pp9-A1-RQBGu-ZDd-3-Vv-UQ-usqp-CAU.png",
-      "expertise": 9.9
+      "expertise": 9.9,
+      "category": "Backend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-6",
       "name": "Laravel",
       "icon": "https://i.ibb.co/NxtZ6Gw/laravel-512.png",
-      "expertise": 9.9
+      "expertise": 9.9,
+      "category": "Backend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-4",
       "name": "JavaScript",
       "icon": "https://i.ibb.co/tMZXBHv/js.png",
-      "expertise": 8
+      "expertise": 8,
+      "category": "Frontend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-2",
       "name": "React",
       "icon": "https://i.ibb.co/hC7XfrW/react.png",
-      "expertise": 9.8
+      "expertise": 9.8,
+      "category": "Frontend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-2-7",
       "name": "Next JS",
       "icon": "https://i.ibb.co/7gp9x3w/next.png",
-      "expertise": 9.8
+      "expertise": 9.8,
+      "category": "Frontend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-10",
       "name": "Node JS",
       "icon": "https://i.ibb.co/FXr9fHh/node.webp",
-      "expertise": 7
+      "expertise": 7,
+      "category": "Backend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-11",
       "name": "Express JS",
       "icon": "https://i.ibb.co/mhMNjMb/6202fcdee5ee8636a145a41b-1234.png",
-      "expertise": 6
+      "expertise": 6,
+      "category": "Backend Development",
+      "kind": "technology"
     },
     {
       "id": "skill-8",
       "name": "MySQL",
       "icon": "https://i.ibb.co/0c865kB/logo-mysql-mysql-logo-png-images-are-download-crazypng-21.png",
-      "expertise": 8
+      "expertise": 8,
+      "category": "Databases",
+      "kind": "technology"
     },
     {
       "id": "skill-9",
       "name": "MongoDB",
       "icon": "https://i.ibb.co/RTTxDDP/mongodb.png",
-      "expertise": 7
+      "expertise": 7,
+      "category": "Databases",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-cap-1",
+      "name": "Responsive UI Development",
+      "icon": "",
+      "expertise": 8,
+      "category": "Frontend Development",
+      "kind": "capability",
+      "description": "Build layouts that adapt to phones, tablets and desktop screens."
+    },
+    {
+      "id": "sample-cap-2",
+      "name": "Accessible Interfaces",
+      "icon": "",
+      "expertise": 8,
+      "category": "Frontend Development",
+      "kind": "capability",
+      "description": "Create keyboard-friendly interfaces with semantic elements and clear focus states."
+    },
+    {
+      "id": "sample-cap-3",
+      "name": "Frontend Performance",
+      "icon": "",
+      "expertise": 8,
+      "category": "Frontend Development",
+      "kind": "capability",
+      "description": "Improve loading speed through image optimization, rendering strategies and code splitting."
+    },
+    {
+      "id": "sample-cap-4",
+      "name": "REST API Development",
+      "icon": "",
+      "expertise": 8,
+      "category": "Backend Development",
+      "kind": "capability",
+      "description": "Design structured endpoints with validation, authentication and consistent responses."
+    },
+    {
+      "id": "sample-cap-5",
+      "name": "Authentication & Authorization",
+      "icon": "",
+      "expertise": 8,
+      "category": "Backend Development",
+      "kind": "capability",
+      "description": "Implement sessions, role-based access and protected application routes."
+    },
+    {
+      "id": "sample-cap-6",
+      "name": "Background Jobs",
+      "icon": "",
+      "expertise": 8,
+      "category": "Backend Development",
+      "kind": "capability",
+      "description": "Move time-consuming tasks into queues with retries and failure handling."
+    },
+    {
+      "id": "sample-tool-7",
+      "name": "Linux",
+      "icon": "",
+      "expertise": 7,
+      "category": "Servers & Infrastructure",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-tool-8",
+      "name": "Nginx",
+      "icon": "",
+      "expertise": 7,
+      "category": "Servers & Infrastructure",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-tool-9",
+      "name": "Docker",
+      "icon": "",
+      "expertise": 7,
+      "category": "Servers & Infrastructure",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-cap-10",
+      "name": "Server Setup",
+      "icon": "",
+      "expertise": 8,
+      "category": "Servers & Infrastructure",
+      "kind": "capability",
+      "description": "Configure Linux servers, reverse proxies, TLS certificates and application environments."
+    },
+    {
+      "id": "sample-cap-11",
+      "name": "Server Maintenance",
+      "icon": "",
+      "expertise": 8,
+      "category": "Servers & Infrastructure",
+      "kind": "capability",
+      "description": "Monitor logs, apply updates, manage backups and investigate service issues."
+    },
+    {
+      "id": "sample-cap-12",
+      "name": "Application Deployment",
+      "icon": "",
+      "expertise": 8,
+      "category": "Servers & Infrastructure",
+      "kind": "capability",
+      "description": "Deploy applications with environment configuration, health checks and rollback plans."
+    },
+    {
+      "id": "sample-tool-13",
+      "name": "Python",
+      "icon": "",
+      "expertise": 7,
+      "category": "AI & Automation",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-tool-14",
+      "name": "OpenAI API",
+      "icon": "",
+      "expertise": 7,
+      "category": "AI & Automation",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-tool-15",
+      "name": "LangChain",
+      "icon": "",
+      "expertise": 7,
+      "category": "AI & Automation",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-cap-16",
+      "name": "AI Agent Development",
+      "icon": "",
+      "expertise": 8,
+      "category": "AI & Automation",
+      "kind": "capability",
+      "description": "Build agents that use tools, maintain task context and complete multi-step workflows."
+    },
+    {
+      "id": "sample-cap-17",
+      "name": "LLM Integration",
+      "icon": "",
+      "expertise": 8,
+      "category": "AI & Automation",
+      "kind": "capability",
+      "description": "Connect language models to applications with structured outputs and error handling."
+    },
+    {
+      "id": "sample-cap-18",
+      "name": "Workflow Automation",
+      "icon": "",
+      "expertise": 8,
+      "category": "AI & Automation",
+      "kind": "capability",
+      "description": "Automate repetitive tasks using integrations, scheduled jobs and review steps."
+    },
+    {
+      "id": "sample-cap-19",
+      "name": "Database Design",
+      "icon": "",
+      "expertise": 8,
+      "category": "Databases",
+      "kind": "capability",
+      "description": "Model relational and document data around application requirements."
+    },
+    {
+      "id": "sample-cap-20",
+      "name": "Query Optimization",
+      "icon": "",
+      "expertise": 8,
+      "category": "Databases",
+      "kind": "capability",
+      "description": "Inspect query plans, add indexes and reduce unnecessary database work."
+    },
+    {
+      "id": "sample-cap-21",
+      "name": "Backup & Recovery",
+      "icon": "",
+      "expertise": 8,
+      "category": "Databases",
+      "kind": "capability",
+      "description": "Plan backups and test restoration procedures for application data."
+    },
+    {
+      "id": "sample-tool-22",
+      "name": "Git",
+      "icon": "",
+      "expertise": 7,
+      "category": "Software Engineering",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-tool-23",
+      "name": "GitHub Actions",
+      "icon": "",
+      "expertise": 7,
+      "category": "Software Engineering",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-tool-24",
+      "name": "Playwright",
+      "icon": "",
+      "expertise": 7,
+      "category": "Software Engineering",
+      "kind": "technology"
+    },
+    {
+      "id": "sample-cap-25",
+      "name": "Automated Testing",
+      "icon": "",
+      "expertise": 8,
+      "category": "Software Engineering",
+      "kind": "capability",
+      "description": "Write unit and browser tests for critical application behavior."
+    },
+    {
+      "id": "sample-cap-26",
+      "name": "CI/CD Pipelines",
+      "icon": "",
+      "expertise": 8,
+      "category": "Software Engineering",
+      "kind": "capability",
+      "description": "Run checks and build deployable releases through automated workflows."
+    },
+    {
+      "id": "sample-cap-27",
+      "name": "Code Review & Refactoring",
+      "icon": "",
+      "expertise": 8,
+      "category": "Software Engineering",
+      "kind": "capability",
+      "description": "Improve maintainability through focused reviews and incremental changes."
     }
   ],
   "projects": [

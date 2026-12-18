@@ -7,8 +7,12 @@ export const httpsUrl = z
   .max(2048)
   .url()
   .refine((value) => {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password;
+    } catch {
+      return false;
+    }
   }, "Use an HTTPS URL without embedded credentials.");
 const optionalUrl = z.union([httpsUrl, z.literal("")]);
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -38,7 +42,15 @@ export const experienceSchema = z
     message: "End date must follow start date.",
   });
 export const skillSchema = z
-  .object({ id, name: text(80), icon: optionalUrl, expertise: z.number().min(1).max(10) })
+  .object({
+    id,
+    name: text(80),
+    icon: optionalUrl,
+    expertise: z.number().min(1).max(10),
+    category: z.string().trim().max(80).optional(),
+    kind: z.enum(["capability", "technology"]).optional(),
+    description: z.string().trim().max(500).optional(),
+  })
   .strict();
 export const projectSchema = z
   .object({

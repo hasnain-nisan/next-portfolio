@@ -51,7 +51,7 @@ const sections = [
     id: "skills",
     label: "Skills",
     icon: Code2,
-    description: "The tools and technologies you work with.",
+    description: "Organize capabilities and technologies into expertise categories.",
   },
   {
     id: "projects",
@@ -171,7 +171,7 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
       <Field
         path={path.join(".")}
         label={label}
-        value={valueAt(path) as string | number}
+        value={(valueAt(path) ?? "") as string | number}
         onChange={(value) => edit(path, options.type === "number" ? Number(value) : value)}
         {...options}
       />
@@ -527,7 +527,28 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                           {actions("skills", i)}
                         </div>
                         {field(["skills", i, "name"], "Skill name")}
-                        {field(["skills", i, "icon"], "Icon URL", { type: "url" })}
+                        {field(["skills", i, "category"], "Category", {
+                          maxLength: 80,
+                          help: "Use the same category name to group skills into one card.",
+                        })}
+                        <div className="space-y-2">
+                          <Label htmlFor={`skill-kind-${i}`}>Skill type</Label>
+                          <select
+                            id={`skill-kind-${i}`}
+                            className="w-full rounded-md border border-input bg-background p-2"
+                            value={s.kind || "technology"}
+                            onChange={(event) => edit(["skills", i, "kind"], event.target.value)}
+                          >
+                            <option value="capability">Capability</option>
+                            <option value="technology">Technology</option>
+                          </select>
+                        </div>
+                        {field(["skills", i, "description"], "Capability description", {
+                          multiline: true,
+                          maxLength: 500,
+                          help: "Shown when visitors expand a capability.",
+                        })}
+                        {field(["skills", i, "icon"], "Icon URL (optional)", { type: "url" })}
                         {field(["skills", i, "expertise"], "Proficiency (1–10)", {
                           type: "number",
                         })}
@@ -542,7 +563,15 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                         ["skills"],
                         [
                           ...content.skills,
-                          { id: crypto.randomUUID(), name: "", icon: "", expertise: 5 },
+                          {
+                            id: crypto.randomUUID(),
+                            name: "",
+                            icon: "",
+                            expertise: 5,
+                            category: "",
+                            kind: "capability",
+                            description: "",
+                          },
                         ],
                       )
                     }

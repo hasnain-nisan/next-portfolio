@@ -1,48 +1,50 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+function subscribeToMotionPreference(callback: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function getMotionPreference() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function PortfolioMotion({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = root.current;
-    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    node.classList.add("original-motion-enabled");
+    if (!node) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let observer: IntersectionObserver | undefined;
+    const update = () => {
+      observer?.disconnect();
+      node.classList.remove("original-motion-enabled");
+      const elements = node.querySelectorAll("[data-reveal]");
+      elements.forEach((element) => element.classList.remove("original-revealed"));
+      if (preference.matches || !("IntersectionObserver" in window)) return;
 
-    // The hero is visible on first paint, so start its portrait reveal directly
-    // instead of waiting for an observer notification from the scroll container.
-    const portrait = node.querySelector('[data-reveal="portrait"]');
-    portrait?.classList.add("original-revealed");
-
-    const revealAll = () => {
-      node
-        .querySelectorAll("[data-reveal]")
-        .forEach((element) => element.classList.add("original-revealed"));
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            entry.target.classList.toggle("original-revealed", entry.isIntersecting);
+          }
+        },
+        { root: node, threshold: 0.05 },
+      );
+      elements.forEach((element) => {
+        if (element.getAttribute("data-reveal") === "portrait")
+          element.classList.add("original-revealed");
+        else observer?.observe(element);
+      });
+      node.classList.add("original-motion-enabled");
     };
-
-    // Keep the content visible in older browsers that do not implement
-    // IntersectionObserver; the decorative CSS and typewriter still animate.
-    if (!("IntersectionObserver" in window)) {
-      revealAll();
-      return () => node.classList.remove("original-motion-enabled");
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            entry.target.classList.add("original-revealed");
-            if (entry.target.getAttribute("data-reveal") !== "project-image")
-              observer.unobserve(entry.target);
-          } else if (entry.target.getAttribute("data-reveal") === "project-image")
-            entry.target.classList.remove("original-revealed");
-      },
-      { root: node, threshold: 0 },
-    );
-    node
-      .querySelectorAll('[data-reveal]:not([data-reveal="portrait"])')
-      .forEach((element) => observer.observe(element));
+    update();
+    preference.addEventListener("change", update);
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
+      preference.removeEventListener("change", update);
       node.classList.remove("original-motion-enabled");
     };
   }, []);
@@ -80,13 +82,20 @@ export function HeroIntro({
   const phrases = words.map((word) => word.trim()).filter(Boolean);
   if (!phrases.length) phrases.push(fallback);
   const [{ index, step }, setFrame] = useState({ index: 0, step: 0 });
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    getMotionPreference,
+    () => false,
+  );
   const letters = Array.from(phrases[index] || fallback);
   const length = letters.length;
 
-  const { count, ring, delay } = heroFrame(step, length);
+  const { count, ring, delay } = reducedMotion
+    ? { count: length, ring: 0, delay: 0 }
+    : heroFrame(step, length);
 
   useEffect(() => {
-    if (!length) return;
+    if (!length || reducedMotion) return;
     const timer = setTimeout(() => {
       if (step > 0 && count === 0) {
         setFrame({ index: (index + 1) % phrases.length, step: 0 });
@@ -95,7 +104,7 @@ export function HeroIntro({
       }
     }, delay);
     return () => clearTimeout(timer);
-  }, [index, step, length, phrases.length, delay, count]);
+  }, [index, step, length, phrases.length, delay, count, reducedMotion]);
 
   return (
     <>

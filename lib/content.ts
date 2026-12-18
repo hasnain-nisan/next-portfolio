@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 import initialContent from "@/data/portfolio.json";
 import { getDb } from "./db";
 import { portfolioSchema } from "./schema";
+import { upgradeLegacySkills } from "./skills";
 import type { PortfolioDocument } from "./content-store";
 
 export const defaultContent = portfolioSchema.parse(initialContent);
@@ -15,7 +16,9 @@ const readPublished = unstable_cache(
     )
       .collection<PortfolioDocument>("portfolio")
       .findOne({ _id: "main" });
-    return doc ? portfolioSchema.parse(doc.content) : defaultContent;
+    return doc
+      ? upgradeLegacySkills(portfolioSchema.parse(doc.content), defaultContent.skills)
+      : defaultContent;
   },
   [
     "published-portfolio",
@@ -44,7 +47,9 @@ export async function getEditorContent() {
     .collection<PortfolioDocument>("portfolio")
     .findOne({ _id: "main" });
   return {
-    content: doc ? portfolioSchema.parse(doc.content) : defaultContent,
+    content: doc
+      ? upgradeLegacySkills(portfolioSchema.parse(doc.content), defaultContent.skills)
+      : defaultContent,
     revision: doc?.revision ?? 0,
     updatedAt: doc?.updatedAt.toISOString() ?? null,
   };
