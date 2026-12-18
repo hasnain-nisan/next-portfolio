@@ -2,7 +2,7 @@ import type { Portfolio } from "@/lib/schema";
 import { Navigation } from "./navigation";
 import { Photo } from "./photo";
 import { ContentCarousel } from "./carousel";
-import { ContactForm } from "./contact-form";
+import { ContactSectionForm } from "./contact-form";
 import { HeroIntro, PortfolioMotion } from "./motion";
 import { OriginalIcon } from "./icons";
 import { SkillsSection } from "./skills";
@@ -215,26 +215,40 @@ export function PortfolioView({
               Contact
             </h2>
             <div className="original-contact-content">
-              <h3>
-                Let&apos;s <span className="original-underline">Connect</span>
-              </h3>
-              <div className="original-contact-details">
-                {p.contact.phone && (
-                  <a href={`tel:${p.contact.phone.replace(/[^+\d]/g, "")}`}>
-                    <OriginalIcon name="phone" />
-                    {p.contact.phone}
-                  </a>
-                )}
-                <a href={`mailto:${p.contact.email}`}>
-                  <OriginalIcon name="email" />
-                  {p.contact.email}
-                </a>
-                <p>
-                  <OriginalIcon name="location" />
-                  {p.contact.location}
+              <div className="original-contact-intro">
+                <h3>
+                  Let&apos;s <span className="original-underline">Connect</span>
+                </h3>
+                <p className="original-contact-invitation">
+                  Have a project, an opportunity, or a question? I’d love to hear from you.
                 </p>
+                <div className="original-contact-details">
+                  {p.contact.phone && (
+                    <a href={`tel:${p.contact.phone.replace(/[^+\d]/g, "")}`}>
+                      <OriginalIcon name="phone" />
+                      <span>
+                        <small>Phone</small>
+                        {p.contact.phone}
+                      </span>
+                    </a>
+                  )}
+                  <a href={`mailto:${p.contact.email}`}>
+                    <OriginalIcon name="email" />
+                    <span>
+                      <small>Email</small>
+                      {p.contact.email}
+                    </span>
+                  </a>
+                  <p>
+                    <OriginalIcon name="location" />
+                    <span>
+                      <small>Location</small>
+                      {p.contact.location}
+                    </span>
+                  </p>
+                </div>
               </div>
-              <ContactForm enabled={messagesEnabled} email={p.contact.email} />
+              <ContactSectionForm enabled={messagesEnabled} email={p.contact.email} />
             </div>
           </div>
         </section>
