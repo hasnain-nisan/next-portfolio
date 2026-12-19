@@ -26,10 +26,8 @@ export function ContentCarousel({
     if (!grouped) return;
     const tablet = window.matchMedia("(min-width: 768px)");
     const laptop = window.matchMedia("(min-width: 1024px)");
-    const large = window.matchMedia("(min-width: 1440px)");
-    const update = () =>
-      setVisible(large.matches ? 4 : laptop.matches ? 3 : tablet.matches ? 2 : 1);
-    const breakpoints = [tablet, laptop, large];
+    const update = () => setVisible(laptop.matches ? 3 : tablet.matches ? 2 : 1);
+    const breakpoints = [tablet, laptop];
     update();
     breakpoints.forEach((query) => query.addEventListener("change", update));
     return () => breakpoints.forEach((query) => query.removeEventListener("change", update));

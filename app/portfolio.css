@@ -2457,12 +2457,36 @@
   line-height: 1.4;
 }
 #workExperience .original-points {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
   max-height: none;
   padding-right: 0.25rem;
   font-size: 0.95rem;
   line-height: 1.45;
+}
+#workExperience .original-points > ul {
+  margin-block: auto;
+}
+@media (min-width: 1600px) {
+  #workExperience .original-company-logo {
+    width: clamp(5rem, 5vw, 6rem);
+  }
+  #workExperience .original-experience-copy h3 {
+    font-size: clamp(1.35rem, 1.35vw, 1.5rem);
+  }
+  #workExperience .original-company {
+    font-size: clamp(1rem, 1.05vw, 1.125rem);
+  }
+  #workExperience .original-tech-icon {
+    width: clamp(2rem, 2vw, 2.25rem);
+    height: clamp(2rem, 2vw, 2.25rem);
+  }
+  #workExperience .original-points {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
 }
 #workExperience .original-carousel-prev {
   left: -3rem;
@@ -2617,8 +2641,7 @@
 #workExperience .original-experience-card {
   transition:
     transform 250ms ease,
-    border-color 250ms ease,
-    box-shadow 250ms ease;
+    border-color 250ms ease;
 }
 .original-carousel :is(.original-carousel-prev, .original-carousel-next) svg {
   transition: transform 200ms ease;
@@ -2632,7 +2655,6 @@
   #workExperience .original-experience-card:hover {
     transform: translateY(-4px);
     border-color: #f7ab0a66;
-    box-shadow: 0 8px 24px #00000024;
   }
   .original-carousel .original-carousel-prev:hover:not(:disabled) svg {
     transform: translateX(-3px);
@@ -2668,6 +2690,7 @@
   #about .original-about-copy {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     height: var(--about-photo-height);
     min-height: 0;
   }
@@ -2676,11 +2699,12 @@
     margin-bottom: clamp(1.25rem, 2.5svh, 2rem);
   }
   #about .original-about-description {
-    flex: 1;
+    flex: 0 1 auto;
     height: auto;
     min-height: 0;
-    max-height: none;
+    max-height: calc(var(--about-photo-height) - 6rem);
     overflow-y: auto;
+    font-size: 0.95rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3144,7 +3168,7 @@
   #about .original-about-copy {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
     width: min(100%, 34rem);
     padding: 0;
   }
@@ -3156,7 +3180,7 @@
   }
   #about .original-about .original-about-description {
     height: auto;
-    max-height: 44svh;
+    max-height: 48svh;
     padding: 0 0.25rem 0 0;
     overflow-y: auto;
     font-size: clamp(0.8125rem, 3.5vw, 0.875rem);
