@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { getDb } from "@/lib/db";
 import { isConfigured } from "@/lib/env";
 import { apiError, assertSameOrigin, HttpError, json, readJson } from "@/lib/http";
@@ -21,8 +22,9 @@ export async function POST(request: Request) {
     const now = new Date();
     db.prepare("DELETE FROM messages WHERE expiresAt <= ?").run(now.toISOString());
     db.prepare(
-      "INSERT INTO messages (name, email, subject, message, createdAt, expiresAt) VALUES (?, ?, ?, ?, ?, ?)",
+      "INSERT INTO messages (id, name, email, subject, message, createdAt, expiresAt) VALUES (?, ?, ?, ?, ?, ?, ?)",
     ).run(
+      randomUUID(),
       message.name,
       message.email,
       message.subject,

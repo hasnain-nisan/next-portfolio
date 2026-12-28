@@ -1,6 +1,8 @@
+import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { createIndexSql, createSchemaSql, createTableSql, indexes, tables } from "./db-schema";
 
 const globalDb = globalThis as unknown as {
   portfolioSqlite?: DatabaseSync;
@@ -14,83 +16,43 @@ function databasePath() {
     : resolve(/* turbopackIgnore: true */ process.cwd(), configured);
 }
 
+function migrateMessagesToUuid(db: DatabaseSync) {
+  const columns = db.prepare("PRAGMA table_info(messages)").all() as {
+    name: string;
+    type: string;
+  }[];
+  const id = columns.find((column) => column.name === "id");
+  if (!id || id.type.toUpperCase() === "TEXT") return;
+  const columnNames = tables.messages.columns.map((column) => column.name);
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    db.exec(createTableSql("messages", "messages_uuid"));
+    const rows = db
+      .prepare(`SELECT ${columnNames.map((name) => `"${name}"`).join(", ")} FROM messages`)
+      .all() as Record<string, string>[];
+    const insert = db.prepare(
+      `INSERT INTO messages_uuid (${columnNames.map((name) => `"${name}"`).join(", ")}) VALUES (${columnNames.map(() => "?").join(", ")})`,
+    );
+    for (const row of rows)
+      insert.run(...columnNames.map((name) => (name === "id" ? randomUUID() : row[name])));
+    db.exec("DROP TABLE messages");
+    db.exec("ALTER TABLE messages_uuid RENAME TO messages");
+    const index = indexes.find((item) => item.name === "messages_expiresAt_idx")!;
+    db.exec(createIndexSql(index));
+    db.exec("COMMIT");
+  } catch (error) {
+    try {
+      db.exec("ROLLBACK");
+    } catch {
+      // The transaction may already be closed.
+    }
+    throw error;
+  }
+}
+
 function migrate(db: DatabaseSync) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS "user" (
-      id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE,
-      emailVerified INTEGER NOT NULL DEFAULT 0,
-      image TEXT,
-      createdAt TEXT NOT NULL,
-      updatedAt TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS "session" (
-      id TEXT PRIMARY KEY,
-      expiresAt TEXT NOT NULL,
-      token TEXT NOT NULL UNIQUE,
-      createdAt TEXT NOT NULL,
-      updatedAt TEXT NOT NULL,
-      ipAddress TEXT,
-      userAgent TEXT,
-      userId TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE
-    );
-    CREATE INDEX IF NOT EXISTS session_userId_idx ON "session"(userId);
-    CREATE TABLE IF NOT EXISTS "account" (
-      id TEXT PRIMARY KEY,
-      accountId TEXT NOT NULL,
-      providerId TEXT NOT NULL,
-      userId TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
-      accessToken TEXT,
-      refreshToken TEXT,
-      idToken TEXT,
-      accessTokenExpiresAt TEXT,
-      refreshTokenExpiresAt TEXT,
-      scope TEXT,
-      password TEXT,
-      createdAt TEXT NOT NULL,
-      updatedAt TEXT NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS account_userId_idx ON "account"(userId);
-    CREATE TABLE IF NOT EXISTS "verification" (
-      id TEXT PRIMARY KEY,
-      identifier TEXT NOT NULL,
-      value TEXT NOT NULL,
-      expiresAt TEXT NOT NULL,
-      createdAt TEXT NOT NULL,
-      updatedAt TEXT NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS verification_identifier_idx ON "verification"(identifier);
-    CREATE TABLE IF NOT EXISTS "rateLimit" (
-      id TEXT PRIMARY KEY,
-      key TEXT NOT NULL UNIQUE,
-      count INTEGER NOT NULL,
-      lastRequest INTEGER NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS portfolio (
-      id TEXT PRIMARY KEY,
-      content TEXT NOT NULL,
-      revision INTEGER NOT NULL,
-      updatedAt TEXT NOT NULL,
-      updatedBy TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS messages (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL,
-      subject TEXT NOT NULL,
-      message TEXT NOT NULL,
-      createdAt TEXT NOT NULL,
-      expiresAt TEXT NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS messages_expiresAt_idx ON messages(expiresAt);
-    CREATE TABLE IF NOT EXISTS limits (
-      key TEXT PRIMARY KEY,
-      count INTEGER NOT NULL,
-      expiresAt INTEGER NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS limits_expiresAt_idx ON limits(expiresAt);
-  `);
+  db.exec(createSchemaSql());
+  migrateMessagesToUuid(db);
 }
 
 export function getDb() {

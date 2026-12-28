@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { getDb } from "./db";
 import { getServerEnv } from "./env";
@@ -34,6 +35,7 @@ export async function createAuth(provisioning = false) {
       customRules: { "/sign-in/email": { window: 60, max: 5 } },
     },
     advanced: {
+      database: { generateId: () => randomUUID() },
       useSecureCookies: new URL(env.BETTER_AUTH_URL).protocol === "https:",
       defaultCookieAttributes: { httpOnly: true, sameSite: "lax" },
     },
