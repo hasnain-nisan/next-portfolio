@@ -1,6 +1,6 @@
 # Nisan Portfolio
 
-A responsive portfolio with a private content studio, built with Next.js App Router, React, TypeScript, shadcn/ui, Better Auth, and MongoDB. The public site retains the original charcoal-and-amber identity and section order.
+A responsive portfolio with a private content studio, built with Next.js App Router, React, TypeScript, shadcn/ui, Better Auth, and SQLite. The public site retains the original charcoal-and-amber identity and section order.
 
 ## Requirements and development
 
@@ -11,22 +11,23 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Without configuration, the public site displays the existing content preserved in `data/portfolio.json`. Admin login displays setup instructions; contact offers direct email.
+Open [localhost:3005](http://localhost:3005). Without configuration, the public site displays the existing content preserved in `data/portfolio.json`. Admin login displays setup instructions; contact offers direct email.
 
-## MongoDB and private admin setup
+## SQLite and private admin setup
+
+SQLite uses Node's built-in `node:sqlite` module. No database server, account, or connection string is needed. The app creates the database file and tables automatically on first use.
 
 1. Copy `.env.example` to `.env.local`.
-2. Set `MONGODB_URI` and `MONGODB_DB` for a local MongoDB instance or Atlas. Use a dedicated user restricted to this application's database.
-3. Set `BETTER_AUTH_URL` to the exact origin, such as `http://localhost:3000`. Production requires HTTPS.
-4. Generate a secret and place the result in `BETTER_AUTH_SECRET`:
+2. Set `BETTER_AUTH_URL` to the exact origin, such as `http://localhost:3005`. Production requires HTTPS.
+3. Generate a secret and place the result in `BETTER_AUTH_SECRET`:
 
    ```sh
    node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
    ```
 
-5. Set `ADMIN_EMAIL` to the single authorized administrator.
-6. Set `MONGODB_TRANSACTIONS=true` for Atlas or a replica set. Leave it false for standalone MongoDB.
-7. Create indexes/account and optionally import the bundled content:
+4. Set `ADMIN_EMAIL` to the single authorized administrator.
+5. Optionally set `SQLITE_DB_PATH`. The default is `data/portfolio.sqlite`, relative to the project root. Keep this file on persistent disk and back it up. Git ignores it.
+6. Create the admin account and optionally import the bundled content:
 
    ```sh
    npm run admin:create
@@ -35,7 +36,9 @@ Open [localhost:3000](http://localhost:3000). Without configuration, the public 
 
 Provisioning prompts for a hidden password of 8–128 characters. Public signup remains disabled. Seeding inserts only missing content and never overwrites an existing portfolio.
 
-Restart the development server after environment changes. Open [the admin login](http://localhost:3000/admin/login).
+Restart the development server after environment changes. Open [the admin login](http://localhost:3005/admin/login).
+
+Node prints an experimental warning for `node:sqlite` on Node 22. It is harmless for this app.
 
 ## Using the studio
 
@@ -47,7 +50,7 @@ Images use HTTPS URLs. The bundled image host is optimized by Next.js; other hos
 
 ## Messages and account recovery
 
-Configured contact submissions are stored in a private inbox; notification emails are not sent. Messages expire after 90 days using an asynchronous MongoDB TTL index. The form has server-side validation, origin checks, a honeypot, and rate limits.
+Configured contact submissions are stored in a private inbox; notification emails are not sent. Messages expire after 90 days and are purged during later inbox or contact activity. The form has server-side validation, origin checks, a honeypot, and rate limits.
 
 Use **Account** to change your password and revoke other sessions. For recovery with privileged server/database access:
 
@@ -69,9 +72,9 @@ npm run build
 npm run test:browser
 ```
 
-Unit/integration tests cover validation, HTTP boundaries, MongoDB concurrency, authentication, and rate limits. Database tests use an isolated `mongodb-memory-server` instance and may download a MongoDB binary on first use.
+Unit/integration tests cover validation, HTTP boundaries, SQLite persistence and revision conflicts, authentication, and rate limits. Database tests use a temporary SQLite file.
 
-Browser tests start an isolated database and development server on port 3100. Install Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_CHANNEL=msedge` when Edge is installed. Screenshots/logs are written to ignored `test-results/`. Production credentials are never required for these tests.
+Browser tests start an isolated SQLite database and development server on port 3100. Install Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_CHANNEL=msedge` when Edge is installed. Screenshots/logs are written to ignored `test-results/`. Production credentials are never required for these tests.
 
 TypeScript 7 provides the `tsc` checker through `@typescript/native`. The `typescript` alias supplies Microsoft's TypeScript 6 compatibility API for ESLint and other API consumers, following the [official side-by-side guidance](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0).
 
@@ -82,7 +85,7 @@ npm run build
 npm start
 ```
 
-Configure all server variables on your host, use HTTPS, restrict MongoDB access, and enable backups. Run provisioning/index creation with the same database configuration before accepting traffic. Never prefix secrets with `NEXT_PUBLIC_`.
+Configure all server variables on your host and use HTTPS. The SQLite file needs a writable persistent disk with backups. Run hosting on one app instance with a local disk; do not share the SQLite file across multiple servers over a network drive. Run provisioning with the same database path before accepting traffic. Never prefix secrets with `NEXT_PUBLIC_`.
 
 Set `TRUSTED_IP_HEADER` only when your reverse proxy strips client values and overwrites that header. Without it, the app deliberately uses shared client buckets alongside per-email limits. Verify edge behavior on the actual deployment.
 

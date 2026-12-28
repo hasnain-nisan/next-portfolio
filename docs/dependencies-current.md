@@ -6,15 +6,13 @@ Updated 25 October 2026. Versions are pinned for reproducible installs.
 
 | Package                            | Version |
 | ---------------------------------- | ------- |
-| @better-auth/mongo-adapter         | 1.7.13  |
 | @fontsource-variable/manrope       | 5.3.0   |
 | @fontsource-variable/source-sans-3 | 5.3.1   |
 | better-auth                        | 1.7.13  |
 | class-variance-authority           | 0.7.1   |
 | clsx                               | 2.1.1   |
 | lucide-react                       | 1.61.0  |
-| mongodb                            | 7.7.0   |
-| next                               | 16.4.3  |
+| next                               | 16.5.3  |
 | radix-ui                           | 1.8.1   |
 | react                              | 19.3.1  |
 | react-dom                          | 19.3.1  |
@@ -34,13 +32,12 @@ Updated 25 October 2026. Versions are pinned for reproducible installs.
 | @types/react-dom          | 19.3.0                            |
 | @typescript/native        | npm:typescript@7.0.2              |
 | eslint                    | 10.13.0                           |
-| mongodb-memory-server     | 11.3.0                            |
 | prettier                  | 3.9.10                            |
 | tailwindcss               | 4.3.3                             |
 | tsx                       | 4.23.15                           |
 | typescript                | npm:@typescript/typescript6@6.0.2 |
 | typescript-eslint         | 8.72.0                            |
-| @next/eslint-plugin-next  | 16.4.3                            |
+| @next/eslint-plugin-next  | 16.5.3                            |
 | @eslint/js                | 10.0.1                            |
 | globals                   | 17.13.0                           |
 | eslint-plugin-react-hooks | 7.1.1                             |

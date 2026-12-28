@@ -1,53 +1,46 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { MongoMemoryServer } from "mongodb-memory-server";
-import { MongoClient } from "mongodb";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { DatabaseSync } from "node:sqlite";
 import initial from "../data/portfolio.json";
 import { portfolioSchema } from "../lib/schema";
 import { saveContent } from "../lib/content-store";
 import { createAuth } from "../lib/auth-core";
-import { ensureIndexes, getClient } from "../lib/db";
+import { closeDb, ensureSchema, getDb } from "../lib/db";
 import { rateLimit } from "../lib/rate-limit";
 
-let mongo: MongoMemoryServer;
-let client: MongoClient;
-before(
-  async () => {
-    mongo = await MongoMemoryServer.create();
-    process.env.MONGODB_URI = mongo.getUri();
-    process.env.MONGODB_DB = "portfolio_test";
-    process.env.BETTER_AUTH_URL = "http://localhost:3000";
-    process.env.BETTER_AUTH_SECRET = "test-secret-32-characters-long-not-production";
-    process.env.ADMIN_EMAIL = "admin@example.com";
-    client = await new MongoClient(mongo.getUri()).connect();
-    await ensureIndexes();
-  },
-  { timeout: 300000 },
-);
-after(async () => {
-  if (client) await client.close();
-  if (mongo) {
-    await (await getClient()).close();
-    await mongo.stop();
-  }
+let dir: string;
+let db: DatabaseSync;
+before(() => {
+  dir = mkdtempSync(join(tmpdir(), "portfolio-sqlite-"));
+  process.env.SQLITE_DB_PATH = join(dir, "test.sqlite");
+  process.env.BETTER_AUTH_URL = "http://localhost:3000";
+  process.env.BETTER_AUTH_SECRET = "test-secret-32-characters-long-not-production";
+  process.env.ADMIN_EMAIL = "admin@example.com";
+  ensureSchema();
+  db = getDb();
+});
+after(() => {
+  closeDb();
+  rmSync(dir, { recursive: true, force: true });
 });
 
-test("MongoDB content persists and stale concurrent edits are rejected", async () => {
-  const db = client.db("portfolio_test"),
-    content = portfolioSchema.parse(initial);
-  const first = await saveContent(db, content, 0, "admin");
+test("SQLite content persists and stale edits are rejected", () => {
+  const content = portfolioSchema.parse(initial);
+  const first = saveContent(db, content, 0, "admin");
   assert.equal(first.revision, 1);
-  await assert.rejects(saveContent(db, content, 0, "stale-admin"), { status: 409 });
-  const results = await Promise.allSettled([
-    saveContent(db, content, 1, "a"),
-    saveContent(db, content, 1, "b"),
-  ]);
-  assert.equal(results.filter((r) => r.status === "fulfilled").length, 1);
-  assert.equal(results.filter((r) => r.status === "rejected").length, 1);
-  assert.equal((await db.collection("portfolio").findOne({ _id: "main" as never }))?.revision, 2);
+  assert.throws(() => saveContent(db, content, 0, "stale-admin"), { status: 409 });
+  assert.equal(saveContent(db, content, 1, "a").revision, 2);
+  assert.throws(() => saveContent(db, content, 1, "b"), { status: 409 });
+  const row = db.prepare("SELECT revision FROM portfolio WHERE id = ?").get("main") as {
+    revision: number;
+  };
+  assert.equal(Number(row.revision), 2);
 });
 
-test("rate limits are shared through MongoDB and reject excess requests", async () => {
+test("rate limits are shared through SQLite and reject excess requests", async () => {
   await rateLimit("test-limit", 2, 60);
   await rateLimit("test-limit", 2, 60);
   await assert.rejects(rateLimit("test-limit", 2, 60), { status: 429 });
@@ -63,10 +56,9 @@ test("admin signup is CLI-only, password is hashed, sessions validate and logout
   await assert.rejects(
     auth.api.signUpEmail({ body: { email: "other@example.com", name: "Other", password } }),
   );
-  const account = await client
-    .db("portfolio_test")
-    .collection("account")
-    .findOne({ providerId: "credential" });
+  const account = db
+    .prepare('SELECT password FROM "account" WHERE providerId = ?')
+    .get("credential") as { password: string } | undefined;
   assert.ok(account?.password && account.password !== password);
   const response = await auth.handler(
     new Request("http://localhost:3000/api/auth/sign-in/email", {

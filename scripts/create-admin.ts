@@ -1,5 +1,5 @@
 import { createAuth } from "../lib/auth-core";
-import { ensureIndexes, getClient, getDb } from "../lib/db";
+import { closeDb, ensureSchema, getDb } from "../lib/db";
 import { getServerEnv } from "../lib/env";
 import { readPassword } from "./password";
 
@@ -15,9 +15,9 @@ async function main() {
     password !== (await readPassword("Confirm password (hidden): "))
   )
     throw new Error("Passwords do not match.");
-  const db = await getDb();
-  await ensureIndexes();
-  if (await db.collection("user").findOne({ email: env.ADMIN_EMAIL }))
+  ensureSchema();
+  const db = getDb();
+  if (db.prepare('SELECT id FROM "user" WHERE email = ?').get(env.ADMIN_EMAIL))
     throw new Error("This admin already exists. Use the account screen or admin:reset-password.");
   const auth = await createAuth(true);
   await auth.api.signUpEmail({
@@ -30,9 +30,10 @@ main()
     console.error(error instanceof Error ? error.message : "Unable to provision admin.");
     process.exitCode = 1;
   })
-  .finally(async () => {
-    if (process.env.MONGODB_URI)
-      await getClient()
-        .then((client) => client.close())
-        .catch(() => {});
+  .finally(() => {
+    try {
+      closeDb();
+    } catch {
+      // The database may never have been opened.
+    }
   });

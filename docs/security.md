@@ -24,8 +24,8 @@ These controls address specific risks; they do not establish immunity to attacks
 
 ## Abuse and browser controls
 
-- Authentication rate limits use MongoDB. Login adds global, per-email, and client limits.
-- Contact has global/client/email limits and a honeypot. Messages expire after 90 days; TTL deletion is asynchronous.
+- Authentication rate limits use SQLite. Login adds global, per-email, and client limits.
+- Contact has global/client/email limits and a honeypot. Messages expire after 90 days and are purged during later inbox or contact activity.
 - Application bucket keys are HMAC-hashed and expire. Message records still contain the contact information needed to reply.
 - Only trust a client-IP header overwritten by your own proxy. Otherwise shared client buckets intentionally trade throughput for safer defaults.
 - Pages use per-request nonces and a strict-dynamic script policy. Production scripts do not allow unsafe-inline/eval. Development allows eval and websocket connections for tooling.
@@ -37,7 +37,7 @@ These controls address specific risks; they do not establish immunity to attacks
 
 ## Deployment requirements
 
-Use HTTPS and the exact application origin; store a random authentication secret in your host's secret store. Restrict MongoDB privileges/network access, use TLS, enable backups, and run index/account provisioning. Use transactions for Atlas or replica sets. Restrict server/CLI access and never retain `ADMIN_PASSWORD` as a long-lived variable.
+Use HTTPS and the exact application origin; store a random authentication secret in your host's secret store. Put the SQLite file on a persistent disk, restrict filesystem permissions, and enable backups. Run the app as one instance with a local disk; do not share the SQLite file over a network drive. Run account provisioning before accepting traffic. Restrict server/CLI access and never retain `ADMIN_PASSWORD` as a long-lived variable.
 
 Validate reverse-proxy behavior on the actual deployment. Monitor failed login/publishing activity and availability. Rotate the old repository token if it was active; removing it from current source does not erase Git history.
 

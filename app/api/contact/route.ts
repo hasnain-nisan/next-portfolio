@@ -17,11 +17,19 @@ export async function POST(request: Request) {
     await rateLimit(`contact:email:${data.email.toLowerCase()}`, 3, 3600);
     const { website: _website, ...message } = data;
     void _website;
-    await (await getDb()).collection("messages").insertOne({
-      ...message,
-      createdAt: new Date(),
-      expiresAt: new Date(Date.now() + 90 * 86400_000),
-    });
+    const db = getDb();
+    const now = new Date();
+    db.prepare("DELETE FROM messages WHERE expiresAt <= ?").run(now.toISOString());
+    db.prepare(
+      "INSERT INTO messages (name, email, subject, message, createdAt, expiresAt) VALUES (?, ?, ?, ?, ?, ?)",
+    ).run(
+      message.name,
+      message.email,
+      message.subject,
+      message.message,
+      now.toISOString(),
+      new Date(now.getTime() + 90 * 86400_000).toISOString(),
+    );
     return json({ message: "Your message has been received. Thank you for reaching out." }, 201);
   } catch (error) {
     return apiError(error);

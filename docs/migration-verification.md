@@ -22,7 +22,7 @@ The migration has passed the checks below. The original results in `verification
 
 - Unauthenticated portfolio/inbox access is denied and public signup is unavailable.
 - Cross-origin writes and unsafe project URLs are rejected.
-- Private login, publishing, MongoDB persistence, cache invalidation, and stale-revision rejection work.
+- Private login, publishing, SQLite persistence, cache invalidation, and stale-revision rejection work.
 - Empty optional project technology lists can be saved through the editor.
 - Contact submissions appear in the inbox and can be deleted.
 - Password changes reject the old password, accept the new password, and logout revokes the active session.
@@ -35,20 +35,20 @@ Screenshots and test logs are generated in the ignored `test-results/` directory
 
 ## Changes driven by verification
 
-The review corrected duplicate imported record IDs, preserved fractional proficiency ratings, fixed narrow carousel cards and mobile studio overflow, increased section-number contrast, and handled empty optional technology lists. The content cache is scoped to the configured MongoDB connection/database without storing the connection string in the cache key. Metadata routes read the configured origin at runtime.
+The review corrected duplicate imported record IDs, preserved fractional proficiency ratings, fixed narrow carousel cards and mobile studio overflow, increased section-number contrast, and handled empty optional technology lists. The content cache is scoped to the configured database path. Metadata routes read the configured origin at runtime.
 
 TypeScript 7 and ESLint use Microsoft's TypeScript 6 compatibility API side by side. Current Next.js, TypeScript, and React Hooks lint plugins are configured directly to support ESLint 10 without older framework-config peer ranges.
 
 ## Verification limits
 
-The GitHub Actions workflow is configured with pinned action commits and read-only repository permissions, but has not been executed on GitHub during this local task. Interactive CLI password prompts, production Atlas connectivity, deployment proxy behavior, outbound email delivery, and a full penetration test were not exercised. Contact delivery in this implementation means storage in the private inbox, not sending email notifications.
+The GitHub Actions workflow is configured with pinned action commits and read-only repository permissions, but has not been executed on GitHub during this local task. Interactive CLI password prompts, production SQLite hosting, deployment proxy behavior, outbound email delivery, and a full penetration test were not exercised. Contact delivery in this implementation means storage in the private inbox, not sending email notifications.
 
 Automatic approval review blocked deletion of temporary migration backups. The ignored `.migration/` directory remains and is excluded from lint/format/source scanning.
 
 ## External setup required
 
-- Configure a real MongoDB URI/database, application origin, secret, and admin email.
-- Run admin provisioning/index creation and optional content seeding.
-- Configure production HTTPS, database access restrictions, and backups.
+- Configure the application origin, secret, and admin email. SQLite needs no server.
+- Run admin provisioning and optional content seeding.
+- Configure production HTTPS, a persistent disk for the SQLite file, filesystem restrictions, and backups.
 
 Integration tests use an isolated temporary database; they do not configure or verify production credentials or hosting.

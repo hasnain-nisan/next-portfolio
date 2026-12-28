@@ -1,5 +1,5 @@
 import { hashPassword } from "better-auth/crypto";
-import { ensureIndexes, getClient, getDb } from "../lib/db";
+import { closeDb, ensureSchema, getDb } from "../lib/db";
 import { getServerEnv } from "../lib/env";
 import { readPassword } from "./password";
 
@@ -15,20 +15,16 @@ async function main() {
     password !== (await readPassword("Confirm replacement password (hidden): "))
   )
     throw new Error("Passwords do not match.");
-  const db = await getDb();
-  await ensureIndexes();
-  const user = await db.collection("user").findOne({ email: env.ADMIN_EMAIL });
+  ensureSchema();
+  const db = getDb();
+  const user = db.prepare('SELECT id FROM "user" WHERE email = ?').get(env.ADMIN_EMAIL) as
+    { id: string } | undefined;
   if (!user) throw new Error("Admin not found. Run admin:create first.");
-  // Better Auth's Mongo adapter maps string IDs to Mongo ObjectIds.
-  const userId = user._id.toString();
-  const result = await db
-    .collection("account")
-    .updateOne(
-      { userId: { $in: [user._id, userId] }, providerId: "credential" },
-      { $set: { password: await hashPassword(password), updatedAt: new Date() } },
-    );
-  if (!result.matchedCount) throw new Error("Credential account not found.");
-  await db.collection("session").deleteMany({ userId: { $in: [user._id, userId] } });
+  const result = db
+    .prepare('UPDATE "account" SET password = ?, updatedAt = ? WHERE userId = ? AND providerId = ?')
+    .run(await hashPassword(password), new Date().toISOString(), user.id, "credential");
+  if (!Number(result.changes)) throw new Error("Credential account not found.");
+  db.prepare('DELETE FROM "session" WHERE userId = ?').run(user.id);
   console.log("Password reset. All existing admin sessions were revoked.");
 }
 main()
@@ -36,9 +32,10 @@ main()
     console.error(error instanceof Error ? error.message : "Password reset failed.");
     process.exitCode = 1;
   })
-  .finally(async () => {
-    if (process.env.MONGODB_URI)
-      await getClient()
-        .then((client) => client.close())
-        .catch(() => {});
+  .finally(() => {
+    try {
+      closeDb();
+    } catch {
+      // The database may never have been opened.
+    }
   });

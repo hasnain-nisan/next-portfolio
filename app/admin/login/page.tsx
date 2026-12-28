@@ -43,9 +43,9 @@ export default async function LoginPage() {
             >
               <p className="font-medium">Admin sign-in is temporarily unavailable.</p>
               <p className="mt-2 text-muted-foreground">
-                The app could not check your sign-in session. Check MongoDB Atlas connectivity,
-                the DNS resolver used by Node.js, and your server setup, then reload this page.
-                See the Next.js terminal for the exact connection error.
+                The app could not check your sign-in session. Check that the app can create and
+                write its SQLite database file (SQLITE_DB_PATH, default data/portfolio.sqlite), then
+                reload this page. See the Next.js terminal for the exact error.
               </p>
             </div>
           ) : configured ? (
@@ -57,9 +57,10 @@ export default async function LoginPage() {
             >
               <p className="font-medium">Admin setup is required.</p>
               <p className="mt-2 text-muted-foreground">
-                Configure MongoDB, the application URL, an authentication secret, and your admin
-                email in <code>.env.local</code>. Then run <code>npm run admin:create</code>. Full
-                instructions are in the project README.
+                Configure the application URL, an authentication secret, and your admin email in{" "}
+                <code>.env.local</code>. SQLite needs no server: the app creates the database file
+                automatically. Then run <code>npm run admin:create</code>. Full instructions are in
+                the project README.
               </p>
             </div>
           )}

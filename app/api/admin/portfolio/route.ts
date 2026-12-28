@@ -22,7 +22,7 @@ export async function PUT(request: Request) {
     const session = await requireAdmin(request.headers);
     await rateLimit(`save:${session.user.id}`, 30, 60);
     const { content, revision } = savePortfolioSchema.parse(await readJson(request));
-    const doc = await saveContent(await getDb(), content, revision, session.user.id);
+    const doc = saveContent(getDb(), content, revision, session.user.id);
     revalidateTag(CONTENT_TAG, { expire: 0 });
     return json({
       content: doc.content,

@@ -14,7 +14,7 @@ Migration date: 25 October 2026. The original architecture document is preserved
 | `app/api/`                          | App Router route handlers                                                       |
 | `lib/schema.ts`                     | Shared Zod validation and inferred types                                        |
 | `lib/auth-core.ts`, `lib/auth.ts`   | Better Auth configuration and server-only authorization                         |
-| `lib/db.ts`, `lib/content-store.ts` | MongoDB pooling, indexes, and atomic revision checks                            |
+| `lib/db.ts`, `lib/content-store.ts` | SQLite connection, schema, and atomic revision checks                           |
 | `lib/content.ts`                    | Tagged content cache and bundled fallback                                       |
 | `lib/http.ts`, `lib/rate-limit.ts`  | HTTP boundaries and database-backed limits                                      |
 | `proxy.ts`                          | Per-request CSP nonce and admin response headers; no authorization decisions    |
@@ -22,26 +22,26 @@ Migration date: 25 October 2026. The original architecture document is preserved
 
 ## Rendering and publishing
 
-The App Router server page reads validated content through a tagged Next.js data cache. MongoDB content revalidates after five minutes; a successful admin write explicitly expires the cache tag. Without a document, the bundled snapshot is used. Database read failure also falls back to the snapshot with a generic server diagnostic. The old JSON service is no longer a runtime dependency.
+The App Router server page reads validated content through a tagged Next.js data cache. SQLite content revalidates after five minutes; a successful admin write explicitly expires the cache tag. Without a row, the bundled snapshot is used. Database read failure also falls back to the snapshot with a generic server diagnostic. The old JSON service is no longer a runtime dependency.
 
-The cache key includes a hash of the configured connection/database so changing environments cannot reuse another database's cached portfolio. Robots and sitemap routes also resolve the application origin at runtime.
+The cache key includes a hash of the configured database path so changing environments cannot reuse another database's cached portfolio. Robots and sitemap routes also resolve the application origin at runtime.
 
 HTML is dynamically rendered to support per-request CSP nonces. Cached content avoids repeated database reads. User-authored content is rendered as text. Structured data is generated JSON with `<` escaped and a nonce.
 
-The server checks the current database session and `ADMIN_EMAIL` before rendering the studio. Every protected API repeats authorization. The editor sends `{ content, revision }`; an atomic MongoDB update requires the expected revision and increments it. A stale save returns 409. Both client and server validate content; the server remains authoritative.
+The server checks the current database session and `ADMIN_EMAIL` before rendering the studio. Every protected API repeats authorization. The editor sends `{ content, revision }`; an atomic SQLite transaction requires the expected revision and increments it. A stale save returns 409. Both client and server validate content; the server remains authoritative.
 
 The studio is a structured form editor. Publishing immediately updates the live document. Unpublished browser edits are not persistent drafts; there is no approval or revision-restore UI.
 
-## Collections
+## Tables
 
-| Collection                                                | Data                                                                 |
-| --------------------------------------------------------- | -------------------------------------------------------------------- |
-| `portfolio`                                               | Singleton `_id: main`, content, revision, update time, and editor ID |
-| `messages`                                                | Private contact messages with 90-day expiration                      |
-| `user`, `account`, `session`, `verification`, `rateLimit` | Better Auth-managed authentication data                              |
-| `limits`                                                  | HMAC-hashed application request buckets with expiration              |
+| Table                                                     | Data                                                            |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| `portfolio`                                               | Singleton row `main`, content, revision, update time, editor ID |
+| `messages`                                                | Private contact messages with 90-day expiration                 |
+| `user`, `account`, `session`, `verification`, `rateLimit` | Better Auth-managed authentication data                         |
+| `limits`                                                  | HMAC-hashed application request buckets with expiration         |
 
-Provisioning/seed commands create indexes. Credentials and sessions are never returned by portfolio or inbox APIs.
+The schema is created automatically on first database use. Credentials and sessions are never returned by portfolio or inbox APIs.
 
 ## API surface
 

@@ -1,21 +1,18 @@
 import { betterAuth } from "better-auth";
-import { mongodbAdapter } from "@better-auth/mongo-adapter";
-import { getClient, getDb } from "./db";
+import { getDb } from "./db";
 import { getServerEnv } from "./env";
 
 // Provisioning is available only to the local CLI, never to the HTTP handler.
 export async function createAuth(provisioning = false) {
   const env = getServerEnv();
-  const db = await getDb();
+  const db = getDb();
   return betterAuth({
     appName: "Nisan Portfolio",
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
     trustedOrigins: [new URL(env.BETTER_AUTH_URL).origin],
-    database: mongodbAdapter(
-      db,
-      process.env.MONGODB_TRANSACTIONS === "true" ? { client: await getClient() } : {},
-    ),
+    // Better Auth detects Node's built-in SQLite database and uses its SQLite dialect.
+    database: db,
     emailAndPassword: {
       enabled: true,
       disableSignUp: !provisioning,

@@ -5,34 +5,27 @@ import initialContent from "@/data/portfolio.json";
 import { getDb } from "./db";
 import { portfolioSchema } from "./schema";
 import { upgradeLegacySkills } from "./skills";
-import type { PortfolioDocument } from "./content-store";
 
 export const defaultContent = portfolioSchema.parse(initialContent);
 export const CONTENT_TAG = "portfolio-content";
 const readPublished = unstable_cache(
   async () => {
-    const doc = await (
-      await getDb()
-    )
-      .collection<PortfolioDocument>("portfolio")
-      .findOne({ _id: "main" });
-    return doc
-      ? upgradeLegacySkills(portfolioSchema.parse(doc.content), defaultContent.skills)
+    const row = getDb().prepare("SELECT content FROM portfolio WHERE id = ?").get("main") as
+      { content: string } | undefined;
+    return row
+      ? upgradeLegacySkills(portfolioSchema.parse(JSON.parse(row.content)), defaultContent.skills)
       : defaultContent;
   },
   [
     "published-portfolio",
     createHash("sha256")
-      .update(
-        `${process.env.MONGODB_URI ?? "snapshot"}:${process.env.MONGODB_DB ?? "nisan_portfolio"}`,
-      )
+      .update(process.env.SQLITE_DB_PATH?.trim() || "data/portfolio.sqlite")
       .digest("hex"),
   ],
   { tags: [CONTENT_TAG], revalidate: 300 },
 );
 
 export async function getPortfolio() {
-  if (!process.env.MONGODB_URI) return defaultContent;
   try {
     return await readPublished();
   } catch {
@@ -41,16 +34,14 @@ export async function getPortfolio() {
   }
 }
 export async function getEditorContent() {
-  const doc = await (
-    await getDb()
-  )
-    .collection<PortfolioDocument>("portfolio")
-    .findOne({ _id: "main" });
+  const row = getDb()
+    .prepare("SELECT content, revision, updatedAt FROM portfolio WHERE id = ?")
+    .get("main") as { content: string; revision: number; updatedAt: string } | undefined;
   return {
-    content: doc
-      ? upgradeLegacySkills(portfolioSchema.parse(doc.content), defaultContent.skills)
+    content: row
+      ? upgradeLegacySkills(portfolioSchema.parse(JSON.parse(row.content)), defaultContent.skills)
       : defaultContent,
-    revision: doc?.revision ?? 0,
-    updatedAt: doc?.updatedAt.toISOString() ?? null,
+    revision: row ? Number(row.revision) : 0,
+    updatedAt: row?.updatedAt ?? null,
   };
 }

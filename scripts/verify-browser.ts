@@ -1,27 +1,27 @@
 import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { rmSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
-import { MongoMemoryServer } from "mongodb-memory-server";
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { createAuth } from "../lib/auth-core";
-import { ensureIndexes, getClient } from "../lib/db";
+import { closeDb, ensureSchema } from "../lib/db";
 
 // Isolated integration environment. Never connects to the developer's real database.
-const mongo = await MongoMemoryServer.create();
+const databasePath = "test-results/browser-test.sqlite";
+for (const suffix of ["", "-wal", "-shm"]) rmSync(databasePath + suffix, { force: true });
 const origin = "http://localhost:3100";
 const password = randomBytes(24).toString("base64url");
 Object.assign(process.env, {
-  MONGODB_URI: mongo.getUri(),
-  MONGODB_DB: "browser_test",
+  SQLITE_DB_PATH: databasePath,
   BETTER_AUTH_URL: origin,
   BETTER_AUTH_SECRET: randomBytes(48).toString("base64url"),
   ADMIN_EMAIL: "admin@example.com",
   NODE_ENV: "development",
   PORTFOLIO_BROWSER_TEST: "1",
 });
-await ensureIndexes();
+ensureSchema();
 const auth = await createAuth(true);
 await auth.api.signUpEmail({ body: { name: "Test Admin", email: "admin@example.com", password } });
 const server = spawn(
@@ -137,7 +137,7 @@ try {
     422,
   );
   console.log(
-    "PASS: login, publish, MongoDB persistence, revision conflicts, and unsafe URL rejection.",
+    "PASS: login, publish, SQLite persistence, revision conflicts, and unsafe URL rejection.",
   );
   await page.goto(origin);
   await page.getByRole("heading", { level: 1 }).waitFor();
@@ -409,6 +409,5 @@ try {
       }
     } else server.kill("SIGTERM");
   }
-  await (await getClient()).close();
-  await mongo.stop();
+  closeDb();
 }

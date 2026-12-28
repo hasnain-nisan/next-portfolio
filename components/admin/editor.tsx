@@ -662,7 +662,7 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                 Revision {revision}
                 {updatedAt
                   ? ` · Last published ${new Date(updatedAt).toLocaleString()}`
-                  : " · Publish to save the initial portfolio to MongoDB."}
+                  : " · Publish to save the initial portfolio to SQLite."}
               </p>
               <p>
                 Images use HTTPS links. Publish updates the live site; an open portfolio tab may

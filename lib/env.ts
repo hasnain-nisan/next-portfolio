@@ -1,14 +1,6 @@
 import { z } from "zod";
 
 const schema = z.object({
-  MONGODB_URI: z
-    .string()
-    .min(1)
-    .refine((v) => /^mongodb(\+srv)?:\/\//.test(v), "Use a MongoDB connection string."),
-  MONGODB_DB: z
-    .string()
-    .regex(/^[a-zA-Z0-9_-]+$/)
-    .default("nisan_portfolio"),
   BETTER_AUTH_URL: z.string().url(),
   BETTER_AUTH_SECRET: z.string().min(32),
   ADMIN_EMAIL: z.email().transform((v) => v.toLowerCase()),
@@ -26,10 +18,7 @@ export function getServerEnv() {
 }
 export function isConfigured() {
   return Boolean(
-    process.env.MONGODB_URI &&
-    process.env.BETTER_AUTH_URL &&
-    process.env.BETTER_AUTH_SECRET &&
-    process.env.ADMIN_EMAIL,
+    process.env.BETTER_AUTH_URL && process.env.BETTER_AUTH_SECRET && process.env.ADMIN_EMAIL,
   );
 }
 export function siteOrigin() {
