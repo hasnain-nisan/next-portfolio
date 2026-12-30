@@ -18,6 +18,7 @@ export function ThemeSwitcher() {
   function toggleTheme() {
     const next = getTheme() === "light" ? "dark" : "light";
     document.documentElement.dataset.portfolioTheme = next;
+    document.documentElement.classList.toggle("dark", next === "dark");
     document.cookie = `portfolio-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
     window.dispatchEvent(new Event("portfolio-theme-change"));
   }

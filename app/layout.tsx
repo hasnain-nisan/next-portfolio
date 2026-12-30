@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html
       lang="en"
       data-portfolio-theme={theme}
-      className={`dark ${displayFont.variable} ${bodyFont.variable}`}
+      className={`${theme === "dark" ? "dark" : ""} ${displayFont.variable} ${bodyFont.variable}`}
     >
       <body>{children}</body>
     </html>

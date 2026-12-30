@@ -19,6 +19,9 @@ import {
   LoaderCircle,
   FileText,
   ShieldCheck,
+  Menu,
+  X,
+  ChevronDown,
 } from "lucide-react";
 import { portfolioSchema, type Portfolio } from "@/lib/schema";
 import { authClient } from "@/lib/auth-client";
@@ -30,6 +33,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { ConfirmButton } from "./confirm-button";
 import { Inbox } from "./inbox";
+import { AdminThemeToggle } from "./theme-toggle";
 
 type Initial = { content: Portfolio; revision: number; updatedAt: string | null };
 type Path = (string | number)[];
@@ -40,7 +44,12 @@ const sections = [
     icon: CircleUserRound,
     description: "Your introduction and first impression.",
   },
-  { id: "about", label: "About", icon: FileText, description: "Tell the story behind your work." },
+  {
+    id: "about",
+    label: "About",
+    icon: FileText,
+    description: "Tell the story behind your work.",
+  },
   {
     id: "experiences",
     label: "Experience",
@@ -59,14 +68,24 @@ const sections = [
     icon: FolderKanban,
     description: "Showcase work you are proud of.",
   },
-  { id: "contact", label: "Contact", icon: Mail, description: "Help the right people find you." },
+  {
+    id: "contact",
+    label: "Contact",
+    icon: Mail,
+    description: "Help the right people find you.",
+  },
   {
     id: "seo",
     label: "Search & sharing",
     icon: Search,
     description: "How your portfolio appears in search and social previews.",
   },
-  { id: "inbox", label: "Messages", icon: Mail, description: "Conversations from your portfolio." },
+  {
+    id: "inbox",
+    label: "Messages",
+    icon: Mail,
+    description: "Conversations from your portfolio.",
+  },
   {
     id: "security",
     label: "Account",
@@ -136,6 +155,8 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
   const [revision, setRevision] = useState(initial.revision);
   const [updatedAt, setUpdatedAt] = useState(initial.updatedAt);
   const [active, setActive] = useState<Section>("profile");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [issues, setIssues] = useState<{ path: string; message: string }[]>([]);
@@ -149,6 +170,41 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+  useEffect(() => {
+    if (!accountOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setAccountOpen(false);
+    }
+    function closeOnOutside(event: MouseEvent) {
+      const target = event.target as Element | null;
+      if (!target?.closest("[data-account-menu]")) setAccountOpen(false);
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("mousedown", closeOnOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("mousedown", closeOnOutside);
+    };
+  }, [accountOpen]);
+  function selectSection(id: Section) {
+    setActive(id);
+    setNotice(null);
+    setMenuOpen(false);
+    setAccountOpen(false);
+  }
   function edit(path: Path, value: unknown) {
     setContent((previous) => {
       const next = structuredClone(previous);
@@ -317,82 +373,144 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
   }
   return (
     <div className="min-h-svh bg-background">
-      <header className="studio-header sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl">
-        <div className="studio-header-row mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 py-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl border border-primary/30 font-mono text-primary">
+      {menuOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+      <aside
+        id="admin-sidebar"
+        aria-label="Admin navigation"
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-border bg-card shadow-xl transition-transform duration-200 lg:translate-x-0 lg:shadow-none ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border px-4">
+          <button
+            type="button"
+            onClick={() => selectSection("profile")}
+            className="flex min-w-0 items-center gap-3 text-left"
+          >
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/30 font-mono text-sm text-primary">
               N.
             </span>
-            <div>
-              <h1 className="text-base font-semibold">Portfolio studio</h1>
-              <p className="text-xs text-muted-foreground">Your work, your story.</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button asChild variant="outline" className="min-h-11">
-              <a href="/" target="_blank" rel="noopener noreferrer">
-                View site <ArrowUpRight />
-              </a>
-            </Button>
-            <Button onClick={save} disabled={busy || !dirty} className="min-h-11">
-              {busy ? <LoaderCircle className="animate-spin" /> : <Save />}
-              <span className="hidden min-[380px]:inline">
-                {busy ? "Publishing…" : "Publish changes"}
-              </span>
-              <span className="min-[380px]:hidden">Save</span>
-            </Button>
-          </div>
-        </div>
-      </header>
-      <div className="studio-layout mx-auto max-w-[1600px]">
-        <aside className="studio-sidebar min-w-0 border-b border-border lg:border-r lg:border-b-0">
-          <nav
-            aria-label="Admin sections"
-            className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:p-5"
+            <span className="truncate text-sm font-semibold">Portfolio studio</span>
+          </button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-11 lg:hidden"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close navigation menu"
           >
+            <X />
+          </Button>
+        </div>
+        <nav aria-label="Admin sections" className="flex-1 overflow-y-auto px-3 py-3">
+          <div className="space-y-0.5">
             {sections.map((s) => (
               <button
                 key={s.id}
                 type="button"
-                onClick={() => {
-                  setActive(s.id);
-                  setNotice(null);
-                }}
+                onClick={() => selectSection(s.id)}
                 aria-current={active === s.id ? "page" : undefined}
-                className={`flex min-h-11 shrink-0 items-center gap-3 rounded-lg px-4 py-3 text-left text-sm transition-colors ${active === s.id ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+                className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-[0.8125rem] leading-5 transition-colors ${active === s.id ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
               >
-                <s.icon className="size-4" />
+                <s.icon className="size-4 shrink-0" />
                 {s.label}
               </button>
             ))}
-          </nav>
-          <div className="hidden px-6 pb-6 lg:block">
-            <p className="mt-6 truncate text-xs text-muted-foreground" title={email}>
-              {email}
-            </p>
-            {dirty ? (
-              <ConfirmButton
-                title="Sign out without publishing?"
-                description="Your unpublished changes will be lost."
-                onConfirm={logout}
-              >
-                <LogOut className="size-4" />
-                Sign out
-              </ConfirmButton>
-            ) : (
+          </div>
+        </nav>
+        <div className="relative border-t border-border p-2" data-account-menu>
+          {accountOpen && (
+            <div
+              role="menu"
+              className="absolute inset-x-2 bottom-full z-10 mb-2 rounded-lg border border-border bg-popover p-1 shadow-lg"
+            >
+              {dirty ? (
+                <ConfirmButton
+                  title="Sign out without publishing?"
+                  description="Your unpublished changes will be lost."
+                  onConfirm={logout}
+                >
+                  <LogOut className="size-4" />
+                  Sign out
+                </ConfirmButton>
+              ) : (
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={logout}
+                  className="flex min-h-10 w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-[0.8125rem] leading-5 text-destructive transition-colors hover:bg-muted"
+                >
+                  <LogOut className="size-4 shrink-0" />
+                  Sign out
+                </button>
+              )}
+            </div>
+          )}
+          <button
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={accountOpen}
+            onClick={() => setAccountOpen((open) => !open)}
+            className="flex min-h-12 w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-muted"
+          >
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground">
+              {email.slice(0, 2).toUpperCase()}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[0.8125rem] font-medium leading-5">Admin</span>
+              <span className="block truncate text-xs leading-4 text-muted-foreground" title={email}>
+                {email}
+              </span>
+            </span>
+            <ChevronDown
+              className={`size-4 shrink-0 text-muted-foreground transition-transform ${accountOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+        </div>
+      </aside>
+      <div className="flex min-h-svh flex-col lg:pl-72">
+        <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-xl">
+          <div className="flex h-16 items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2">
               <Button
                 variant="ghost"
-                onClick={logout}
-                className="mt-3 min-h-11 px-0 text-muted-foreground"
+                size="icon"
+                className="size-11 lg:hidden"
+                onClick={() => setMenuOpen(true)}
+                aria-label="Open navigation menu"
+                aria-controls="admin-sidebar"
+                aria-expanded={menuOpen}
               >
-                <LogOut />
-                Sign out
+                <Menu />
               </Button>
-            )}
+              <span className="text-sm font-medium">{section.label}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <AdminThemeToggle />
+              <Button asChild variant="outline" className="min-h-11">
+                <a href="/" target="_blank" rel="noopener noreferrer">
+                  <span className="hidden sm:inline">View site</span>
+                  <span className="sm:hidden">Site</span>
+                  <ArrowUpRight />
+                </a>
+              </Button>
+              <Button onClick={save} disabled={busy || !dirty} className="min-h-11">
+                {busy ? <LoaderCircle className="animate-spin" /> : <Save />}
+                <span className="hidden min-[380px]:inline">
+                  {busy ? "Publishing…" : "Publish changes"}
+                </span>
+                <span className="min-[380px]:hidden">Save</span>
+              </Button>
+            </div>
           </div>
-        </aside>
-        <main className="studio-content min-w-0">
-          <div className="mx-auto max-w-4xl">
+        </header>
+        <main className="min-w-0 flex-1">
+          <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="section-eyebrow">Your workspace</p>
@@ -411,7 +529,7 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
             {notice && (
               <div
                 role={notice.ok ? "status" : "alert"}
-                className={`mb-6 rounded-xl border p-4 text-sm leading-6 ${notice.ok ? "border-emerald-400/30 text-emerald-300" : "border-destructive/40 text-destructive"}`}
+                className={`mb-6 rounded-xl border p-4 text-sm leading-6 ${notice.ok ? "border-emerald-500/40 text-emerald-700 dark:text-emerald-300" : "border-destructive/40 text-destructive"}`}
               >
                 {notice.ok && <Check className="mr-2 inline size-4" />}
                 {notice.text}
@@ -668,22 +786,6 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                 Images use HTTPS links. Publish updates the live site; an open portfolio tab may
                 need a refresh.
               </p>
-              <div className="mt-4 lg:hidden">
-                {dirty ? (
-                  <ConfirmButton
-                    title="Sign out without publishing?"
-                    description="Unpublished changes will be lost."
-                    onConfirm={logout}
-                  >
-                    Sign out
-                  </ConfirmButton>
-                ) : (
-                  <Button variant="outline" onClick={logout}>
-                    <LogOut />
-                    Sign out
-                  </Button>
-                )}
-              </div>
             </div>
           </div>
         </main>

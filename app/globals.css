@@ -12,17 +12,17 @@
   --color-popover: var(--card);
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: #211a09;
-  --color-secondary: #353535;
-  --color-secondary-foreground: #f5f5f4;
-  --color-muted: #303030;
-  --color-muted-foreground: #b5b5b0;
-  --color-accent: #3a3426;
-  --color-accent-foreground: #ffd68a;
-  --color-destructive: #fb7185;
-  --color-border: #42423f;
-  --color-input: #50504b;
-  --color-ring: #f7ab0a;
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
@@ -30,16 +30,46 @@
 }
 
 :root {
-  color-scheme: dark;
-  --background: #242424;
-  --foreground: #f5f5f4;
-  --card: #2b2b2a;
-  --primary: #f7ab0a;
+  color-scheme: light;
+  --background: #fafaf8;
+  --foreground: #1d1f1b;
+  --card: #ffffff;
+  --primary: #b45309;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0ec;
+  --secondary-foreground: #1d1f1b;
+  --muted: #f0f0ec;
+  --muted-foreground: #5b5f57;
+  --accent: #f5ead7;
+  --accent-foreground: #7a4f00;
+  --destructive: #b42318;
+  --border: #e3e3de;
+  --input: #cfcfc8;
+  --ring: #b45309;
   --page-gutter: clamp(1rem, 3.2vw, 3rem);
   --section-space: clamp(3.5rem, 7vw, 7.5rem);
   --layout-gap: clamp(1.75rem, 4vw, 4.5rem);
   --card-space: clamp(1.125rem, 2.4vw, 2rem);
   --header-height: clamp(4.25rem, 7vw, 5rem);
+}
+
+html.dark {
+  color-scheme: dark;
+  --background: #242424;
+  --foreground: #f5f5f4;
+  --card: #2b2b2a;
+  --primary: #f7ab0a;
+  --primary-foreground: #211a09;
+  --secondary: #353535;
+  --secondary-foreground: #f5f5f4;
+  --muted: #303030;
+  --muted-foreground: #b5b5b0;
+  --accent: #3a3426;
+  --accent-foreground: #ffd68a;
+  --destructive: #fb7185;
+  --border: #42423f;
+  --input: #50504b;
+  --ring: #f7ab0a;
 }
 @layer base {
   * {
@@ -84,15 +114,15 @@
     @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
   }
   ::selection {
-    background: #f7ab0a;
-    color: #242424;
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
   }
   ::-webkit-scrollbar-thumb {
-    background: #6d5629;
+    background: color-mix(in oklab, var(--foreground) 28%, transparent);
     border-radius: 10px;
   }
 }
@@ -119,8 +149,12 @@
   }
   .subtle-grid {
     background-image:
-      linear-gradient(#ffffff03 1px, transparent 1px),
-      linear-gradient(90deg, #ffffff03 1px, transparent 1px);
+      linear-gradient(color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--foreground) 4%, transparent) 1px,
+        transparent 1px
+      );
     background-size: 64px 64px;
   }
   .field-label {
