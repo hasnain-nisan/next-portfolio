@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdirSync } from "node:fs";
+import { chmodSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { createIndexSql, createSchemaSql, createTableSql, indexes, tables } from "./db-schema";
@@ -68,6 +68,13 @@ export function getDb() {
   }
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
+  if (path !== ":memory:" && process.platform !== "win32") {
+    try {
+      chmodSync(path, 0o600);
+    } catch {
+      // Some filesystems do not support file modes.
+    }
+  }
   db.exec("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000; PRAGMA foreign_keys = ON;");
   migrate(db);
   globalDb.portfolioSqlite = db;

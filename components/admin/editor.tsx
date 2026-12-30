@@ -21,7 +21,8 @@ import {
   ShieldCheck,
   Menu,
   X,
-  ChevronDown,
+  Upload,
+  Share2,
 } from "lucide-react";
 import { portfolioSchema, type Portfolio } from "@/lib/schema";
 import { authClient } from "@/lib/auth-client";
@@ -75,6 +76,12 @@ const sections = [
     description: "Help the right people find you.",
   },
   {
+    id: "social",
+    label: "Social links",
+    icon: Share2,
+    description: "Links to your profiles shown on the portfolio.",
+  },
+  {
     id: "seo",
     label: "Search & sharing",
     icon: Search,
@@ -104,6 +111,7 @@ function Field({
   type = "text",
   help,
   maxLength,
+  upload = false,
 }: {
   path: string;
   label: string;
@@ -113,7 +121,26 @@ function Field({
   type?: string;
   help?: string;
   maxLength?: number;
+  upload?: boolean;
 }) {
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  async function uploadFile(file: File) {
+    setUploadError("");
+    setUploading(true);
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const response = await fetch("/api/admin/uploads", { method: "POST", body });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Unable to upload image.");
+      onChange(String(data.url));
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Unable to upload image.");
+    } finally {
+      setUploading(false);
+    }
+  }
   return (
     <div className="min-w-0 space-y-2">
       <Label htmlFor={path}>{label}</Label>
@@ -127,17 +154,53 @@ function Field({
           aria-describedby={help ? `${path}-help` : undefined}
         />
       ) : (
-        <Input
-          id={path}
-          type={type}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          maxLength={maxLength}
-          min={type === "number" ? 1 : undefined}
-          max={type === "number" ? 10 : undefined}
-          step={type === "number" ? "any" : undefined}
-          aria-describedby={help ? `${path}-help` : undefined}
-        />
+        <>
+          <Input
+            id={path}
+            type={type}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            maxLength={maxLength}
+            min={type === "number" ? 1 : undefined}
+            max={type === "number" ? 10 : undefined}
+            step={type === "number" ? "any" : undefined}
+            aria-describedby={help ? `${path}-help` : undefined}
+          />
+          {upload && (
+            <div className="flex flex-wrap items-center gap-3">
+              <label
+                className={`inline-flex min-h-10 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm transition-colors hover:bg-muted ${uploading ? "cursor-wait opacity-60" : "cursor-pointer"}`}
+              >
+                {uploading ? (
+                  <LoaderCircle className="size-4 animate-spin" />
+                ) : (
+                  <Upload className="size-4" />
+                )}
+                {uploading ? "Uploading…" : "Upload image"}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                  className="sr-only"
+                  disabled={uploading}
+                  aria-label={`Upload ${label}`}
+                  onChange={(event) => {
+                    const file = event.currentTarget.files?.[0];
+                    event.currentTarget.value = "";
+                    if (file) void uploadFile(file);
+                  }}
+                />
+              </label>
+              {typeof value === "string" && value.startsWith("/uploads/") && (
+                <span className="text-xs text-muted-foreground">Uploaded file selected</span>
+              )}
+            </div>
+          )}
+          {uploadError && (
+            <p role="alert" className="text-xs leading-5 text-destructive">
+              {uploadError}
+            </p>
+          )}
+        </>
       )}
       {help && (
         <p id={`${path}-help`} className="text-xs leading-5 text-muted-foreground">
@@ -156,7 +219,6 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
   const [updatedAt, setUpdatedAt] = useState(initial.updatedAt);
   const [active, setActive] = useState<Section>("profile");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [issues, setIssues] = useState<{ path: string; message: string }[]>([]);
@@ -183,27 +245,11 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
       document.removeEventListener("keydown", closeOnEscape);
     };
   }, [menuOpen]);
-  useEffect(() => {
-    if (!accountOpen) return;
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setAccountOpen(false);
-    }
-    function closeOnOutside(event: MouseEvent) {
-      const target = event.target as Element | null;
-      if (!target?.closest("[data-account-menu]")) setAccountOpen(false);
-    }
-    document.addEventListener("keydown", closeOnEscape);
-    document.addEventListener("mousedown", closeOnOutside);
-    return () => {
-      document.removeEventListener("keydown", closeOnEscape);
-      document.removeEventListener("mousedown", closeOnOutside);
-    };
-  }, [accountOpen]);
   function selectSection(id: Section) {
     setActive(id);
     setNotice(null);
     setMenuOpen(false);
-    setAccountOpen(false);
+    if (id !== active) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }
   function edit(path: Path, value: unknown) {
     setContent((previous) => {
@@ -221,7 +267,13 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
   function field(
     path: Path,
     label: string,
-    options: { multiline?: boolean; type?: string; help?: string; maxLength?: number } = {},
+    options: {
+      multiline?: boolean;
+      type?: string;
+      help?: string;
+      maxLength?: number;
+      upload?: boolean;
+    } = {},
   ) {
     return (
       <Field
@@ -285,7 +337,11 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
         message: i.message,
       }));
       setIssues(found);
-      const section = String(checked.error.issues[0].path[0]) as Section;
+      const [first, second] = checked.error.issues[0].path;
+      const socialKeys = ["github", "linkedin", "facebook"];
+      const section = (
+        first === "contact" && socialKeys.includes(String(second)) ? "social" : String(first)
+      ) as Section;
       setActive(section);
       setNotice({ ok: false, text: "Please correct the content fields below before publishing." });
       setTimeout(() => document.getElementById(found[0].path)?.focus(), 0);
@@ -423,41 +479,8 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
             ))}
           </div>
         </nav>
-        <div className="relative border-t border-border p-2" data-account-menu>
-          {accountOpen && (
-            <div
-              role="menu"
-              className="absolute inset-x-2 bottom-full z-10 mb-2 rounded-lg border border-border bg-popover p-1 shadow-lg"
-            >
-              {dirty ? (
-                <ConfirmButton
-                  title="Sign out without publishing?"
-                  description="Your unpublished changes will be lost."
-                  onConfirm={logout}
-                >
-                  <LogOut className="size-4" />
-                  Sign out
-                </ConfirmButton>
-              ) : (
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={logout}
-                  className="flex min-h-10 w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-[0.8125rem] leading-5 text-destructive transition-colors hover:bg-muted"
-                >
-                  <LogOut className="size-4 shrink-0" />
-                  Sign out
-                </button>
-              )}
-            </div>
-          )}
-          <button
-            type="button"
-            aria-haspopup="menu"
-            aria-expanded={accountOpen}
-            onClick={() => setAccountOpen((open) => !open)}
-            className="flex min-h-12 w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-muted"
-          >
+        <div className="flex items-center gap-2 border-t border-border p-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground">
               {email.slice(0, 2).toUpperCase()}
             </span>
@@ -467,10 +490,29 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                 {email}
               </span>
             </span>
-            <ChevronDown
-              className={`size-4 shrink-0 text-muted-foreground transition-transform ${accountOpen ? "rotate-180" : ""}`}
-            />
-          </button>
+          </div>
+          {dirty ? (
+            <ConfirmButton
+              iconOnly
+              ariaLabel="Log out"
+              title="Log out without publishing?"
+              description="Your unpublished changes will be lost."
+              onConfirm={logout}
+            >
+              <LogOut />
+            </ConfirmButton>
+          ) : (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-11 shrink-0 text-destructive"
+              aria-label="Log out"
+              onClick={logout}
+            >
+              <LogOut />
+            </Button>
+          )}
         </div>
       </aside>
       <div className="flex min-h-svh flex-col lg:pl-72">
@@ -555,7 +597,8 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                   {lines(["profile", "tags"], "Roles and taglines")}
                   {field(["profile", "image"], "Profile image URL", {
                     type: "url",
-                    help: "HTTPS image URL. Leave blank to use a placeholder.",
+                    upload: true,
+                    help: "Upload an image (JPG, PNG, WebP, GIF, AVIF up to 5 MB) or paste an HTTPS URL. Leave blank to use a placeholder.",
                   })}
                   <div className="flex items-center gap-3">
                     <Switch
@@ -575,7 +618,11 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                     maxLength: 10000,
                     help: "Use new lines to separate paragraphs. Text is displayed safely without HTML.",
                   })}
-                  {field(["about", "image"], "Portrait image URL", { type: "url" })}
+                  {field(["about", "image"], "Portrait image URL", {
+                    type: "url",
+                    upload: true,
+                    help: "Upload an image or paste an HTTPS URL.",
+                  })}
                 </div>
               )}
               {active === "experiences" && (
@@ -599,7 +646,10 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                             help: "Leave blank for a current role.",
                           })}
                         </div>
-                        {field(["experiences", i, "logo"], "Company logo URL", { type: "url" })}
+                        {field(["experiences", i, "logo"], "Company logo URL", {
+                          type: "url",
+                          upload: true,
+                        })}
                         {lines(["experiences", i, "points"], "Responsibilities and achievements")}
                         {lines(["experiences", i, "technologies"], "Technologies", true)}
                       </section>
@@ -666,7 +716,10 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                           maxLength: 500,
                           help: "Shown when visitors expand a capability.",
                         })}
-                        {field(["skills", i, "icon"], "Icon URL (optional)", { type: "url" })}
+                        {field(["skills", i, "icon"], "Icon URL (optional)", {
+                          type: "url",
+                          upload: true,
+                        })}
                         {field(["skills", i, "expertise"], "Proficiency (1–10)", {
                           type: "number",
                         })}
@@ -716,7 +769,10 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                           multiline: true,
                           maxLength: 5000,
                         })}
-                        {field(["projects", i, "image"], "Preview image URL", { type: "url" })}
+                        {field(["projects", i, "image"], "Preview image URL", {
+                          type: "url",
+                          upload: true,
+                        })}
                         {field(["projects", i, "url"], "Live project URL", { type: "url" })}
                         {lines(["projects", i, "technologies"], "Technologies", true)}
                       </section>
@@ -755,9 +811,22 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                   })}
                   {field(["contact", "phone"], "Phone number", { type: "tel" })}
                   {field(["contact", "location"], "Location")}
-                  {field(["contact", "github"], "GitHub URL", { type: "url" })}
-                  {field(["contact", "linkedin"], "LinkedIn URL", { type: "url" })}
-                  {field(["contact", "facebook"], "Facebook URL", { type: "url" })}
+                </div>
+              )}
+              {active === "social" && (
+                <div className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-8">
+                  {field(["contact", "github"], "GitHub URL", {
+                    type: "url",
+                    help: "Full HTTPS link, for example https://github.com/your-name. Uploaded /uploads paths are not allowed here.",
+                  })}
+                  {field(["contact", "linkedin"], "LinkedIn URL", {
+                    type: "url",
+                    help: "Full HTTPS link. Uploaded /uploads paths are not allowed here.",
+                  })}
+                  {field(["contact", "facebook"], "Facebook URL", {
+                    type: "url",
+                    help: "Full HTTPS link. Uploaded /uploads paths are not allowed here.",
+                  })}
                 </div>
               )}
               {active === "seo" && (
@@ -783,8 +852,8 @@ export function AdminEditor({ initial, email }: { initial: Initial; email: strin
                   : " · Publish to save the initial portfolio to SQLite."}
               </p>
               <p>
-                Images use HTTPS links. Publish updates the live site; an open portfolio tab may
-                need a refresh.
+                Images use HTTPS links or uploaded files stored in /uploads. Publish updates the
+                live site; an open portfolio tab may need a refresh.
               </p>
             </div>
           </div>

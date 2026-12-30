@@ -35,6 +35,15 @@ These controls address specific risks; they do not establish immunity to attacks
 - External links use noopener/noreferrer. HTTPS URLs reject embedded credentials.
 - The image optimizer has a narrow host allowlist; other images are browser-loaded.
 
+## Uploads and sensitive files
+
+- Only signed-in admin sessions can upload. Origin checks, rate limits, and size limits apply.
+- Upload type comes from file bytes, not the client name. Allowed types are JPG, PNG, WebP, GIF, and AVIF up to 5 MB. SVG and other files are rejected.
+- Files get a random UUID name in `public/uploads` and are recorded in the SQLite `uploads` table.
+- The proxy returns 404 for `/data`, `/scripts`, `/lib`, `/docs`, `/tests`, `/public`, dotfiles, source/config/JSON files, and database files. It also serves only valid image names under `/uploads`.
+- `data/portfolio.sqlite`, `data/portfolio.json`, and `.env*` are outside `public`, so Next.js does not serve them. Do not add them to `public`.
+- The SQLite file gets owner-only permissions on POSIX systems.
+
 ## Deployment requirements
 
 Use HTTPS and the exact application origin; store a random authentication secret in your host's secret store. Put the SQLite file on a persistent disk, restrict filesystem permissions, and enable backups. Run the app as one instance with a local disk; do not share the SQLite file over a network drive. Run account provisioning before accepting traffic. Restrict server/CLI access and never retain `ADMIN_PASSWORD` as a long-lived variable.
@@ -43,4 +52,4 @@ Validate reverse-proxy behavior on the actual deployment. Monitor failed login/p
 
 ## Scope limits
 
-Single-admin password access is implemented; MFA and OAuth are not configured. Contact saves to an inbox without outbound email notifications. Images are edited as URLs rather than uploaded files. There is no persistent draft history or approval workflow. Database outages can prevent admin operations; the public page can show an older bundled snapshot instead of the latest published content.
+Single-admin password access is implemented; MFA and OAuth are not configured. Contact saves to an inbox without outbound email notifications. Images can be uploaded to local disk or set as URLs. Uploaded files live on the local disk, so use persistent storage and backups. There is no persistent draft history or approval workflow. Database outages can prevent admin operations; the public page can show an older bundled snapshot instead of the latest published content.

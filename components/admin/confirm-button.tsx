@@ -18,22 +18,27 @@ export function ConfirmButton({
   description,
   onConfirm,
   disabled = false,
+  iconOnly = false,
+  ariaLabel,
 }: {
   children: React.ReactNode;
   title: string;
   description: string;
   onConfirm: () => void;
   disabled?: boolean;
+  iconOnly?: boolean;
+  ariaLabel?: string;
 }) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant={iconOnly ? "ghost" : "outline"}
+          size={iconOnly ? "icon" : "sm"}
           disabled={disabled}
-          className="min-h-11 text-destructive"
+          aria-label={ariaLabel}
+          className={iconOnly ? "size-11 text-destructive" : "min-h-11 text-destructive"}
         >
           {children}
         </Button>

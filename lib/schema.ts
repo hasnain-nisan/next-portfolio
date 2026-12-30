@@ -14,7 +14,16 @@ export const httpsUrl = z
       return false;
     }
   }, "Use an HTTPS URL without embedded credentials.");
-const optionalUrl = z.union([httpsUrl, z.literal("")]);
+export const uploadPath = z
+  .string()
+  .regex(
+    /^\/uploads\/[a-f0-9-]{36}\.(jpg|png|webp|gif|avif)$/,
+    "Use an uploaded image or an HTTPS URL.",
+  );
+const imageUrl = z.union([httpsUrl, uploadPath]);
+const optionalUrl = z.union([imageUrl, z.literal("")]);
+// Links are never images: do not allow /uploads paths here.
+const optionalHttpsUrl = z.union([httpsUrl, z.literal("")]);
 const text = (max: number) => z.string().trim().min(1).max(max);
 const id = z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/);
 const date = z
@@ -82,9 +91,9 @@ export const portfolioSchema = z
         email: z.email().max(254),
         phone: z.string().trim().max(40),
         location: text(160),
-        github: optionalUrl,
-        linkedin: optionalUrl,
-        facebook: optionalUrl,
+        github: optionalHttpsUrl,
+        linkedin: optionalHttpsUrl,
+        facebook: optionalHttpsUrl,
       })
       .strict(),
     seo: z.object({ title: text(100), description: text(300) }).strict(),

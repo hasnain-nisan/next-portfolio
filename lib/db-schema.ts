@@ -105,6 +105,17 @@ export const tables = {
       { name: "expiresAt", type: "INTEGER", constraints: "NOT NULL" },
     ],
   },
+  uploads: {
+    columns: [
+      { name: "id", type: "TEXT", constraints: "PRIMARY KEY" },
+      { name: "fileName", type: "TEXT", constraints: "NOT NULL UNIQUE" },
+      { name: "path", type: "TEXT", constraints: "NOT NULL UNIQUE" },
+      { name: "mimeType", type: "TEXT", constraints: "NOT NULL" },
+      { name: "size", type: "INTEGER", constraints: "NOT NULL" },
+      { name: "uploadedBy", type: "TEXT", constraints: "NOT NULL" },
+      { name: "createdAt", type: "TEXT", constraints: "NOT NULL" },
+    ],
+  },
 } as const satisfies Record<string, TableDefinition>;
 
 export type TableName = keyof typeof tables;
@@ -115,6 +126,7 @@ export const indexes = [
   { name: "verification_identifier_idx", table: "verification", columns: ["identifier"] },
   { name: "messages_expiresAt_idx", table: "messages", columns: ["expiresAt"] },
   { name: "limits_expiresAt_idx", table: "limits", columns: ["expiresAt"] },
+  { name: "uploads_createdAt_idx", table: "uploads", columns: ["createdAt"] },
 ] as const satisfies readonly { name: string; table: TableName; columns: readonly string[] }[];
 
 export function quoteIdentifier(name: string) {
